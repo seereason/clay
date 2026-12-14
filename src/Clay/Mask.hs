@@ -12,10 +12,7 @@ module Clay.Mask
 -- * The mask-composite.
 
 , MaskComposite
-, clear, copy
-, sourceOver, sourceIn, sourceOut, sourceAtop
-, destinationOver, destinationIn, destinationOut, destinationAtop
-, xor
+, compositeAdd, compositeSubtract, compositeIntersect, compositeExclude
 , maskComposite
 , maskComposites
 
@@ -43,11 +40,6 @@ module Clay.Mask
 
 , maskClip
 , maskClips
-
--- * The mask-attachment.
-
-, maskAttachment
-, maskAttachments
 
 -- * The mask-image.
 
@@ -84,7 +76,6 @@ instance Mask BackgroundSize
 instance Mask BackgroundRepeat
 instance Mask BackgroundOrigin
 instance Mask BackgroundClip
-instance Mask BackgroundAttachment
 instance Mask BackgroundImage
 
 -------------------------------------------------------------------------------
@@ -92,22 +83,14 @@ instance Mask BackgroundImage
 newtype MaskComposite = MaskComposite Value
   deriving (Val, Other, Inherit, None)
 
-clear, copy
-  , sourceOver, sourceIn, sourceOut, sourceAtop
-  , destinationOver, destinationIn, destinationOut, destinationAtop
-  , xor :: MaskComposite
+-- | The compositing operators of @mask-composite@.  They are named
+-- with a prefix because 'subtract' is in the Prelude.
+compositeAdd, compositeSubtract, compositeIntersect, compositeExclude :: MaskComposite
 
-clear                = other "clear"
-copy                 = other "copy"
-sourceOver           = other "source-over"
-sourceIn             = other "source-in"
-sourceOut            = other "source-out"
-sourceAtop           = other "source-atop"
-destinationOver      = other "destination-over"
-destinationIn        = other "destination-in"
-destinationOut       = other "destination-out"
-destinationAtop      = other "destination-atop"
-xor                  = other "xor"
+compositeAdd       = other "add"
+compositeSubtract  = other "subtract"
+compositeIntersect = other "intersect"
+compositeExclude   = other "exclude"
 
 maskComposite :: MaskComposite -> Css
 maskComposite = pkey "mask-composite"
@@ -165,9 +148,4 @@ maskClips = pkey "mask-clip"
 
 -------------------------------------------------------------------------------
 
-maskAttachment :: BackgroundAttachment -> Css
-maskAttachment = pkey "mask-attachment"
-
-maskAttachments :: [BackgroundAttachment] -> Css
-maskAttachments = pkey "mask-attachment"
 

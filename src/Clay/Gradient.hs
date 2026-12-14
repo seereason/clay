@@ -101,14 +101,17 @@ farthestCorner = Extend "farthest-corner"
 
 -------------------------------------------------------------------------------
 
+-- | A radial gradient centred at the given position, in the standard
+-- syntax: @radialGradient sideCenter (circle closestSide) ramp@ renders
+-- @radial-gradient(circle closest-side at center,...)@.
 radialGradient :: Loc l => l -> Radial -> Ramp -> BackgroundImage
 radialGradient d r xs = other $ Value $
-  let Value v = "radial-gradient(" <> value [value d, value r, ramp xs] <> ")"
+  let Value v = "radial-gradient(" <> value r <> " at " <> value d <> "," <> ramp xs <> ")"
    in browsers <> v
 
 repeatingRadialGradient :: Loc l => l -> Radial -> Ramp -> BackgroundImage
 repeatingRadialGradient d r xs = other $ Value $
-  let Value v = "repeating-radial-gradient(" <> value [value d, value r, ramp xs] <> ")"
+  let Value v = "repeating-radial-gradient(" <> value r <> " at " <> value d <> "," <> ramp xs <> ")"
    in browsers <> v
 
 -------------------------------------------------------------------------------

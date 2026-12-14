@@ -154,7 +154,7 @@ inline, block, listItem, runIn, inlineBlock, table, displayTable, inlineTable, t
 inline           = Display "inline"
 block            = Display "block"
 listItem         = Display "list-item"
-runIn            = Display "runIn"
+runIn            = Display "run-in"
 inlineBlock      = Display "inline-block"
 displayTable     = Display "table"
 {-# DEPRECATED table "Use `displayTable` instead." #-}

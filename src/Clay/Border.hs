@@ -14,10 +14,10 @@ module Clay.Border
 
 -- * Outline properties.
 
-, outline, outlineTop, outlineLeft, outlineBottom, outlineRight
-, outlineColor4, outlineColor, outlineLeftColor, outlineRightColor, outlineTopColor, outlineBottomColor
-, outlineStyle4, outlineStyle, outlineLeftStyle, outlineRightStyle, outlineTopStyle, outlineBottomStyle
-, outlineWidth4, outlineWidth, outlineLeftWidth, outlineRightWidth, outlineTopWidth, outlineBottomWidth
+, outline
+, outlineColor
+, outlineStyle
+, outlineWidth
 , outlineOffset
 
 -- * Border radius.
@@ -99,46 +99,20 @@ borderBottomWidth = key "border-bottom-width"
 
 -------------------------------------------------------------------------------
 
-outline, outlineTop, outlineLeft, outlineBottom, outlineRight :: Stroke -> Size LengthUnit -> Color -> Css
+-- | Outlines have no sides, unlike borders: there is no @outline-top@,
+-- and @outline-color@, @outline-style@ and @outline-width@ take a single
+-- value.
+outline :: Stroke -> Size LengthUnit -> Color -> Css
+outline a b c = key "outline" (a ! b ! c)
 
-outline        a b c = key "outline"        (a ! b ! c)
-outlineTop     a b c = key "outline-top"    (a ! b ! c)
-outlineLeft    a b c = key "outline-left"   (a ! b ! c)
-outlineBottom  a b c = key "outline-bottom" (a ! b ! c)
-outlineRight   a b c = key "outline-right"  (a ! b ! c)
+outlineColor :: Color -> Css
+outlineColor = key "outline-color"
 
-outlineColor4 :: Color -> Color -> Color -> Color -> Css
-outlineColor4 a b c d = key "outline-color" (a ! b ! c ! d)
+outlineStyle :: Stroke -> Css
+outlineStyle = key "outline-style"
 
-outlineColor, outlineLeftColor, outlineRightColor, outlineTopColor, outlineBottomColor :: Color -> Css
-
-outlineColor       = key "outline-color"
-outlineLeftColor   = key "outline-left-color"
-outlineRightColor  = key "outline-right-color"
-outlineTopColor    = key "outline-top-color"
-outlineBottomColor = key "outline-bottom-color"
-
-outlineStyle4 :: Stroke -> Stroke -> Stroke -> Stroke -> Css
-outlineStyle4 a b c d = key "outline-style" (a ! b ! c ! d)
-
-outlineStyle, outlineLeftStyle, outlineRightStyle, outlineTopStyle, outlineBottomStyle :: Stroke -> Css
-
-outlineStyle       = key "outline-style"
-outlineLeftStyle   = key "outline-left-style"
-outlineRightStyle  = key "outline-right-style"
-outlineTopStyle    = key "outline-top-style"
-outlineBottomStyle = key "outline-bottom-style"
-
-outlineWidth4 :: Size LengthUnit -> Size LengthUnit -> Size LengthUnit -> Size LengthUnit -> Css
-outlineWidth4 a b c d = key "outline-width" (a ! b ! c ! d)
-
-outlineWidth, outlineLeftWidth, outlineRightWidth, outlineTopWidth, outlineBottomWidth :: Size LengthUnit -> Css
-
-outlineWidth       = key "outline-width"
-outlineLeftWidth   = key "outline-left-width"
-outlineRightWidth  = key "outline-right-width"
-outlineTopWidth    = key "outline-top-width"
-outlineBottomWidth = key "outline-bottom-width"
+outlineWidth :: Size LengthUnit -> Css
+outlineWidth = key "outline-width"
 
 outlineOffset :: Size LengthUnit -> Css
 outlineOffset = key "outline-offset"

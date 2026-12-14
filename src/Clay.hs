@@ -164,7 +164,7 @@ import Clay.Text       hiding (pre)
 import Clay.Transform
 import Clay.Transition
 import Clay.Animation
-import Clay.Mask       hiding (clear)
+import Clay.Mask
 import Clay.Filter     hiding (url, opacity)
 
 -- $media

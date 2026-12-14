@@ -102,9 +102,9 @@ data Required a =
   [GenericFontFamily]
 
 instance Val (Required a) where
-  value (Required a Nothing  c d) = value a <> " " <> (value $ literal <$> c) <> sep <> value d
-    where sep = if null c || null d then "" else ","
-  value (Required a (Just b) c d) = value ((value a <> "/" <> value b) ! (literal <$> c) ! d)
+  value (Required a mb c d) = size <> " " <> families
+    where size = maybe (value a) (\b -> value a <> "/" <> value b) mb
+          families = value (map (value . literal) c ++ map value d)
 
 instance Font (          Required a)
 instance Font (Optional, Required a)

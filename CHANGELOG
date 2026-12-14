@@ -48,6 +48,27 @@ CHANGELOG
         0–255, saturation and lightness to 0–100%, and alpha to 0–1.
         Hues wrap round the colour wheel.  `rgb 300 0 0` used to
         render the invalid `#12c0000`.
+    - Fix syntax that CSS does not accept:
+      - `radialGradient` and `repeatingRadialGradient` use the standard
+        syntax, `radial-gradient(circle closest-side at center,...)`.
+        They used the old prefixed form, `radial-gradient(center,circle
+        closest-side,...)`, which the unprefixed function rejects.
+      - `mask-composite` takes the standard keywords, `compositeAdd`,
+        `compositeSubtract`, `compositeIntersect` and
+        `compositeExclude`.  The Porter-Duff keywords (`sourceOver`,
+        `xor` and so on) belong to the old `-webkit-mask-composite`
+        and are removed.
+      - `transform-box` keywords are hyphenated (`content-box`,
+        `fill-box`, ...) instead of camel case, and `runIn` renders
+        `run-in`.
+      - The `font` shorthand with a line height puts a comma between
+        the named and generic families.
+      - `perspective` takes a length, as the `perspective()` function
+        requires, instead of a unitless number.
+      - Remove properties that do not exist: `outlineTop`, `outlineLeft`
+        and the other sides, their colour, style and width variants,
+        the four-value `outlineColor4`, `outlineStyle4` and
+        `outlineWidth4`, and `maskAttachment(s)`.
 
   0.16.2:
     - Fix the alpha channel produced by `lighten` and `darken`.  They

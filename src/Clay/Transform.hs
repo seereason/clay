@@ -88,11 +88,11 @@ transformBox :: TransformBox -> Css
 transformBox = prefixed (browsers <> "transform-box")
 
 transformContentBox, transformBorderBox, fillBox, strokeBox, viewBox :: TransformBox
-transformContentBox = TransformBox "contentBox"
-transformBorderBox = TransformBox "borderBox"
-fillBox = TransformBox "fillBox"
-strokeBox = TransformBox "strokeBox"
-viewBox = TransformBox "viewBox"
+transformContentBox = TransformBox "content-box"
+transformBorderBox = TransformBox "border-box"
+fillBox = TransformBox "fill-box"
+strokeBox = TransformBox "stroke-box"
+viewBox = TransformBox "view-box"
 
 -------------------------------------------------------------------------------
 
@@ -154,7 +154,10 @@ skewY y = Transformation ("skewY(" <> value y <> ")")
 
 -------------------------------------------------------------------------------
 
-perspective :: Number -> Transformation
+-- | The @perspective()@ transform function, whose argument is the
+-- distance from the viewer to the z=0 plane.  For the @perspective@
+-- property use @key \"perspective\"@.
+perspective :: Size LengthUnit -> Transformation
 perspective p = Transformation ("perspective(" <> value p <> ")")
 
 matrix :: Number -> Number -> Number -> Number -> Number -> Number -> Transformation
