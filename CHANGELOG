@@ -48,6 +48,10 @@ CHANGELOG
         0–255, saturation and lightness to 0–100%, and alpha to 0–1.
         Hues wrap round the colour wheel.  `rgb 300 0 0` used to
         render the invalid `#12c0000`.
+      - `lerp` moves alpha by the exact fraction.  It truncated the
+        change in alpha to a whole number, so between two translucent
+        colours the alpha never moved.  `lighten` and `darken` now
+        keep the colour's alpha instead of lerping it towards opaque.
     - Fix syntax that CSS does not accept:
       - `radialGradient` and `repeatingRadialGradient` use the standard
         syntax, `radial-gradient(circle closest-side at center,...)`.

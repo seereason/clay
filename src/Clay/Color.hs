@@ -318,26 +318,26 @@ clampUnit = max 0 . min 1
 clampPercent :: Float -> Float
 clampPercent = max 0 . min 100
 
--- | The alpha of the bound colour is 1, not 255: 'Color's alpha
--- channel is a fraction, as the rendered @rgba()@ requires, not a byte
--- like the colour channels beside it.  With 255 the alpha was lerped
--- towards it too, so @darken 0.2 \"#f8f4f1\"@ produced
--- @rgba(199,196,193,51.0)@ -- an alpha browsers reject, making them
--- discard the whole declaration.
+-- | Lighten a colour by moving it the given fraction of the way to
+-- white.  Its alpha is unchanged.
 lighten :: Float -> Color -> Color
 lighten factor color =
     case color of
         c@(Hsla {}) -> toHsla $ lighten factor (toRgba c)
-        c@(Rgba {}) -> lerp factor c (Rgba 255 255 255 1)
+        c@(Rgba _ _ _ a) -> lerp factor c (Rgba 255 255 255 a)
         Other _     -> error "Other cannot be lightened."
 
+-- | Darken a colour by moving it the given fraction of the way to
+-- black.  Its alpha is unchanged.
 darken :: Float -> Color -> Color
 darken factor color =
     case color of
         c@(Hsla {}) -> toHsla $ darken factor (toRgba c)
-        c@(Rgba {}) -> lerp factor c (Rgba 0 0 0 1)
+        c@(Rgba _ _ _ a) -> lerp factor c (Rgba 0 0 0 a)
         Other _     -> error "Other cannot be darkened."
 
+-- | Move a colour the given fraction of the way to another.  The colour
+-- channels move in whole steps; alpha, a fraction, moves smoothly.
 lerp :: Float -> Color -> Color -> Color
 lerp factor startColor boundColor =
     case (startColor, boundColor) of
@@ -360,9 +360,7 @@ lerp factor startColor boundColor =
                     in clampChannel $ start + adjustment
                   lerpAlpha :: Float -> Float -> Float -> Float
                   lerpAlpha amount start bound =
-                    let difference = bound - start
-                        adjustment = fromIntegral $ (truncate $ difference * amount :: Integer)
-                    in clampChannel $ start + adjustment
+                    clampUnit $ start + (bound - start) * amount
 
 -------------------------------------------------------------------------------
 
