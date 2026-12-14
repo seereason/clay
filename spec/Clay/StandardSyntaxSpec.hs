@@ -10,21 +10,21 @@ import Prelude hiding (span)
 spec :: Spec
 spec = do
   describe "radial gradients use the standard syntax" $ do
-    "{background-image:-webkit-radial-gradient(circle closest-side at center,#ff0000 0%,#0000ff 100%);background-image:-moz-radial-gradient(circle closest-side at center,#ff0000 0%,#0000ff 100%);background-image:-ms-radial-gradient(circle closest-side at center,#ff0000 0%,#0000ff 100%);background-image:-o-radial-gradient(circle closest-side at center,#ff0000 0%,#0000ff 100%);background-image:radial-gradient(circle closest-side at center,#ff0000 0%,#0000ff 100%)}"
+    "{background-image:radial-gradient(circle closest-side at center,#ff0000 0%,#0000ff 100%)}"
       `shouldRenderFrom`
       backgroundImage $ radialGradient sideCenter (circle closestSide) [(red, pct 0), (blue, pct 100)]
-    "{background-image:-webkit-repeating-radial-gradient(10px 20px at 30px 40px,#ff0000 0%,#0000ff 100%);background-image:-moz-repeating-radial-gradient(10px 20px at 30px 40px,#ff0000 0%,#0000ff 100%);background-image:-ms-repeating-radial-gradient(10px 20px at 30px 40px,#ff0000 0%,#0000ff 100%);background-image:-o-repeating-radial-gradient(10px 20px at 30px 40px,#ff0000 0%,#0000ff 100%);background-image:repeating-radial-gradient(10px 20px at 30px 40px,#ff0000 0%,#0000ff 100%)}"
+    "{background-image:repeating-radial-gradient(10px 20px at 30px 40px,#ff0000 0%,#0000ff 100%)}"
       `shouldRenderFrom`
       backgroundImage $ repeatingRadialGradient (px 30, px 40) (elliptical (px 10) (px 20)) [(red, pct 0), (blue, pct 100)]
 
   describe "mask-composite uses the standard keywords" $ do
-    "{-webkit-mask-composite:add;-moz-mask-composite:add;-ms-mask-composite:add;-o-mask-composite:add;mask-composite:add}"
+    "{mask-composite:add}"
       `shouldRenderFrom` maskComposite compositeAdd
-    "{-webkit-mask-composite:subtract;-moz-mask-composite:subtract;-ms-mask-composite:subtract;-o-mask-composite:subtract;mask-composite:subtract}"
+    "{mask-composite:subtract}"
       `shouldRenderFrom` maskComposite compositeSubtract
-    "{-webkit-mask-composite:intersect;-moz-mask-composite:intersect;-ms-mask-composite:intersect;-o-mask-composite:intersect;mask-composite:intersect}"
+    "{mask-composite:intersect}"
       `shouldRenderFrom` maskComposite compositeIntersect
-    "{-webkit-mask-composite:exclude;-moz-mask-composite:exclude;-ms-mask-composite:exclude;-o-mask-composite:exclude;mask-composite:exclude}"
+    "{mask-composite:exclude}"
       `shouldRenderFrom` maskComposite compositeExclude
 
   describe "keywords are spelt as in CSS" $ do
@@ -49,3 +49,9 @@ spec = do
     "{outline-color:#ff0000}" `shouldRenderFrom` outlineColor red
     "{outline-style:dashed}" `shouldRenderFrom` outlineStyle dashed
     "{outline-width:2px}" `shouldRenderFrom` outlineWidth (px 2)
+
+  describe "prefixes" $ do
+    "{background-image:linear-gradient(to right,#ff0000 0%,#0000ff 100%)}"
+      `shouldRenderFrom` backgroundImage $ hGradient red blue
+    "{-webkit-mask-image:none;mask-image:none}"
+      `shouldRenderFrom` maskImage none

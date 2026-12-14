@@ -47,9 +47,8 @@ type Ramp = [(Color, Size Percentage)]
 -------------------------------------------------------------------------------
 
 linearGradient :: Direction -> Ramp -> BackgroundImage
-linearGradient d xs = other $ Value $
-  let Value v = "linear-gradient(" <> value d <> "," <> ramp xs <> ")"
-   in browsers <> v
+linearGradient d xs = other $
+  "linear-gradient(" <> value d <> "," <> ramp xs <> ")"
 
 hGradient, vGradient :: Color -> Color -> BackgroundImage
 
@@ -63,9 +62,8 @@ vGradient = shortcut (linearGradient (straight sideBottom))
 -------------------------------------------------------------------------------
 
 repeatingLinearGradient :: Direction -> Ramp -> BackgroundImage
-repeatingLinearGradient d xs = other $ Value $
-  let Value v = "repeating-linear-gradient(" <> value d <> "," <> ramp xs <> ")"
-   in browsers <> v
+repeatingLinearGradient d xs = other $
+  "repeating-linear-gradient(" <> value d <> "," <> ramp xs <> ")"
 
 hRepeatingGradient, vRepeatingGradient :: Color -> Color -> BackgroundImage
 
@@ -105,14 +103,12 @@ farthestCorner = Extend "farthest-corner"
 -- syntax: @radialGradient sideCenter (circle closestSide) ramp@ renders
 -- @radial-gradient(circle closest-side at center,...)@.
 radialGradient :: Loc l => l -> Radial -> Ramp -> BackgroundImage
-radialGradient d r xs = other $ Value $
-  let Value v = "radial-gradient(" <> value r <> " at " <> value d <> "," <> ramp xs <> ")"
-   in browsers <> v
+radialGradient d r xs = other $
+  "radial-gradient(" <> value r <> " at " <> value d <> "," <> ramp xs <> ")"
 
 repeatingRadialGradient :: Loc l => l -> Radial -> Ramp -> BackgroundImage
-repeatingRadialGradient d r xs = other $ Value $
-  let Value v = "repeating-radial-gradient(" <> value r <> " at " <> value d <> "," <> ramp xs <> ")"
-   in browsers <> v
+repeatingRadialGradient d r xs = other $
+  "repeating-radial-gradient(" <> value r <> " at " <> value d <> "," <> ramp xs <> ")"
 
 -------------------------------------------------------------------------------
 

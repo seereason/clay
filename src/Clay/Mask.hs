@@ -54,8 +54,11 @@ import Clay.Common
 import Clay.Property
 import Clay.Stylesheet
 
+-- | Mask properties are written with the @-webkit-@ prefix as well,
+-- which Chrome needed until version 120 and Safari until 15.4.  The
+-- @-moz-@, @-ms-@ and @-o-@ forms never existed.
 pkey :: Val a => Prefixed -> a -> Css
-pkey k = prefixed (browsers <> k)
+pkey k = prefixed (webkit <> k)
 
 -------------------------------------------------------------------------------
 
@@ -92,11 +95,13 @@ compositeSubtract  = other "subtract"
 compositeIntersect = other "intersect"
 compositeExclude   = other "exclude"
 
+-- | Unprefixed only: @-webkit-mask-composite@ takes the old Porter-Duff
+-- keywords, not these.
 maskComposite :: MaskComposite -> Css
-maskComposite = pkey "mask-composite"
+maskComposite = key "mask-composite"
 
 maskComposites :: [MaskComposite] -> Css
-maskComposites = pkey "mask-composite"
+maskComposites = key "mask-composite"
 
 -------------------------------------------------------------------------------
 

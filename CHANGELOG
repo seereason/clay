@@ -69,6 +69,15 @@ CHANGELOG
         and the other sides, their colour, style and width variants,
         the four-value `outlineColor4`, `outlineStyle4` and
         `outlineWidth4`, and `maskAttachment(s)`.
+    - Drop obsolete vendor prefixes.  Gradients are written once,
+      unprefixed, instead of also as `-webkit-`, `-moz-`, `-ms-` and
+      `-o-` gradients, which expect an older syntax: a prefixed mask
+      property was paired with a prefixed gradient, so
+      `-webkit-mask-image` got the invalid
+      `-webkit-linear-gradient(to bottom,...)`.  Mask properties keep
+      only the `-webkit-` prefix that Chrome and Safari needed;
+      `mask-composite` is unprefixed, since `-webkit-mask-composite`
+      takes different keywords.
 
   0.16.2:
     - Fix the alpha channel produced by `lighten` and `darken`.  They
