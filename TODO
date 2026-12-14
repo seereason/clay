@@ -1,0 +1,114 @@
+TODO
+
+Remaining items from the audit of Clay against the current CSS
+specifications.  Fixed items are listed in CHANGELOG under 0.17.0.
+
+Correctness
+-----------
+
+  - A property written after a nested rule or query in the same scope
+    is moved before it, because a scope's properties are rendered as
+    one block:
+
+        "a" ? do color red; query all [] (color blue); color green
+
+    renders a{color:#ff0000;color:#008000}@media all{a{color:#0000ff}},
+    so the query wins where the source says green should.  Fixing this
+    means splitting a scope's properties into a block before and after
+    each nested rule.
+
+  - Keyframe and animation names are not escaped: keyframes "a}b" and
+    animationName "x;y" are written out raw.  They are identifiers and
+    should take an Ident, as byClass and byId do.
+
+  - @import: the URL is not quoted, and an import can be emitted
+    inside a nested rule, where browsers ignore it.
+
+  - not (hover <> focus) renders :not(:hover,:focus), which means
+    "neither", not "not both".
+
+  - The background shorthand never emits the "/" between position and
+    size.
+
+  - sideMiddle renders "middle", which is not a background-position
+    keyword.
+
+  - cursorUrl does not add the fallback keyword that cursor requires
+    after a url, so the declaration is invalid.
+
+  - Empty lists render invalid values: transitions, animations, filters
+    and gridTemplateColumns given [] produce an empty value or "none"
+    where the property does not accept it.
+
+  - Non-standard values in Clay.Dynamic: user-select offers toggle and
+    element but lacks auto and contain, and user-input and user-focus
+    are in no current spec.
+
+Types
+-----
+
+  - flex, flexGrow and flexShrink take Int, so 0.5 can't be written.
+  - translateX and translateY can't take a percentage.
+  - fr and max-content are allowed inside calc(), where they are invalid.
+  - "available" is not a CSS keyword; the standard one is "stretch".
+  - font caption (and the other system font keywords) don't type-check.
+  - Many keyword types accept values their property doesn't, through
+    shared or derived classes: borderStyle wavy, boxSizing paddingBox,
+    borderCollapse hidden, FontSize auto, textDecorationStyle groove.
+  - none and auto are accepted as colors.
+  - Media resolution values must be whole numbers.
+  - Colour conversions truncate channels instead of rounding.
+
+Prefixes
+--------
+
+  - Gradients and masks were cleaned up in 0.17.0.  calc() is still
+    emitted five times, including -ms-calc and -o-calc, which never
+    existed, and keyframes, filters, transforms and transitions get
+    similar dead prefixes (@-ms-keyframes, @-o-keyframes, ...).
+
+Missing features
+----------------
+
+  - At-rules: @layer, @supports, @container, @scope, @property,
+    @starting-style.
+  - Selectors: :is, :where, :has, :focus-visible, :focus-within,
+    ::marker, ::placeholder, ::part; attribute i and s flags.
+  - Custom properties (--x) and var().
+  - Media queries: range syntax, "or", queries without a media type,
+    and the hover, pointer, prefers-reduced-motion, prefers-contrast and
+    forced-colors features.
+  - Colour: currentcolor, hwb, lab, lch, oklab, oklch, color(),
+    color-mix(), relative colour syntax, light-dark().
+  - Images and effects: conic gradients, flexible colour stops, corner
+    directions in gradients, backdrop-filter, mix-blend-mode, isolation,
+    clip-path.
+  - Layout: logical properties and the inset shorthand; display:
+    contents and flow-root; repeat(), minmax() and subgrid in grids;
+    place-*, justify-items and justify-self; container units, the newer
+    viewport units and the newer math functions.
+  - Fonts and text: font-display, unicode-range, font-feature-settings,
+    font-variation-settings and the font-variant-* properties; generic
+    families such as system-ui; text-decoration-thickness and
+    text-underline-offset; writing modes; counters.
+  - Motion: steps(jump-*), linear(), transition-behavior,
+    animation-fill-mode both, and the separate translate, rotate and
+    scale properties.
+  - A perspective property (the perspective() function exists).
+
+Downstream
+----------
+
+  - The happstack-ghcjs server.project and client.project.ghc9 take
+    clay and sr-clay from the installed package set, so they don't
+    build against 0.17 until local packages (clay, sr-clay, webmodule)
+    are added or the package set is updated.
+  - seereason Base/TextFade.hs writes its mask gradient by hand to
+    avoid the prefixed-gradient bug fixed in 0.17.0; it could now use
+    maskImage (linearGradient ...).
+  - seereason Base/ColorContrast.hs has its own hslToRgba, which could
+    be replaced by toRgba now that the HSL scale is consistent (it
+    rounds where toRgba truncates).
+  - The gradient prefix change alters CSS from seereason's Sundial
+    theme and alderon2's TextFade test, so happstack test fixtures
+    that include them will need new checksums.
