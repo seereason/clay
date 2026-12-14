@@ -1,6 +1,7 @@
 CHANGELOG
 
   0.17.0:
+    - Add `gridTemplateRows` and `gridTemplateAreas`.
     - Render nested rules, media queries, keyframes and font faces in
       source order.  They used to be grouped by kind, with media
       queries always last, so a query could override a rule written

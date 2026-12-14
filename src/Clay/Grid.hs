@@ -13,6 +13,8 @@ module Clay.Grid
     -- $gridIntro
     gridGap
   , gridTemplateColumns
+  , gridTemplateRows
+  , gridTemplateAreas
 
     -- * Size and location
     --
@@ -52,7 +54,7 @@ module Clay.Grid
 where
 
 import qualified Clay.Common as Com
-import           Clay.Property (Val, Value, noCommas, value)
+import           Clay.Property (Val, Value, literal, noCommas, value)
 import           Clay.Size (Size)
 import           Clay.Stylesheet (Css, key)
 import           Data.Char (isNumber)
@@ -110,6 +112,21 @@ gridGap = key "grid-gap"
 -- | Property defines the line names and track sizing functions of the grid columns.
 gridTemplateColumns :: [Size a] -> Css
 gridTemplateColumns = key "grid-template-columns" . noCommas
+
+-- | Property defines the line names and track sizing functions of the grid rows.
+gridTemplateRows :: [Size a] -> Css
+gridTemplateRows = key "grid-template-rows" . noCommas
+
+-- | Property names grid areas, one string per row of the grid, with the
+-- area names in each row separated by spaces.  The strings are data, so
+-- they are quoted and escaped as needed.  An empty list renders @none@.
+--
+-- @
+-- gridTemplateAreas [\"header header\", \"sidebar main\"]
+-- @
+gridTemplateAreas :: [Text] -> Css
+gridTemplateAreas [] = key "grid-template-areas" ("none" :: Value)
+gridTemplateAreas as = key "grid-template-areas" (noCommas (map literal as))
 
 -- $sizeAndLocationIntro
 --

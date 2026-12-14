@@ -11,6 +11,20 @@ import Clay
 
 spec :: Spec
 spec = do
+  describe "grid templates" $ do
+
+    "{grid-template-rows:1fr 2em}"
+      `shouldRenderFrom`
+      gridTemplateRows [fr 1, em 2]
+
+    "{grid-template-areas:\"header header\" \"sidebar main\"}"
+      `shouldRenderFrom`
+      gridTemplateAreas ["header header", "sidebar main"]
+
+    "{grid-template-areas:none}"
+      `shouldRenderFrom`
+      gridTemplateAreas []
+
   describe "grid row start" $ do
 
     "{grid-row-start:auto}"
