@@ -4,6 +4,7 @@ module Clay.RenderSpec where
 import Clay.Render (htmlInline, withBanner)
 import Test.Hspec
 import Clay
+import qualified Clay.Media
 
 spec :: Spec
 spec = do
@@ -38,3 +39,26 @@ spec = do
         it "renders !important" $ do
             renderWith compact [] (important $ background red) `shouldBe` "{background:#ff0000 !important}"
 
+    describe "rule order" $ do
+        it "keeps a media query before a later plain rule" $ do
+            let css = do query Clay.Media.screen [] (p ? color red)
+                         p ? color blue
+            renderWith compact [] css `shouldBe`
+                "@media screen{p{color:#ff0000}}p{color:#0000ff}"
+        it "keeps a plain rule before a later media query" $ do
+            let css = do p ? color blue
+                         query Clay.Media.screen [] (p ? color red)
+            renderWith compact [] css `shouldBe`
+                "p{color:#0000ff}@media screen{p{color:#ff0000}}"
+        it "keeps nested rules and queries in source order within a scope" $ do
+            let css = Clay.div ? do
+                        color white
+                        query Clay.Media.print [] (color black)
+                        p ? color blue
+            renderWith compact [] css `shouldBe`
+                "div{color:#ffffff}@media print{div{color:#000000}}div p{color:#0000ff}"
+        it "still puts @import before other rules" $ do
+            let css = do p ? color blue
+                         importUrl "a.css"
+            renderWith compact [] css `shouldBe`
+                "@import url(a.css);p{color:#0000ff}"

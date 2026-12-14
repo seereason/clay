@@ -199,28 +199,29 @@ face cfg rs = mconcat
   , rules cfg [] rs
   ]
 
+-- | Render a scope.  The scope's own properties are merged into a single
+-- block, and @\@import@s are hoisted since CSS ignores them after other
+-- rules.  Everything else (nested rules, media queries, keyframes and
+-- font faces) is emitted in source order, because the cascade resolves
+-- ties by order of appearance.
+
 rules :: Config -> [App] -> [Rule] -> Builder
 rules cfg sel rs = mconcat
   [ rule cfg sel (mapMaybe property rs)
   , newline cfg
-  ,             imp    cfg              `foldMap` mapMaybe imports rs
-  ,             kframe cfg              `foldMap` mapMaybe kframes rs
-  ,             face   cfg              `foldMap` mapMaybe faces   rs
-  , (\(a, b) -> rules  cfg (a : sel) b) `foldMap` mapMaybe nested  rs
-  , (\(a, b) -> query  cfg  a   sel  b) `foldMap` mapMaybe queries rs
+  , imp cfg `foldMap` mapMaybe imports rs
+  , foldMap other rs
   ]
   where property (Property m k v) = Just (m, k, v)
         property _                = Nothing
-        nested   (Nested a ns   ) = Just (a, ns)
-        nested   _                = Nothing
-        queries  (Query q ns    ) = Just (q, ns)
-        queries  _                = Nothing
-        kframes  (Keyframe fs   ) = Just fs;
-        kframes  _                = Nothing
-        faces    (Face ns       ) = Just ns
-        faces    _                = Nothing
         imports  (Import i      ) = Just i
         imports  _                = Nothing
+        other    (Nested a ns   ) = rules  cfg (a : sel) ns
+        other    (Query q ns    ) = query  cfg q sel ns
+        other    (Keyframe fs   ) = kframe cfg fs
+        other    (Face ns       ) = face   cfg ns
+        other    (Property {}   ) = mempty
+        other    (Import _      ) = mempty
 
 imp :: Config -> Text -> Builder
 imp cfg t =

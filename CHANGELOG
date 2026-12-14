@@ -6,6 +6,13 @@ CHANGELOG
       a fraction, so the result was scaled by 255: `darken 0.2` on an
       opaque colour gave `rgba(r,g,b,51.0)`.  Browsers reject that and
       discard the declaration, so the colour appeared unchanged.
+    - Render nested rules, media queries, keyframes and font faces in
+      source order.  They used to be grouped by kind, with media
+      queries always last, so a query could override a rule written
+      after it.  A scope's own properties still come first as a
+      single block, and `@import`s are still hoisted above other
+      rules.  Stylesheets that put a rule after a query in the same
+      scope will now render in a different order.
 
   0.16.1:
     - Add support for overscroll-behaviour
