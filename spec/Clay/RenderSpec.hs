@@ -62,3 +62,34 @@ spec = do
                          importUrl "a.css"
             renderWith compact [] css `shouldBe`
                 "@import url(a.css);p{color:#0000ff}"
+    describe "escaping" $ do
+        it "escapes byClass names" $ do
+            renderWith compact [] (star # byClass "md:flex" ? color red) `shouldBe`
+                ".md\\:flex{color:#ff0000}"
+        it "escapes a leading digit in byId names" $ do
+            renderWith compact [] (star # byId "2col" ? color red) `shouldBe`
+                "#\\32 col{color:#ff0000}"
+        it "leaves selector string literals as written" $ do
+            renderWith compact [] (".foo.bar" ? color red) `shouldBe`
+                ".foo.bar{color:#ff0000}"
+        it "renders plain attribute values unchanged" $ do
+            renderWith compact [] (input # ("type" @= "text") ? color red) `shouldBe`
+                "input[type='text']{color:#ff0000}"
+        it "escapes quotes in attribute values" $ do
+            renderWith compact [] (a # ("href" @= "x'] , body { color: red } a[x='") ? color red) `shouldBe`
+                "a[href='x\\'] , body { color: red } a[x=\\'']{color:#ff0000}"
+        it "escapes backslashes and newlines in attribute values" $ do
+            renderWith compact [] (a # ("title" ^= "a\\b\nc") ? color red) `shouldBe`
+                "a[title^='a\\\\b\\a c']{color:#ff0000}"
+        it "passes CSS escapes in strings through" $ do
+            renderWith compact [] (content (stringContent "\\f101")) `shouldBe`
+                "{content:\"\\f101\"}"
+        it "escapes a trailing backslash in strings" $ do
+            renderWith compact [] (content (stringContent "My \"F\\")) `shouldBe`
+                "{content:\"My \\\"F\\\\\"}"
+        it "escapes newlines in strings" $ do
+            renderWith compact [] (content (stringContent "a\nb")) `shouldBe`
+                "{content:\"a\\a b\"}"
+        it "stops a comment from closing early" $ do
+            renderWith pretty [] ("evil */ } body { x" `commenting` display displayNone) `shouldBe`
+                withBanner "\n{\n  display : none /* evil * / } body { x */;\n}\n\n"

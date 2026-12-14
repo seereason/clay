@@ -12,6 +12,8 @@ module Clay.Selector where
 import Data.String
 import Data.Text (Text)
 
+import Clay.Property (escapeIdentifier)
+
 import qualified Data.Text as Text
 
 -- | The star selector applies to all elements. Maps to @*@ in CSS.
@@ -67,17 +69,21 @@ with (In (SelectorF (Refinement fs) e)) (Refinement ps) = In (SelectorF (Refinem
 (#) :: Selector -> Refinement -> Selector
 (#) = with
 
--- | Filter elements by id. The preferred syntax is to enable
--- @OverloadedStrings@ and use @\"#id-name\"@.
+-- | Filter elements by id. The id is escaped, so any text matches exactly
+-- that id: @byId \"2col\"@ renders as @#\\32 col@.  With
+-- @OverloadedStrings@ you can also write @\"#id-name\"@, which is used
+-- as written.
 
 byId :: Text -> Refinement
-byId = Refinement . pure . Id
+byId = Refinement . pure . Id . escapeIdentifier
 
--- | Filter elements by class. The preferred syntax is to enable
--- @OverloadedStrings@ and use @\".class-name\"@.
+-- | Filter elements by class. The class name is escaped, so any text matches
+-- exactly that class: @byClass \"md:flex\"@ renders as @.md\\:flex@.  With
+-- @OverloadedStrings@ you can also write @\".class-name\"@, which is used
+-- as written.
 
 byClass :: Text -> Refinement
-byClass = Refinement . pure . Class
+byClass = Refinement . pure . Class . escapeIdentifier
 
 -- | Filter elements by pseudo selector or pseudo class. The preferred syntax
 -- is to enable @OverloadedStrings@ and use @\":pseudo-selector\"@ or use one

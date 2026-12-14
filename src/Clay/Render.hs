@@ -294,7 +294,7 @@ properties cfg xs =
                       else ""
                 imptant = maybe "" ((" " <>) . fromText) . foldMap _Important $ ms
                 comm = case (foldMap _Comment ms, comments cfg) of
-                  (Just c, True) -> " /* " <> fromText (unCommentText c) <> " */"
+                  (Just c, True) -> " /* " <> fromText (Text.replace "*/" "* /" (unCommentText c)) <> " */"
                   _              -> mempty
              in mconcat [ind, fromText k, pad, ":", sep cfg, fromText v, imptant, comm]
 
@@ -319,13 +319,14 @@ predicate ft = mconcat $
     Id           a   -> [ "#" , fromText a                                             ]
     Class        a   -> [ "." , fromText a                                             ]
     Attr         a   -> [ "[" , fromText a,                     "]"                    ]
-    AttrVal      a v -> [ "[" , fromText a,  "='", fromText v, "']"                    ]
-    AttrBegins   a v -> [ "[" , fromText a, "^='", fromText v, "']"                    ]
-    AttrEnds     a v -> [ "[" , fromText a, "$='", fromText v, "']"                    ]
-    AttrContains a v -> [ "[" , fromText a, "*='", fromText v, "']"                    ]
-    AttrSpace    a v -> [ "[" , fromText a, "~='", fromText v, "']"                    ]
-    AttrHyph     a v -> [ "[" , fromText a, "|='", fromText v, "']"                    ]
+    AttrVal      a v -> [ "[" , fromText a,  "=", str v, "]" ]
+    AttrBegins   a v -> [ "[" , fromText a, "^=", str v, "]" ]
+    AttrEnds     a v -> [ "[" , fromText a, "$=", str v, "]" ]
+    AttrContains a v -> [ "[" , fromText a, "*=", str v, "]" ]
+    AttrSpace    a v -> [ "[" , fromText a, "~=", str v, "]" ]
+    AttrHyph     a v -> [ "[" , fromText a, "|=", str v, "]" ]
     Pseudo       a   -> [ ":" , fromText a                                             ]
     PseudoFunc   a p -> [ ":" , fromText a, "(", intercalate "," (map fromText p), ")" ]
     PseudoElem   a   -> [ "::", fromText a                                             ]
+  where str = fromText . escapeString '\''
 

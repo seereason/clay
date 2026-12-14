@@ -13,6 +13,16 @@ CHANGELOG
       single block, and `@import`s are still hoisted above other
       rules.  Stylesheets that put a rule after a query in the same
       scope will now render in a different order.
+    - Escape text that could break out of its context in the output:
+      - `byClass` and `byId` escape their names as CSS identifiers, so
+        `byClass "md:flex"` renders `.md\:flex`.  Selector string
+        literals such as `".foo.bar"` are still used as written.
+      - Attribute selector values are escaped as strings, so a quote
+        in the value can no longer end the selector.
+      - Quoted strings (`content`, font families, urls) escape a
+        trailing backslash and newlines.  Backslash escapes such as
+        `"\\f101"` are still passed through.
+      - A `*/` in a comment no longer ends the comment early.
 
   0.16.1:
     - Add support for overscroll-behaviour
