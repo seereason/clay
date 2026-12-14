@@ -32,6 +32,22 @@ CHANGELOG
         out of its quotes).  `stringContent` takes a `Literal`, and
         `quote` escapes its argument fully.
       - A `*/` in a comment no longer ends the comment early.
+    - Fix colours:
+      - HSL saturation and lightness are percentages, 0 to 100, as in
+        CSS: `hsl 120 50 50` renders `hsl(120,50%,50%)`.  They were
+        rendered as percentages but converted as fractions, so
+        `toRgba`, `toHsla`, `lighten`, `darken` and `lerp` gave wrong
+        colours for HSL, and their results rendered nearly black
+        (`hsl(154,0.787%,0.369%)`).  **Code that wrote fractions
+        (`hsl 120 0.5 0.5`) must now write percentages.**
+      - Alpha values are rendered in plain decimal notation.  Alpha
+        was rendered as the first six characters of its `show` form,
+        so any alpha below 0.1 came out in exponent notation (0.012
+        as `1.2e-2`, 0.0123 as `1.23e-`), which browsers reject.
+      - Out-of-range values are clamped when rendered: channels to
+        0–255, saturation and lightness to 0–100%, and alpha to 0–1.
+        Hues wrap round the colour wheel.  `rgb 300 0 0` used to
+        render the invalid `#12c0000`.
 
   0.16.2:
     - Fix the alpha channel produced by `lighten` and `darken`.  They

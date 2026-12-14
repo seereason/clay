@@ -190,12 +190,20 @@ data Color
 
 -- * Color constructors.
 
+-- | A colour from red, green and blue channels of 0 to 255, and an alpha
+-- fraction of 0 to 1.  Values out of range are clamped when the colour
+-- is rendered.
 rgba :: Integer -> Integer -> Integer -> Float -> Color
 rgba = Rgba
 
 rgb :: Integer -> Integer -> Integer -> Color
 rgb r g b = rgba r g b 1
 
+-- | A colour from a hue in degrees, saturation and lightness as
+-- percentages of 0 to 100, and an alpha fraction of 0 to 1, as written
+-- in CSS: @hsla 120 50 50 0.5@ is @hsla(120,50%,50%,0.5)@.  The hue
+-- wraps round the colour wheel, and the other values are clamped when
+-- the colour is rendered.
 hsla :: Integer -> Float -> Float -> Float -> Color
 hsla = Hsla
 
@@ -232,8 +240,11 @@ setA _ o              = o
 toRgba :: Color -> Color
 toRgba color =
     case color of
-        Hsla h s l a -> toRgba' rgb' a
-              where sextant = fromIntegral h / 60.0
+        Hsla h0 s0 l0 a -> toRgba' rgb' a
+              where h = h0 `mod` 360
+                    s = clampUnit (s0 / 100)
+                    l = clampUnit (l0 / 100)
+                    sextant = fromIntegral h / 60.0
                     chroma = (s *) . (1.0 -) . abs $ (2.0 * l) - 1.0
                     x = (chroma *) . (1.0 -) . abs $ (sextant `fracMod` 2) - 1.0
                     lightnessAdjustment = l - (chroma / 2.0)
@@ -256,10 +267,10 @@ toRgba color =
 toHsla :: Color -> Color
 toHsla color =
     case color of
-        Rgba redComponent greenComponent blueComponent alphaComponent -> Hsla h (decimalRound s 3) (decimalRound l 3) alphaComponent
-            where r = fromIntegral redComponent   / 255.0
-                  g = fromIntegral greenComponent / 255.0
-                  b = fromIntegral blueComponent  / 255.0
+        Rgba redComponent greenComponent blueComponent alphaComponent -> Hsla h (decimalRound (s * 100) 1) (decimalRound (l * 100) 1) alphaComponent
+            where r = fromIntegral (clampChannel redComponent)   / 255.0
+                  g = fromIntegral (clampChannel greenComponent) / 255.0
+                  b = fromIntegral (clampChannel blueComponent)  / 255.0
 
                   minColor = minimum [r, g, b]
                   maxColor = maximum [r, g, b]
@@ -300,6 +311,12 @@ infixl 6 -.
 
 clampChannel :: Ord a => Num a => a -> a
 clampChannel i = max (min i (fromIntegral (255 :: Integer))) (fromIntegral (0 :: Integer))
+
+clampUnit :: Float -> Float
+clampUnit = max 0 . min 1
+
+clampPercent :: Float -> Float
+clampPercent = max 0 . min 100
 
 -- | The alpha of the bound colour is 1, not 255: 'Color's alpha
 -- channel is a fraction, as the rendered @rgba()@ requires, not a byte
@@ -352,15 +369,27 @@ lerp factor startColor boundColor =
 instance Val Color where
   value clr =
     case clr of
-      Rgba r g b 1.0 -> Value $ mconcat ["#",  p' r, p' g, p' b]
-      Rgba r g b a   -> Value $ mconcat ["rgba(", p r, ",", p g, ",", p b, ",", ah a, ")"]
-      Hsla h s l 1.0 -> Value $ mconcat ["hsl(",  p h, ",", f s, ",", f l,            ")"]
-      Hsla h s l a   -> Value $ mconcat ["hsla(", p h, ",", f s, ",", f l, ",", ah a, ")"]
+      Rgba r g b a
+        | alpha a == 1 -> Value $ mconcat ["#",  hex r, hex g, hex b]
+        | otherwise    -> Value $ mconcat ["rgba(", chan r, ",", chan g, ",", chan b, ",", num (alpha a), ")"]
+      Hsla h s l a
+        | alpha a == 1 -> Value $ mconcat ["hsl(",  hue h, ",", pct s, ",", pct l,                    ")"]
+        | otherwise    -> Value $ mconcat ["hsla(", hue h, ",", pct s, ",", pct l, ",", num (alpha a), ")"]
       Other o        -> o
-    where p  = fromString . show
-          p' = fromString . printf "%02x"
-          f  = fromString . printf "%.4f%%"
-          ah = fromString . take 6 . show
+    where chan  = fromString . show . clampChannel
+          hex   = fromString . printf "%02x" . clampChannel
+          hue h = fromString (show (h `mod` 360))
+          pct x = num (clampPercent x) <> "%"
+          alpha = clampUnit
+
+-- | Render a number in plain decimal notation, never with an exponent,
+-- to five places with trailing zeros dropped.
+num :: Float -> Prefixed
+num x = fromString (trim (printf "%.5f" x))
+  where trim t = case dropWhileEnd (== '0') t of
+                   t' | last t' == '.' -> init t'
+                      | otherwise      -> t'
+        dropWhileEnd p = reverse . dropWhile p . reverse
 
 instance None    Color where none    = Other "none"
 instance Auto    Color where auto    = Other "auto"
