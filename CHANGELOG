@@ -1,11 +1,6 @@
 CHANGELOG
 
-  0.16.2:
-    - Fix the alpha channel produced by `lighten` and `darken`.  They
-      lerped towards a bound colour whose alpha was 255, but alpha is
-      a fraction, so the result was scaled by 255: `darken 0.2` on an
-      opaque colour gave `rgba(r,g,b,51.0)`.  Browsers reject that and
-      discard the declaration, so the colour appeared unchanged.
+  0.17.0:
     - Render nested rules, media queries, keyframes and font faces in
       source order.  They used to be grouped by kind, with media
       queries always last, so a query could override a rule written
@@ -14,15 +9,35 @@ CHANGELOG
       rules.  Stylesheets that put a rule after a query in the same
       scope will now render in a different order.
     - Escape text that could break out of its context in the output:
-      - `byClass` and `byId` escape their names as CSS identifiers, so
-        `byClass "md:flex"` renders `.md\:flex`.  Selector string
-        literals such as `".foo.bar"` are still used as written.
+      - `byClass` and `byId` take an `Ident` and escape their names
+        as CSS identifiers, so `byClass "md:flex"` renders
+        `.md\:flex`.  Build an `Ident` with `ident` (data, also used
+        for string literals) or `preEscapedIdent` (CSS source, whose
+        escapes are kept).  Code passing a `Text` variable must now
+        wrap it in `ident`.  Selector string literals such as
+        `".foo.bar"` are still used as written.
       - Attribute selector values are escaped as strings, so a quote
         in the value can no longer end the selector.
-      - Quoted strings (`content`, font families, urls) escape a
-        trailing backslash and newlines.  Backslash escapes such as
-        `"\\f101"` are still passed through.
+      - Quoted strings (`content`, font families, urls) are now
+        treated as data: every character, backslashes included, is
+        shown as written.  **This changes output**: `stringContent
+        "\\f101"` used to show the icon U+F101 and now shows the text
+        `\f101`.  Write `stringContent (preEscapedLiteral "\\f101")`
+        or `stringContent "\xf101"` instead.
+      - `Literal` now holds an escaped string body.  Its constructor
+        is renamed to `LiteralBody`, so code using `Literal "..."`
+        must choose `literal` (data) or `preEscapedLiteral` (CSS
+        source, whose escapes are kept but which still can't break
+        out of its quotes).  `stringContent` takes a `Literal`, and
+        `quote` escapes its argument fully.
       - A `*/` in a comment no longer ends the comment early.
+
+  0.16.2:
+    - Fix the alpha channel produced by `lighten` and `darken`.  They
+      lerped towards a bound colour whose alpha was 255, but alpha is
+      a fraction, so the result was scaled by 255: `darken 0.2` on an
+      opaque colour gave `rgba(r,g,b,51.0)`.  Browsers reject that and
+      discard the declaration, so the colour appeared unchanged.
 
   0.16.1:
     - Add support for overscroll-behaviour
