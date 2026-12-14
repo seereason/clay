@@ -12,7 +12,7 @@ module Clay.Selector where
 import Data.String
 import Data.Text (Text)
 
-import Clay.Property (escapeIdentifier)
+import Clay.Property (Ident (..))
 
 import qualified Data.Text as Text
 
@@ -69,21 +69,23 @@ with (In (SelectorF (Refinement fs) e)) (Refinement ps) = In (SelectorF (Refinem
 (#) :: Selector -> Refinement -> Selector
 (#) = with
 
--- | Filter elements by id. The id is escaped, so any text matches exactly
--- that id: @byId \"2col\"@ renders as @#\\32 col@.  With
--- @OverloadedStrings@ you can also write @\"#id-name\"@, which is used
--- as written.
+-- | Filter elements by id.  A string literal is the id itself and is
+-- escaped as needed: @byId \"2col\"@ renders as @#\\32 col@.  Use
+-- 'Clay.Property.preEscapedIdent' to write CSS escapes yourself.  With
+-- @OverloadedStrings@ you can also write the selector @\"#id-name\"@,
+-- which is used as written.
 
-byId :: Text -> Refinement
-byId = Refinement . pure . Id . escapeIdentifier
+byId :: Ident -> Refinement
+byId = Refinement . pure . Id . identSource
 
--- | Filter elements by class. The class name is escaped, so any text matches
--- exactly that class: @byClass \"md:flex\"@ renders as @.md\\:flex@.  With
--- @OverloadedStrings@ you can also write @\".class-name\"@, which is used
--- as written.
+-- | Filter elements by class.  A string literal is the class name itself
+-- and is escaped as needed: @byClass \"md:flex\"@ renders as
+-- @.md\\:flex@.  Use 'Clay.Property.preEscapedIdent' to write CSS escapes
+-- yourself.  With @OverloadedStrings@ you can also write the selector
+-- @\".class-name\"@, which is used as written.
 
-byClass :: Text -> Refinement
-byClass = Refinement . pure . Class . escapeIdentifier
+byClass :: Ident -> Refinement
+byClass = Refinement . pure . Class . identSource
 
 -- | Filter elements by pseudo selector or pseudo class. The preferred syntax
 -- is to enable @OverloadedStrings@ and use @\":pseudo-selector\"@ or use one

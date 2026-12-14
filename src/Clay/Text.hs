@@ -213,7 +213,7 @@ alignSide :: Side -> TextAlign
 alignSide = TextAlign . value
 
 alignString :: Char -> TextAlign
-alignString = TextAlign . value . Literal . fromString . return
+alignString = TextAlign . value . literal . pack . return
 
 textAlign :: TextAlign -> Css
 textAlign = key "text-align"
@@ -414,14 +414,18 @@ newtype Content = Content Value
 attrContent :: Text -> Content
 attrContent a = Content ("attr(" <> value a <> ")")
 
-stringContent :: Text -> Content
-stringContent = Content . value . Literal
+-- | A string for @content@.  A string literal or 'literal' is shown as
+-- written; use 'preEscapedLiteral' to write CSS escapes, as in
+-- @stringContent (preEscapedLiteral \"\\\\f101\")@ for an icon font.
+
+stringContent :: Literal -> Content
+stringContent = Content . value
 
 uriContent :: Text -> Content
-uriContent u = Content ("uri(" <> value (Literal u) <> ")")
+uriContent u = Content ("uri(" <> value (literal u) <> ")")
 
 urlContent :: Text -> Content
-urlContent u = Content ("url(" <> value (Literal u) <> ")")
+urlContent u = Content ("url(" <> value (literal u) <> ")")
 
 openQuote, closeQuote, noOpenQuote, noCloseQuote :: Content
 

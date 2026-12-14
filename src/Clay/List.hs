@@ -91,7 +91,7 @@ listStyleImage :: ListStyleImage -> Css
 listStyleImage = key "list-style-image"
 
 imageUrl :: Text -> ListStyleImage
-imageUrl u = ListStyleImage ("url(" <> value (Literal u) <> ")")
+imageUrl u = ListStyleImage ("url(" <> value (literal u) <> ")")
 
 listStyle :: ListStyleType -> ListStylePosition -> ListStyleImage -> Css
 listStyle a b c = key "list-style" (a ! b ! c)

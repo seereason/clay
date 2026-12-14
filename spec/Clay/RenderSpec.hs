@@ -69,6 +69,24 @@ spec = do
         it "escapes a leading digit in byId names" $ do
             renderWith compact [] (star # byId "2col" ? color red) `shouldBe`
                 "#\\32 col{color:#ff0000}"
+        it "escapes a lone dash in byId names" $ do
+            renderWith compact [] (star # byId "-" ? color red) `shouldBe`
+                "#\\-{color:#ff0000}"
+        it "treats ident as data" $ do
+            renderWith compact [] (star # byClass (ident "a\\b") ? color red) `shouldBe`
+                ".a\\\\b{color:#ff0000}"
+        it "passes escapes in pre-escaped identifiers through" $ do
+            renderWith compact [] (star # byClass (preEscapedIdent "md\\:flex") ? color red) `shouldBe`
+                ".md\\:flex{color:#ff0000}"
+        it "escapes syntax in pre-escaped identifiers" $ do
+            renderWith compact [] (star # byClass (preEscapedIdent "a{b") ? color red) `shouldBe`
+                ".a\\{b{color:#ff0000}"
+        it "escapes a leading digit in pre-escaped identifiers" $ do
+            renderWith compact [] (star # byClass (preEscapedIdent "2col") ? color red) `shouldBe`
+                ".\\32 col{color:#ff0000}"
+        it "keeps a trailing hex escape from absorbing a combinator" $ do
+            renderWith compact [] (star # byClass (preEscapedIdent "\\31") Clay.** p ? color red) `shouldBe`
+                ".\\31  p{color:#ff0000}"
         it "leaves selector string literals as written" $ do
             renderWith compact [] (".foo.bar" ? color red) `shouldBe`
                 ".foo.bar{color:#ff0000}"
@@ -81,15 +99,25 @@ spec = do
         it "escapes backslashes and newlines in attribute values" $ do
             renderWith compact [] (a # ("title" ^= "a\\b\nc") ? color red) `shouldBe`
                 "a[title^='a\\\\b\\a c']{color:#ff0000}"
-        it "passes CSS escapes in strings through" $ do
-            renderWith compact [] (content (stringContent "\\f101")) `shouldBe`
-                "{content:\"\\f101\"}"
-        it "escapes a trailing backslash in strings" $ do
-            renderWith compact [] (content (stringContent "My \"F\\")) `shouldBe`
-                "{content:\"My \\\"F\\\\\"}"
-        it "escapes newlines in strings" $ do
-            renderWith compact [] (content (stringContent "a\nb")) `shouldBe`
-                "{content:\"a\\a b\"}"
+    describe "string literals" $ do
+        let renders lit txt = renderWith compact [] (content (stringContent lit)) `shouldBe` txt
+        it "treats a string literal as data" $
+            "\\f101" `renders` "{content:\"\\\\f101\"}"
+        it "treats literal as data" $
+            literal "a\\b" `renders` "{content:\"a\\\\b\"}"
+        it "escapes quotes and a trailing backslash in data" $
+            "My \"F\\" `renders` "{content:\"My \\\"F\\\\\"}"
+        it "escapes newlines in data" $
+            "a\nb" `renders` "{content:\"a\\a b\"}"
+        it "passes escapes in pre-escaped source through" $
+            preEscapedLiteral "\\26 B\\\"" `renders` "{content:\"\\26 B\\\"\"}"
+        it "terminates a trailing hex escape in source" $
+            preEscapedLiteral "\\f101" `renders` "{content:\"\\f101 \"}"
+        it "keeps a hex escape intact when concatenated" $
+            (preEscapedLiteral "\\f101" <> "a") `renders` "{content:\"\\f101 a\"}"
+        it "repairs a bare quote, newline and trailing backslash in source" $
+            preEscapedLiteral "a\"b\nc\\" `renders` "{content:\"a\\\"b\\a c\\\\\"}"
+    describe "comments" $ do
         it "stops a comment from closing early" $ do
             renderWith pretty [] ("evil */ } body { x" `commenting` display displayNone) `shouldBe`
                 withBanner "\n{\n  display : none /* evil * / } body { x */;\n}\n\n"

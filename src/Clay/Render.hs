@@ -136,11 +136,11 @@ withBanner :: Lazy.Text -> Lazy.Text
 withBanner = (<> "\n/* Generated with Clay, http://fvisser.nl/clay */")
 
 kframe :: Config -> Keyframes -> Builder
-kframe cfg (Keyframes ident xs) =
+kframe cfg (Keyframes name xs) =
   foldMap
     ( \(browser, _) ->
       mconcat [ "@" <> fromText browser <> "keyframes "
-              , fromText ident
+              , fromText name
               , newline cfg
               , lbrace cfg
               , newline cfg
