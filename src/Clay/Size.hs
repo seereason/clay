@@ -47,6 +47,10 @@ module Clay.Size
 , lvh
 , dvw
 , dvh
+, svi, svb, svmin, svmax
+, lvi, lvb, lvmin, lvmax
+, dvi, dvb, dvmin, dvmax
+, cqw, cqh, cqi, cqb, cqmin, cqmax
 , fr
 , trackSize
 , maxContent
@@ -61,6 +65,12 @@ module Clay.Size
 , (@*)
 , (*@)
 , (@/)
+, Rounding
+, roundNearest, roundUp, roundDown, roundToZero
+, roundSize
+, modSize
+, remSize
+, absSize
 
 -- * Math functions.
 
@@ -253,6 +263,35 @@ dvw i = SimpleSize (cssNumberText i <> "dvw")
 
 -- | SimpleSize in dvh's (1dvh = 1% of the dynamic viewport's height).
 dvh i = SimpleSize (cssNumberText i <> "dvh")
+
+-- | The small (s), large (l) and dynamic (d) viewport's inline size,
+-- block size, smaller and larger dimension, 1 unit being 1%.
+svi, svb, svmin, svmax, lvi, lvb, lvmin, lvmax, dvi, dvb, dvmin, dvmax :: Number -> Size LengthUnit
+svi   = unit "svi"
+svb   = unit "svb"
+svmin = unit "svmin"
+svmax = unit "svmax"
+lvi   = unit "lvi"
+lvb   = unit "lvb"
+lvmin = unit "lvmin"
+lvmax = unit "lvmax"
+dvi   = unit "dvi"
+dvb   = unit "dvb"
+dvmin = unit "dvmin"
+dvmax = unit "dvmax"
+
+-- | Container query units: 1% of the query container's width, height,
+-- inline size, block size, or its smaller or larger dimension.
+cqw, cqh, cqi, cqb, cqmin, cqmax :: Number -> Size LengthUnit
+cqw   = unit "cqw"
+cqh   = unit "cqh"
+cqi   = unit "cqi"
+cqb   = unit "cqb"
+cqmin = unit "cqmin"
+cqmax = unit "cqmax"
+
+unit :: Text -> Number -> Size LengthUnit
+unit u i = SimpleSize (cssNumberText i <> u)
 
 -- | 'SimpleSize' in fr's (a fractional unit and 1fr is for 1 part of the available space in grid areas).
 fr :: Number -> Size FlexUnit
@@ -462,3 +501,32 @@ instance Num (Angle Turn) where
 instance Fractional (Angle Turn) where
   fromRational = turn . fromRational
   recip  = error  "recip not implemented for Angle"
+
+-------------------------------------------------------------------------------
+-- Stepped value functions (CSS Values 4).  Like 'min' and 'max' they are
+-- math functions in their own right, not wrapped in calc().
+
+-- | How 'roundSize' rounds.
+newtype Rounding = Rounding Text
+
+roundNearest, roundUp, roundDown, roundToZero :: Rounding
+roundNearest = Rounding "nearest"
+roundUp      = Rounding "up"
+roundDown    = Rounding "down"
+roundToZero  = Rounding "to-zero"
+
+-- | Round a size to a multiple of a step: @roundSize roundDown (vw 33)
+-- (px 10)@ renders @round(down, 33vw, 10px)@.
+roundSize :: (Calc a, Calc b) => Rounding -> Size a -> Size b -> Size (SizeCombination a b)
+roundSize (Rounding r) a b = OtherSize (Value (Plain ("round(" <> r <> ", " <> sizeToText a <> ", " <> sizeToText b <> ")")))
+
+-- | The remainder of the first size divided by the second, with the sign
+-- of the divisor (@mod()@) or of the dividend (@rem()@; 'rem' is the
+-- unit).
+modSize, remSize :: (Calc a, Calc b) => Size a -> Size b -> Size (SizeCombination a b)
+modSize a b = OtherSize (Value (Plain ("mod(" <> sizeToText a <> ", " <> sizeToText b <> ")")))
+remSize a b = OtherSize (Value (Plain ("rem(" <> sizeToText a <> ", " <> sizeToText b <> ")")))
+
+-- | The absolute value of a size.
+absSize :: Calc a => Size a -> Size a
+absSize a = OtherSize (Value (Plain ("abs(" <> sizeToText a <> ")")))

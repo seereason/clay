@@ -191,6 +191,13 @@ CHANGELOG
       (`fit-content()`), `repeatTracks` (`repeat()`, with `times`,
       `autoFill` and `autoFit`) and `subgrid`.
 
+    - Units: the small, large and dynamic viewport `i`, `b`, `min` and
+      `max` units (`svi` ... `dvmax`) and the container query units
+      `cqw`, `cqh`, `cqi`, `cqb`, `cqmin` and `cqmax`.  Math functions
+      `roundSize` (`round()`, with `roundNearest`, `roundUp`,
+      `roundDown` and `roundToZero`), `modSize`, `remSize` and
+      `absSize`.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.

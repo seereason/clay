@@ -6,10 +6,6 @@ specifications.  Fixed items are listed in CHANGELOG.
 Missing features
 ----------------
 
-  - Layout: logical properties and the inset shorthand; display:
-    contents and flow-root; repeat(), minmax() and subgrid in grids;
-    place-*, justify-items and justify-self; container units, the newer
-    viewport units and the newer math functions.
   - Fonts and text: font-display, unicode-range, font-feature-settings,
     font-variation-settings and the font-variant-* properties; generic
     families such as system-ui; text-decoration-thickness and
