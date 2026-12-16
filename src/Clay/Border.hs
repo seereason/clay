@@ -13,6 +13,8 @@ module Clay.Border
 -- * Border properties.
 
 , border, borderTop, borderLeft, borderBottom, borderRight
+, borderInline, borderInlineStart, borderInlineEnd
+, borderBlock, borderBlockStart, borderBlockEnd
 , borderColor4, borderColor, borderLeftColor, borderRightColor, borderTopColor, borderBottomColor
 , borderStyle4, borderStyle, borderLeftStyle, borderRightStyle, borderTopStyle, borderBottomStyle
 , borderWidth4, borderWidth, borderLeftWidth, borderRightWidth, borderTopWidth, borderBottomWidth
@@ -90,6 +92,15 @@ outset = Stroke "outset"
 -------------------------------------------------------------------------------
 
 border, borderTop, borderLeft, borderBottom, borderRight :: Size LengthUnit -> Stroke -> Color -> Css
+
+-- | Logical border shorthands (see "Clay.Geometry").
+borderInline, borderInlineStart, borderInlineEnd, borderBlock, borderBlockStart, borderBlockEnd :: Size LengthUnit -> Stroke -> Color -> Css
+borderInline      a b c = key "border-inline"       (a ! b ! c)
+borderInlineStart a b c = key "border-inline-start" (a ! b ! c)
+borderInlineEnd   a b c = key "border-inline-end"   (a ! b ! c)
+borderBlock       a b c = key "border-block"        (a ! b ! c)
+borderBlockStart  a b c = key "border-block-start"  (a ! b ! c)
+borderBlockEnd    a b c = key "border-block-end"    (a ! b ! c)
 
 border        a b c = key "border"        (a ! b ! c)
 borderTop     a b c = key "border-top"    (a ! b ! c)

@@ -172,6 +172,14 @@ CHANGELOG
       (`clipInset`, `clipCircle`, `clipEllipse`, `clipPolygon`,
       `clipPathData`), `clipUrl` and reference boxes.
 
+    - Logical properties: `insetAll` and `inset4` (the `inset`
+      shorthand; `inset` is a border style), `insetInline`,
+      `insetBlock` and their start/end longhands; `inlineSize`,
+      `blockSize` and their min/max forms; `marginInline`,
+      `marginBlock`, `paddingInline`, `paddingBlock` and their
+      start/end longhands; and `borderInline`, `borderBlock` and their
+      start/end forms.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.

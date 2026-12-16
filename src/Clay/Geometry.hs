@@ -3,9 +3,13 @@ module Clay.Geometry
 (
 -- * Positioning.
   size, top, left, bottom, right
+, insetAll, inset4
+, insetInline, insetInlineStart, insetInlineEnd
+, insetBlock, insetBlockStart, insetBlockEnd
 
 -- * Sizing.
 , width, height, minWidth, minHeight, maxWidth, maxHeight
+, inlineSize, blockSize, minInlineSize, minBlockSize, maxInlineSize, maxBlockSize
 
 -- ** Aspect ratio.
 , AspectRatio
@@ -16,10 +20,14 @@ module Clay.Geometry
 -- * Padding.
 , padding
 , paddingTop, paddingLeft, paddingRight, paddingBottom
+, paddingInline, paddingInlineStart, paddingInlineEnd
+, paddingBlock, paddingBlockStart, paddingBlockEnd
 
 -- * Margin.
 , margin
 , marginTop, marginLeft, marginRight, marginBottom
+, marginInline, marginInlineStart, marginInlineEnd
+, marginBlock, marginBlockStart, marginBlockEnd
 )
 where
 
@@ -166,3 +174,49 @@ marginTop     = key "margin-top"
 marginLeft    = key "margin-left"
 marginRight   = key "margin-right"
 marginBottom  = key "margin-bottom"
+
+-------------------------------------------------------------------------------
+-- Logical properties: the inline axis runs along a line of text and the
+-- block axis across lines, so in a horizontal left-to-right writing mode
+-- inline-start is left and block-start is top.
+
+-- | The @inset@ shorthand for 'top', 'right', 'bottom' and 'left', with
+-- one value for all four.  ('Clay.Border.inset' is a border style.)
+insetAll :: Size a -> Css
+insetAll = key "inset"
+
+-- | The @inset@ shorthand with top, right, bottom and left values.
+inset4 :: Size a -> Size a -> Size a -> Size a -> Css
+inset4 a b c d = key "inset" (a ! b ! c ! d)
+
+insetInline, insetInlineStart, insetInlineEnd, insetBlock, insetBlockStart, insetBlockEnd :: Size a -> Css
+insetInline      = key "inset-inline"
+insetInlineStart = key "inset-inline-start"
+insetInlineEnd   = key "inset-inline-end"
+insetBlock       = key "inset-block"
+insetBlockStart  = key "inset-block-start"
+insetBlockEnd    = key "inset-block-end"
+
+inlineSize, blockSize, minInlineSize, minBlockSize, maxInlineSize, maxBlockSize :: Size a -> Css
+inlineSize    = key "inline-size"
+blockSize     = key "block-size"
+minInlineSize = key "min-inline-size"
+minBlockSize  = key "min-block-size"
+maxInlineSize = key "max-inline-size"
+maxBlockSize  = key "max-block-size"
+
+paddingInline, paddingInlineStart, paddingInlineEnd, paddingBlock, paddingBlockStart, paddingBlockEnd :: Size a -> Css
+paddingInline      = key "padding-inline"
+paddingInlineStart = key "padding-inline-start"
+paddingInlineEnd   = key "padding-inline-end"
+paddingBlock       = key "padding-block"
+paddingBlockStart  = key "padding-block-start"
+paddingBlockEnd    = key "padding-block-end"
+
+marginInline, marginInlineStart, marginInlineEnd, marginBlock, marginBlockStart, marginBlockEnd :: Size a -> Css
+marginInline      = key "margin-inline"
+marginInlineStart = key "margin-inline-start"
+marginInlineEnd   = key "margin-inline-end"
+marginBlock       = key "margin-block"
+marginBlockStart  = key "margin-block-start"
+marginBlockEnd    = key "margin-block-end"
