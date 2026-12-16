@@ -17,7 +17,6 @@ Correctness
 Types
 -----
 
-  - translateX and translateY can't take a percentage.
   - fr and max-content are allowed inside calc(), where they are invalid.
   - "available" is not a CSS keyword; the standard one is "stretch".
   - font caption (and the other system font keywords) don't type-check.

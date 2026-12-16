@@ -60,6 +60,10 @@ CHANGELOG
       `Int`, so `flexGrow 0.5` can be written.  Literals still work;
       an `Int` variable needs `fromIntegral`.
 
+    - `translateX` and `translateY` take any `Size`, so a percentage
+      can be written: `translateX (pct (-50))`.  As with `translate`,
+      a bare numeric literal now needs a unit (`px 10`).
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.

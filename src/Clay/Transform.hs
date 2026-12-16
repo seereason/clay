@@ -132,7 +132,10 @@ rotate3d x y z a = Transformation ("rotate3d(" <> value [value x, value y, value
 translate :: Size a -> Size b -> Transformation
 translate x y = Transformation ("translate(" <> value [value x, value y] <> ")")
 
-translateX, translateY :: Size LengthUnit -> Transformation
+-- | 'translateX' and 'translateY' take a length or a percentage of the
+-- element's own size; 'translateZ' only a length.
+
+translateX, translateY :: Size a -> Transformation
 translateZ :: Size LengthUnit -> Transformation
 
 translateX x = Transformation ("translateX(" <> value x <> ")")
