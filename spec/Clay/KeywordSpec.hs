@@ -29,3 +29,7 @@ spec = do
     it "border-collapse collapse" $ borderCollapse collapse `renders` "{border-collapse:collapse}"
     it "border-collapse separate" $ borderCollapse separate `renders` "{border-collapse:separate}"
     it "visibility collapse" $ visibility collapse `renders` "{visibility:collapse}"
+  describe "colors" $ do
+    -- color none and backgroundColor auto are type errors.
+    it "inherit is still a color" $ color inherit `renders` "{color:inherit}"
+    it "transparent is a color" $ backgroundColor transparent `renders` "{background-color:rgba(0,0,0,0)}"

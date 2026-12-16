@@ -17,7 +17,6 @@ Correctness
 Types
 -----
 
-  - none and auto are accepted as colors.
   - Media resolution values must be whole numbers.
   - Colour conversions truncate channels instead of rounding.
 

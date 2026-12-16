@@ -99,6 +99,9 @@ CHANGELOG
       - `FontSize` and `GenericFontFamily` lose their `Auto`
         instances.
 
+    - `Color` loses its `None` and `Auto` instances: no color property
+      accepts `none` or `auto`.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.

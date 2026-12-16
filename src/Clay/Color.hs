@@ -389,8 +389,8 @@ num x = fromString (trim (printf "%.5f" x))
                       | otherwise      -> t'
         dropWhileEnd p = reverse . dropWhile p . reverse
 
-instance None    Color where none    = Other "none"
-instance Auto    Color where auto    = Other "auto"
+-- No 'None' or 'Auto' instance: no color property accepts @none@ or
+-- @auto@ as a color.
 instance Inherit Color where inherit = Other "inherit"
 instance Other   Color where other   = Other
 
