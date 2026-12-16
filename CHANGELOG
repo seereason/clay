@@ -8,6 +8,13 @@ CHANGELOG
       used to render `a{color:red;color:green}@media all{...}`, so
       the query won.  Scopes that mix properties and nested rules now
       render as several blocks.
+    - `keyframes` and `keyframesFromTo` take an `Ident`, and an
+      `AnimationName` string literal is an identifier too
+      (`animationNamed` builds one from an `Ident`), so names are
+      escaped: `keyframes "a}b"` renders `a\}b`.  String literals keep
+      working; a `Text` variable must be wrapped in `ident`.
+      `AnimationName` gains a `None` instance.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.

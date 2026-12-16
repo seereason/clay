@@ -6,9 +6,6 @@ specifications.  Fixed items are listed in CHANGELOG under 0.17.0.
 Correctness
 -----------
 
-  - Keyframe and animation names are not escaped: keyframes "a}b" and
-    animationName "x;y" are written out raw.  They are identifiers and
-    should take an Ident, as byClass and byId do.
 
   - @import: the URL is not quoted, and an import can be emitted
     inside a nested rule, where browsers ignore it.

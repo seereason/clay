@@ -39,6 +39,7 @@ module Clay.Animation
 
 , AnimationName
 , animationName
+, animationNamed
 
 -- * Animation-play-state.
 
@@ -62,7 +63,7 @@ module Clay.Animation
 where
 
 import Data.Monoid
-import Data.String (IsString)
+import Data.String (IsString (fromString))
 import Prelude hiding (reverse)
 
 import Clay.Common
@@ -147,8 +148,18 @@ iterationCount = IterationCount . value
 
 -------------------------------------------------------------------------------
 
+-- | The name of a @\@keyframes@ rule.  It is an identifier, so a string
+-- literal is escaped as with 'ident': @animationName \"x;y\"@ renders
+-- @x\\;y@.  Use 'other' for raw CSS.
+
 newtype AnimationName = AnimationName Value
-  deriving (Val, Other, IsString, Initial, Inherit, Unset)
+  deriving (Val, Other, Initial, Inherit, Unset, None)
+
+animationNamed :: Ident -> AnimationName
+animationNamed = AnimationName . value
+
+instance IsString AnimationName where
+  fromString = animationNamed . fromString
 
 animationName :: AnimationName -> Css
 animationName = prefixed (browsers <> "animation-name")

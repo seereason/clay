@@ -165,10 +165,13 @@ queryOnly ty fs rs = rule $ Query (MediaQuery (Just Only) ty fs) (runS rs)
 
 -------------------------------------------------------------------------------
 
-keyframes :: Text -> [(Number, Css)] -> Css
-keyframes n xs = rule $ Keyframe (Keyframes n (map (second runS) xs))
+-- | Define an animation's keyframes.  The name is an identifier, escaped
+-- like a class name, so a string literal is used as data.
 
-keyframesFromTo :: Text -> Css -> Css -> Css
+keyframes :: Ident -> [(Number, Css)] -> Css
+keyframes n xs = rule $ Keyframe (Keyframes (identSource n) (map (second runS) xs))
+
+keyframesFromTo :: Ident -> Css -> Css -> Css
 keyframesFromTo n a b = keyframes n [(0, a), (100, b)]
 
 -------------------------------------------------------------------------------
