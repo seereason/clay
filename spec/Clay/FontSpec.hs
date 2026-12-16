@@ -4,6 +4,7 @@ module Clay.FontSpec where
 import Test.Hspec
 import Clay
 import Common
+import qualified Clay.Font as Font
 
 spec :: Spec
 spec = do
@@ -19,3 +20,11 @@ spec = do
         `shouldRenderFrom` font $ Required (px 14) (Just (px 20)) ["Helvetica", "Arial"] []
       "{font:14px/20px serif}"
         `shouldRenderFrom` font $ Required (px 14) (Just (px 20)) [] [serif]
+
+  describe "system font keywords" $ do
+    it "font caption" $
+      renderWith compact [] (font Font.caption) `shouldBe` "{font:caption}"
+    it "font smallCaption" $
+      renderWith compact [] (font smallCaption) `shouldBe` "{font:small-caption}"
+    it "font statusBar" $
+      renderWith compact [] (font statusBar) `shouldBe` "{font:status-bar}"

@@ -17,7 +17,6 @@ Correctness
 Types
 -----
 
-  - font caption (and the other system font keywords) don't type-check.
   - Many keyword types accept values their property doesn't, through
     shared or derived classes: borderStyle wavy, boxSizing paddingBox,
     borderCollapse hidden, FontSize auto, textDecorationStyle groove.

@@ -109,6 +109,11 @@ instance Val (Required a) where
 instance Font (          Required a)
 instance Font (Optional, Required a)
 
+-- | A system font keyword on its own, such as @font smallCaption@.  The
+-- names 'caption', 'icon' and 'menu' are also HTML elements, so "Clay"
+-- does not re-export them: use @font Clay.Font.caption@.
+instance Font NamedFont
+
 -------------------------------------------------------------------------------
 
 -- | An alias for color.

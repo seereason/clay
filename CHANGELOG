@@ -78,6 +78,11 @@ CHANGELOG
       (from `Clay.Flexbox`) is now also a `Size`, so `width stretch`
       works.
 
+    - The system font keywords (`caption`, `icon`, `menu`,
+      `messageBox`, `smallCaption`, `statusBar`) can be given to
+      `font`: `NamedFont` has a `Font` instance.  `caption`, `icon` and
+      `menu` clash with HTML elements, so use them from `Clay.Font`.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.
