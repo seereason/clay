@@ -102,6 +102,9 @@ CHANGELOG
     - `Color` loses its `None` and `Auto` instances: no color property
       accepts `none` or `auto`.
 
+    - Media query resolutions take a `Number`, so `dppx 1.5` can be
+      written, and `dpcm` is added.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.

@@ -36,6 +36,7 @@ module Clay.Media
 
 , Resolution
 , dpi
+, dpcm
 , dppx
 
 -- * Preference related features.
@@ -144,11 +145,12 @@ maxResolution = with "max-resolution"
 newtype Resolution = Resolution Value
   deriving (Val, Other)
 
-dpi :: Integer -> Resolution
-dpi i = Resolution (value (pack (show i) <> "dpi"))
+-- | Resolutions are numbers, not just whole numbers: @dppx 1.5@.
 
-dppx :: Integer -> Resolution
-dppx i = Resolution (value (pack (show i) <> "dppx"))
+dpi, dpcm, dppx :: Number -> Resolution
+dpi  i = Resolution (value (cssNumberText i <> "dpi"))
+dpcm i = Resolution (value (cssNumberText i <> "dpcm"))
+dppx i = Resolution (value (cssNumberText i <> "dppx"))
 
 -------------------------------------------------------------------------------
 

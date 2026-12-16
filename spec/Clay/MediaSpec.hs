@@ -68,6 +68,8 @@ spec = do
     "min-resolution: 74dppx" `shouldRenderFromFeature` minResolution (dppx 74)
     "max-resolution: 45dpi" `shouldRenderFromFeature` maxResolution (dpi 45)
     "max-resolution: 74dppx" `shouldRenderFromFeature` maxResolution (dppx 74)
+    "min-resolution: 1.5dppx" `shouldRenderFromFeature` minResolution (dppx 1.5)
+    "resolution: 37.8dpcm" `shouldRenderFromFeature` resolution (dpcm 37.8)
 
   describe "preference features" $ do
     "prefers-color-scheme: light" `shouldRenderFromFeature` prefersColorScheme light
