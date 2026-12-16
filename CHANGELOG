@@ -20,6 +20,11 @@ CHANGELOG
       moved to the top of the stylesheet with the others, since
       browsers ignore an `@import` anywhere else.
 
+    - `not` applied to a combined refinement negates it as a whole:
+      `not (hover <> focus)` renders `:not(:hover:focus)` ("not
+      both").  It used to render `:not(:hover,:focus)` ("neither");
+      write `not hover <> not focus` for that.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.

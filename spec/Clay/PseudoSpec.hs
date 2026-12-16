@@ -1,7 +1,7 @@
 {-# LANGUAGE OverloadedStrings, OverloadedLists, TypeApplications #-}
 module Clay.PseudoSpec where
 
-import Test.Hspec
+import Test.Hspec hiding (focus)
 import Clay
 import Common
 import Prelude hiding (not, div)
@@ -13,6 +13,10 @@ spec = do
       ":not(p){display:none}" `shouldRenderFrom` not p & display none
     describe "applied to a refinement" $ do
       "input:not(:checked){display:none}" `shouldRenderFrom` input # not checked ? display none
+    describe "applied to a combined refinement" $ do
+      "input:not(:hover:focus){display:none}" `shouldRenderFrom` input # not (hover <> focus) ? display none
+    describe "applied to each part of a refinement" $ do
+      "input:not(:focus):not(:hover){display:none}" `shouldRenderFrom` input # (not hover <> not focus) ? display none
     describe "applied to both a selector and a refinement" $ do
       ":not(#some-input:not(:checked)){display:none}" `shouldRenderFrom` not ("#some-input" # not checked) & display none
     describe "applied to a overloaded string" $ do

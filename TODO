@@ -8,8 +8,6 @@ Correctness
 
 
 
-  - not (hover <> focus) renders :not(:hover,:focus), which means
-    "neither", not "not both".
 
   - The background shorthand never emits the "/" between position and
     size.

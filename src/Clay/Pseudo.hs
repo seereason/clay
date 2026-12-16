@@ -73,6 +73,11 @@ nthOfType     n = func "nth-of-type"      [n]
 -- or a 'Selector'
 --
 -- > not p
+--
+-- A combined refinement is negated as a whole: @not (hover <> focus)@
+-- renders @:not(:hover:focus)@, matching anything that is not both
+-- hovered and focused.  For \"neither\", negate each part:
+-- @not hover <> not focus@.
 
 class Not a where
   not :: a -> Refinement
@@ -81,4 +86,4 @@ instance Not Selector where
   not r = func "not" [Lazy.toStrict (renderSelector r)]
 
 instance Not Refinement where
-  not r = func "not" (Lazy.toStrict <$> renderRefinement r)
+  not r = func "not" [Lazy.toStrict (mconcat (renderRefinement r))]
