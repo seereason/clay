@@ -120,6 +120,14 @@ CHANGELOG
       `user-input` and `user-focus` properties, deprecated, are
       unchanged.
 
+    - New selectors: `is`, `where_` and `has` (`:is()`, `:where()`,
+      `:has()`, taking selector lists), `focusVisible`, `focusWithin`,
+      `marker`, `part` (`::part()`, taking identifiers) and
+      `Clay.Pseudo.placeholder` (`::placeholder`; "Clay" keeps the
+      `[placeholder]` attribute under that name).  Attribute value
+      selectors take the `i` and `s` flags with `caseInsensitive` and
+      `caseSensitive`.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.

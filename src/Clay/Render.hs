@@ -346,5 +346,6 @@ predicate ft = mconcat $
     Pseudo       a   -> [ ":" , fromText a                                             ]
     PseudoFunc   a p -> [ ":" , fromText a, "(", intercalate "," (map fromText p), ")" ]
     PseudoElem   a   -> [ "::", fromText a                                             ]
+    AttrFlagged  f p -> [ fromLazyText (Lazy.init (toLazyText (predicate p))), " ", fromText f, "]" ]
   where str = fromText . escapeString '\''
 

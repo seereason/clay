@@ -143,6 +143,31 @@ attr = Refinement . pure . Attr
 (|=) :: Text -> Text -> Refinement
 (|=) a = Refinement . pure . AttrHyph a
 
+-- | Compare the attribute values in a refinement case-insensitively:
+-- @input # caseInsensitive (\"type\" \@= \"text\")@ renders
+-- @input[type=\'text\' i]@.
+
+caseInsensitive :: Refinement -> Refinement
+caseInsensitive = attrFlag "i"
+
+-- | Compare the attribute values in a refinement case-sensitively, the
+-- @s@ flag, overriding the document language's default.
+
+caseSensitive :: Refinement -> Refinement
+caseSensitive = attrFlag "s"
+
+attrFlag :: Text -> Refinement -> Refinement
+attrFlag f = Refinement . map flag . unFilter
+  where
+    flag p@(AttrVal {})      = AttrFlagged f p
+    flag p@(AttrBegins {})   = AttrFlagged f p
+    flag p@(AttrEnds {})     = AttrFlagged f p
+    flag p@(AttrContains {}) = AttrFlagged f p
+    flag p@(AttrSpace {})    = AttrFlagged f p
+    flag p@(AttrHyph {})     = AttrFlagged f p
+    flag (AttrFlagged _ p)   = AttrFlagged f p
+    flag p                   = p
+
 
 -------------------------------------------------------------------------------
 
@@ -159,6 +184,8 @@ data Predicate
   | Pseudo       Text
   | PseudoFunc   Text [Text]
   | PseudoElem   Text
+  | AttrFlagged  Text Predicate
+    -- ^ An attribute value predicate with a case flag, @i@ or @s@.
   deriving (Eq, Ord, Show)
 
 newtype Refinement = Refinement { unFilter :: [Predicate] }

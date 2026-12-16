@@ -4,7 +4,9 @@
 module Clay.Pseudo where
 
 import Data.Text (Text)
+import qualified Data.Text as Text
 
+import Clay.Property (Ident (..))
 import Clay.Render (renderSelector, renderRefinement)
 import Clay.Selector
 
@@ -15,7 +17,7 @@ import qualified Data.Text.Lazy as Lazy
 
 -- * Pseudo elements
 
-after, before, firstLetter, firstLine, selection, backdrop :: Refinement
+after, before, firstLetter, firstLine, selection, backdrop, marker, placeholder :: Refinement
 
 after       = "::after"
 before      = "::before"
@@ -23,15 +25,30 @@ firstLetter = "::first-letter"
 firstLine   = "::first-line"
 selection   = "::selection"
 backdrop    = "::backdrop"
+marker      = "::marker"
+
+-- | The @::placeholder@ pseudo-element.  "Clay" exports the
+-- @[placeholder]@ attribute under this name, so import this one from
+-- "Clay.Pseudo".
+placeholder = "::placeholder"
+
+-- | The @::part()@ pseudo-element: the parts of a shadow tree exported
+-- with these names.  The names are identifiers, so string literals are
+-- escaped: @part [\"label\"]@ renders @::part(label)@.
+
+part :: [Ident] -> Refinement
+part ns = func ":part" [Text.intercalate " " (map identSource ns)]
 
 -- * Pseudo classes
-link, visited, active, hover, focus, firstChild, lastChild :: Refinement
+link, visited, active, hover, focus, focusVisible, focusWithin, firstChild, lastChild :: Refinement
 
 link       = ":link"
 visited    = ":visited"
 active     = ":active"
 hover      = ":hover"
 focus      = ":focus"
+focusVisible = ":focus-visible"
+focusWithin  = ":focus-within"
 firstChild = ":first-child"
 lastChild  = ":last-child"
 
@@ -87,3 +104,26 @@ instance Not Selector where
 
 instance Not Refinement where
   not r = func "not" [Lazy.toStrict (mconcat (renderRefinement r))]
+
+-- * Functional pseudo-classes taking selector lists
+
+-- | @:is()@: matches any of the selectors.  @a # is [\"h1\", \"h2\"]@
+-- renders @a:is(h1,h2)@.
+
+is :: [Selector] -> Refinement
+is = selectorList "is"
+
+-- | @:where()@: like 'is' but with zero specificity.
+
+where_ :: [Selector] -> Refinement
+where_ = selectorList "where"
+
+-- | @:has()@: elements with a descendant matching one of the selectors.
+-- Write a relative selector with a leading combinator as a string:
+-- @has [\"> img\"]@ renders @:has(> img)@.
+
+has :: [Selector] -> Refinement
+has = selectorList "has"
+
+selectorList :: Text -> [Selector] -> Refinement
+selectorList f = func f . map (Lazy.toStrict . renderSelector)

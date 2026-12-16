@@ -57,6 +57,8 @@ module Clay
 , (*=)
 , (~=)
 , (|=)
+, caseInsensitive
+, caseSensitive
 
 -- * Apply media queries.
 -- $media
@@ -135,7 +137,7 @@ import Clay.Stylesheet
 import Clay.Selector
 import Clay.Property
 
-import Clay.Pseudo hiding (default_, required, root, lang)
+import Clay.Pseudo hiding (default_, required, root, lang, placeholder)
 import Clay.Elements hiding (link, em)
 import Clay.Attributes hiding
   ( content, class_, target, checked, disabled

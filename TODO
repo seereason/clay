@@ -1,15 +1,13 @@
 TODO
 
 Remaining items from the audit of Clay against the current CSS
-specifications.  Fixed items are listed in CHANGELOG under 0.17.0.
+specifications.  Fixed items are listed in CHANGELOG.
 
 Missing features
 ----------------
 
   - At-rules: @layer, @supports, @container, @scope, @property,
     @starting-style.
-  - Selectors: :is, :where, :has, :focus-visible, :focus-within,
-    ::marker, ::placeholder, ::part; attribute i and s flags.
   - Custom properties (--x) and var().
   - Media queries: range syntax, "or", queries without a media type,
     and the hover, pointer, prefers-reduced-motion, prefers-contrast and
