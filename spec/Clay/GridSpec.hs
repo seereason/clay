@@ -15,7 +15,7 @@ spec = do
 
     "{grid-template-rows:1fr 2em}"
       `shouldRenderFrom`
-      gridTemplateRows [fr 1, em 2]
+      gridTemplateRows [fr 1, trackSize (em 2)]
 
     "{grid-template-areas:\"header header\" \"sidebar main\"}"
       `shouldRenderFrom`

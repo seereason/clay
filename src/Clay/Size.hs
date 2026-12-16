@@ -14,6 +14,9 @@ module Clay.Size
   Size
 , LengthUnit
 , Percentage
+, FlexUnit
+, Intrinsic
+, Calc
 , nil
 , unitless
 
@@ -45,6 +48,7 @@ module Clay.Size
 , dvw
 , dvh
 , fr
+, trackSize
 , maxContent
 , minContent
 , available
@@ -106,6 +110,21 @@ data Percentage
 
 -- | When combining percentages with units using calc, we get a combination
 data Combination
+
+-- | Sizes in @fr@, which only grid track sizes accept.
+data FlexUnit
+
+-- | Intrinsic size keywords such as @max-content@.
+data Intrinsic
+
+-- | The kinds of size that may appear in @calc()@, @min()@, @max()@ and
+-- @clamp()@: lengths, percentages and combinations of them.  @fr@
+-- ('FlexUnit') and keywords such as @max-content@ ('Intrinsic') are not
+-- allowed there, so they don't type-check as calc operands.
+class Calc a
+instance Calc LengthUnit
+instance Calc Percentage
+instance Calc Combination
 
 data Size a =
   SimpleSize Text |
@@ -181,7 +200,7 @@ pt i = SimpleSize (cssNumberText i <> "pt")
 -- | Size in picas (1pc = 12pt).
 pc i = SimpleSize (cssNumberText i <> "pc")
 
-em, ex, ch, rem, lh, rlh, vw, vh, vmin, vmax, vb, vi, svw, svh, lvw, lvh, dvw, dvh, fr :: Number -> Size LengthUnit
+em, ex, ch, rem, lh, rlh, vw, vh, vmin, vmax, vb, vi, svw, svh, lvw, lvh, dvw, dvh :: Number -> Size LengthUnit
 
 -- | Size in em's (computed cssNumberText of the font-size).
 em i = SimpleSize (cssNumberText i <> "em")
@@ -238,22 +257,38 @@ dvw i = SimpleSize (cssNumberText i <> "dvw")
 dvh i = SimpleSize (cssNumberText i <> "dvh")
 
 -- | 'SimpleSize' in fr's (a fractional unit and 1fr is for 1 part of the available space in grid areas).
+fr :: Number -> Size FlexUnit
 fr i = SimpleSize (cssNumberText i <> "fr")
 
+-- | Use a size as a different kind of size, to put sizes of different
+-- kinds in one list of grid tracks: @gridTemplateColumns [fr 1, trackSize
+-- (em 10), trackSize maxContent]@.  It bypasses the unit check, so don't use
+-- the result in a calc expression.
+trackSize :: Size a -> Size b
+trackSize (SimpleSize t)    = SimpleSize t
+trackSize (SumSize a b)     = SumSize a b
+trackSize (DiffSize a b)    = DiffSize a b
+trackSize (MultSize n a)    = MultSize n (trackSize a)
+trackSize (DivSize n a)     = DivSize n (trackSize a)
+trackSize (MinSize a b)     = MinSize a b
+trackSize (MaxSize a b)     = MaxSize a b
+trackSize (ClampSize a b c) = ClampSize a b c
+trackSize (OtherSize v)     = OtherSize v
+
 -- | SimpleSize for the intrinsic preferred width.
-maxContent :: Size LengthUnit
+maxContent :: Size Intrinsic
 maxContent = SimpleSize "max-content"
 
 -- | SimpleSize for the intrinsic minimum width.
-minContent :: Size LengthUnit
+minContent :: Size Intrinsic
 minContent = SimpleSize "min-content"
 
 -- | SimpleSize for the containing block width minus horizontal margin, border, and padding.
-available :: Size LengthUnit
+available :: Size Intrinsic
 available = SimpleSize "available"
 
 -- | The larger of the intrinsic minimum width or the smaller of the intrinsic preferred width and the available width.
-fitContent :: Size LengthUnit
+fitContent :: Size Intrinsic
 fitContent = SimpleSize "fit-content"
 
 -- | SimpleSize in percents.
@@ -293,27 +328,27 @@ type family SizeCombination sa sb where
 
 -- | Plus operator to combine sizes into calc function
 infixl 6 @+@
-(@+@) :: Size a -> Size b -> Size (SizeCombination a b)
+(@+@) :: (Calc a, Calc b) => Size a -> Size b -> Size (SizeCombination a b)
 a @+@ b = SumSize a b
 
 -- | Minus operator to combine sizes into calc function
 infixl 6 @-@
-(@-@) :: Size a -> Size b -> Size (SizeCombination a b)
+(@-@) :: (Calc a, Calc b) => Size a -> Size b -> Size (SizeCombination a b)
 a @-@ b = DiffSize a b
 
 -- | Times operator to combine sizes into calc function
 infixl 7 *@
-(*@) :: Number -> Size a -> Size a
+(*@) :: Calc a => Number -> Size a -> Size a
 a *@ b = MultSize a b
 
 -- | Reversed times operator to combine sizes into calc function
 infixl 7 @*
-(@*) :: Size a -> Number -> Size a
+(@*) :: Calc a => Size a -> Number -> Size a
 a @* b = MultSize b a
 
 -- | Division operator to combine sizes into calc function
 infixl 7 @/
-(@/) :: Size a -> Number -> Size a
+(@/) :: Calc a => Size a -> Number -> Size a
 a @/ b = DivSize b a
 
 -- | The smaller of two sizes, as the CSS @min()@ function.  Like the
@@ -324,11 +359,11 @@ a @/ b = DivSize b a
 -- These shadow 'Prelude.min' and 'Prelude.max', so they are not
 -- re-exported by "Clay" -- import "Clay.Size" for them, the same way
 -- "Clay.Filter"'s @url@ and @opacity@ are reached.
-min :: Size a -> Size b -> Size (SizeCombination a b)
+min :: (Calc a, Calc b) => Size a -> Size b -> Size (SizeCombination a b)
 min a b = MinSize a b
 
 -- | The larger of two sizes, as the CSS @max()@ function.
-max :: Size a -> Size b -> Size (SizeCombination a b)
+max :: (Calc a, Calc b) => Size a -> Size b -> Size (SizeCombination a b)
 max a b = MaxSize a b
 
 -- | A size held between a floor and a ceiling, as the CSS @clamp()@
@@ -339,7 +374,7 @@ max a b = MaxSize a b
 --
 -- Unlike 'min' and 'max' this one clashes with nothing in the Prelude,
 -- so "Clay" re-exports it.
-clamp :: Size a -> Size b -> Size c -> Size (SizeCombination a (SizeCombination b c))
+clamp :: (Calc a, Calc b, Calc c) => Size a -> Size b -> Size c -> Size (SizeCombination a (SizeCombination b c))
 clamp a b c = ClampSize a b c
 
 -------------------------------------------------------------------------------

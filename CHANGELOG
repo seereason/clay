@@ -64,6 +64,15 @@ CHANGELOG
       can be written: `translateX (pct (-50))`.  As with `translate`,
       a bare numeric literal now needs a unit (`px 10`).
 
+    - `fr` and the intrinsic sizes (`maxContent`, `minContent`,
+      `fitContent`, `available`) have their own unit types,
+      `FlexUnit` and `Intrinsic`, and the calc operators, `min`, `max`
+      and `clamp` require a new `Calc` class that those types lack,
+      so `fr 1 @+@ px 1` no longer type-checks.  **Breaking**: a list
+      mixing `fr` with lengths, such as `gridTemplateRows [fr 1, em
+      2]`, must wrap the others in `trackSize`: `[fr 1, trackSize (em
+      2)]`.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.
