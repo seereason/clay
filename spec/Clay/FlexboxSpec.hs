@@ -63,3 +63,22 @@ spec = do
 
     it "takes fractional factors in the shorthand" $ do
       (compactRender $ flex 1.5 0.25 (px 0)) `shouldBe` "{flex:1.5 0.25 0px}"
+
+  describe "box alignment" $ do
+    it "justify-items" $ do
+      (compactRender $ justifyItems center) `shouldBe` "{justify-items:center}"
+
+    it "justify-self start" $ do
+      (compactRender $ justifySelf start) `shouldBe` "{justify-self:start}"
+
+    it "align-items end" $ do
+      (compactRender $ alignItems end) `shouldBe` "{align-items:end}"
+
+    it "place-items" $ do
+      (compactRender $ placeItems center stretch) `shouldBe` "{place-items:center stretch}"
+
+    it "place-content" $ do
+      (compactRender $ placeContent spaceBetween center) `shouldBe` "{place-content:space-between center}"
+
+    it "place-self" $ do
+      (compactRender $ placeSelf auto end) `shouldBe` "{place-self:auto end}"

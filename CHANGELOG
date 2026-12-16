@@ -180,6 +180,13 @@ CHANGELOG
       start/end longhands; and `borderInline`, `borderBlock` and their
       start/end forms.
 
+    - `displayContents` and `flowRoot` display values.  `justifyItems`,
+      `justifySelf`, `placeContent`, `placeItems` and `placeSelf`; the
+      alignment value types accept `normal`, `start` and `end`.
+      `start` and `end` are now methods of new `Start` and `End`
+      classes in `Clay.Common`, so they still work with `textAlign`.
+      `tableRowGroup` renders in lower case.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.

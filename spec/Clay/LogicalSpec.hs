@@ -19,3 +19,9 @@ spec = do
   describe "logical borders" $ do
     it "border-inline-start" $ borderInlineStart (px 1) solid red `renders` "{border-inline-start:1px solid #ff0000}"
     it "border-block" $ borderBlock (px 2) dashed blue `renders` "{border-block:2px dashed #0000ff}"
+  describe "display" $ do
+    it "contents" $ display displayContents `renders` "{display:contents}"
+    it "flow-root" $ display flowRoot `renders` "{display:flow-root}"
+    it "table-row-group is lower case" $ display tableRowGroup `renders` "{display:table-row-group}"
+  describe "text-align start still works" $ do
+    it "start" $ textAlign start `renders` "{text-align:start}"

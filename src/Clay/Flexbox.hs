@@ -1,7 +1,7 @@
 {-# LANGUAGE FlexibleInstances, GeneralizedNewtypeDeriving, OverloadedStrings #-}
 module Clay.Flexbox where
 
-import Clay.Common     (Auto, Baseline, Center, Inherit, Other (other))
+import Clay.Common     (Auto, Baseline, Center, End, Inherit, Normal, Other (other), Start)
 import Clay.Property
 import Clay.Size       (Size)
 import Clay.Stylesheet
@@ -31,7 +31,7 @@ instance Stretch (Size a)   where stretch      = other "stretch"
 -------------------------------------------------------------------------------
 
 newtype AlignContentValue = AlignContentValue Value
-  deriving (Val, Other, Inherit, FlexStart, FlexEnd
+  deriving (Val, Other, Inherit, Normal, Start, End, FlexStart, FlexEnd
           , Center, SpaceBetween, SpaceAround, SpaceEvenly, Stretch)
 
 alignContent :: AlignContentValue -> Css
@@ -40,7 +40,7 @@ alignContent = key "align-content"
 -------------------------------------------------------------------------------
 
 newtype AlignItemsValue = AlignItemValue Value
-  deriving (Val, Other, Inherit, Baseline
+  deriving (Val, Other, Inherit, Normal, Baseline, Start, End
           , Center, FlexEnd, FlexStart, Stretch)
 
 alignItems :: AlignItemsValue -> Css
@@ -49,7 +49,7 @@ alignItems = key "align-items"
 -------------------------------------------------------------------------------
 
 newtype AlignSelfValue = AlignSelfValue Value
-  deriving (Val, Other, Inherit, Auto, Baseline
+  deriving (Val, Other, Inherit, Auto, Normal, Baseline, Start, End
           , Center, FlexEnd, FlexStart, Stretch)
 
 alignSelf :: AlignSelfValue -> Css
@@ -113,11 +113,41 @@ flexWrap = key "flex-wrap"
 -------------------------------------------------------------------------------
 
 newtype JustifyContentValue = JustifyContentValue Value
-  deriving (Val, Other, Inherit, Center, FlexEnd
+  deriving (Val, Other, Inherit, Normal, Start, End, Center, FlexEnd
           , FlexStart, SpaceAround, SpaceBetween, SpaceEvenly, Stretch)
 
 justifyContent :: JustifyContentValue -> Css
 justifyContent = key "justify-content"
+
+-------------------------------------------------------------------------------
+-- Box alignment beyond flexbox: justifying items in grid and block
+-- layout, and the place-* shorthands.
+
+newtype JustifyItemsValue = JustifyItemsValue Value
+  deriving (Val, Other, Inherit, Normal, Baseline, Start, End
+          , Center, FlexEnd, FlexStart, Stretch)
+
+justifyItems :: JustifyItemsValue -> Css
+justifyItems = key "justify-items"
+
+newtype JustifySelfValue = JustifySelfValue Value
+  deriving (Val, Other, Inherit, Auto, Normal, Baseline, Start, End
+          , Center, FlexEnd, FlexStart, Stretch)
+
+justifySelf :: JustifySelfValue -> Css
+justifySelf = key "justify-self"
+
+-- | @place-content: align justify@.
+placeContent :: AlignContentValue -> JustifyContentValue -> Css
+placeContent a j = key "place-content" (value a <> " " <> value j)
+
+-- | @place-items: align justify@.
+placeItems :: AlignItemsValue -> JustifyItemsValue -> Css
+placeItems a j = key "place-items" (value a <> " " <> value j)
+
+-- | @place-self: align justify@.
+placeSelf :: AlignSelfValue -> JustifySelfValue -> Css
+placeSelf a j = key "place-self" (value a <> " " <> value j)
 
 -------------------------------------------------------------------------------
 

@@ -200,14 +200,12 @@ direction = key "direction"
 -------------------------------------------------------------------------------
 
 newtype TextAlign = TextAlign Value
-  deriving (Val, Normal, Inherit, Other, Center)
+  deriving (Val, Normal, Inherit, Other, Center, Start, End)
 
-justify, matchParent, start, end :: TextAlign
+justify, matchParent :: TextAlign
 
 justify     = TextAlign "justify"
 matchParent = TextAlign "match-parent"
-start       = TextAlign "start"
-end         = TextAlign "end"
 
 alignSide :: Side -> TextAlign
 alignSide = TextAlign . value

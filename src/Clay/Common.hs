@@ -29,6 +29,9 @@ class Unset       a where unset       :: a
 class Contain     a where contain     :: a
 class Revert      a where revert      :: a
 class RevertLayer a where revertLayer :: a
+-- | @start@ and @end@, for text alignment and box alignment.
+class Start       a where start       :: a
+class End         a where end         :: a
 
 -- | The other type class is used to escape from the type safety introduced by
 -- embedding CSS properties into the typed world of Clay. `Other` allows you to
@@ -80,6 +83,8 @@ instance Unset       Value where unset       = unsetValue
 instance Contain     Value where contain     = containValue
 instance Revert      Value where revert      = revertValue
 instance RevertLayer Value where revertLayer = revertLayerValue
+instance Start       Value where start       = "start"
+instance End         Value where end         = "end"
 
 -------------------------------------------------------------------------------
 

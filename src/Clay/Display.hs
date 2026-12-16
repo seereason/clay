@@ -27,6 +27,7 @@ module Clay.Display
 , tableHeaderGroup, tableFooterGroup, tableRow, tableColumnGroup, tableColumn
 , tableCell, tableCaption, displayNone, displayInherit, flex
 , inlineFlex, grid, inlineGrid
+, displayContents, flowRoot
 
 -- * Overlow
 
@@ -155,7 +156,12 @@ newtype Display = Display Value
 inline, block, listItem, runIn, inlineBlock, table, displayTable, inlineTable, tableRowGroup,
   tableHeaderGroup, tableFooterGroup, tableRow, tableColumnGroup, tableColumn,
   tableCell, tableCaption, displayNone, displayInherit, flex, inlineFlex, grid,
-  inlineGrid :: Display
+  inlineGrid, displayContents, flowRoot :: Display
+
+-- | The element generates no box; its children take its place.
+displayContents  = Display "contents"
+-- | A block that contains its floats, a new block formatting context.
+flowRoot         = Display "flow-root"
 
 inline           = Display "inline"
 block            = Display "block"
@@ -166,7 +172,7 @@ displayTable     = Display "table"
 {-# DEPRECATED table "Use `displayTable` instead." #-}
 table            = Display "table"
 inlineTable      = Display "inline-table"
-tableRowGroup    = Display "table-row-Group"
+tableRowGroup    = Display "table-row-group"
 tableHeaderGroup = Display "table-header-group"
 tableFooterGroup = Display "table-footer-group"
 tableRow         = Display "table-row"
