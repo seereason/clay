@@ -53,10 +53,11 @@ alignSelf = key "align-self"
 
 -------------------------------------------------------------------------------
 
-flex :: Int -> Int -> Size b -> Css
-flex g s b = key "flex" (gs ! ss ! value b)
-  where gs = fromString (show g) :: Value
-        ss = fromString (show s) :: Value
+-- | The @flex@ shorthand: grow factor, shrink factor and basis.  The
+-- factors are non-negative numbers, so @flex 0.5 1 (px 0)@ is allowed.
+
+flex :: Number -> Number -> Size b -> Css
+flex g s b = key "flex" (value g ! value s ! value b)
 
 -------------------------------------------------------------------------------
 
@@ -85,11 +86,11 @@ flexFlow d w = key "flex-flow" (d ! w)
 
 -------------------------------------------------------------------------------
 
-flexGrow :: Int -> Css
-flexGrow i = key "flex-grow" (fromString (show i) :: Value)
+flexGrow :: Number -> Css
+flexGrow = key "flex-grow"
 
-flexShrink :: Int  -> Css
-flexShrink i = key "flex-shrink" (fromString (show i) :: Value)
+flexShrink :: Number -> Css
+flexShrink = key "flex-shrink"
 
 -------------------------------------------------------------------------------
 

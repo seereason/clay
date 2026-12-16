@@ -17,7 +17,6 @@ Correctness
 Types
 -----
 
-  - flex, flexGrow and flexShrink take Int, so 0.5 can't be written.
   - translateX and translateY can't take a percentage.
   - fr and max-content are allowed inside calc(), where they are invalid.
   - "available" is not a CSS keyword; the standard one is "stretch".

@@ -56,6 +56,10 @@ CHANGELOG
       `userFocus` properties, which are in no current specification,
       are deprecated.
 
+    - `flex`, `flexGrow` and `flexShrink` take `Number` instead of
+      `Int`, so `flexGrow 0.5` can be written.  Literals still work;
+      an `Int` variable needs `fromIntegral`.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.

@@ -53,3 +53,13 @@ spec = do
 
     it "sets the row gap" $ do
       (compactRender $ rowGap (pct 5)) `shouldBe` "{row-gap:5%}"
+
+  describe "flex factors" $ do
+    it "takes a fractional grow factor" $ do
+      (compactRender $ flexGrow 0.5) `shouldBe` "{flex-grow:0.5}"
+
+    it "takes a whole shrink factor" $ do
+      (compactRender $ flexShrink 1) `shouldBe` "{flex-shrink:1}"
+
+    it "takes fractional factors in the shorthand" $ do
+      (compactRender $ flex 1.5 0.25 (px 0)) `shouldBe` "{flex:1.5 0.25 0px}"
