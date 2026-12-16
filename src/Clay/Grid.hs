@@ -16,6 +16,16 @@ module Clay.Grid
   , gridTemplateRows
   , gridTemplateAreas
 
+    -- ** Track functions
+  , minmax
+  , fitContentTrack
+  , repeatTracks
+  , RepeatCount
+  , times
+  , autoFill
+  , autoFit
+  , subgrid
+
     -- * Size and location
     --
     -- $sizeAndLocationIntro
@@ -118,6 +128,39 @@ gridTemplateColumns xs = key "grid-template-columns" (noCommas xs)
 gridTemplateRows :: [Size a] -> Css
 gridTemplateRows [] = key "grid-template-rows" ("none" :: Value)
 gridTemplateRows xs = key "grid-template-rows" (noCommas xs)
+
+-- | A track no smaller than the first size and no larger than the second:
+-- @minmax (px 100) (fr 1)@.  The result can share a list with any kind
+-- of size.
+minmax :: Size a -> Size b -> Size c
+minmax lo hi = Com.other ("minmax(" <> value lo <> ", " <> value hi <> ")")
+
+-- | A track sized to its content but no larger than the limit:
+-- @fit-content(200px)@.
+fitContentTrack :: Size a -> Size b
+fitContentTrack x = Com.other ("fit-content(" <> value x <> ")")
+
+-- | How many times 'repeatTracks' repeats its tracks.
+newtype RepeatCount = RepeatCount Value
+
+-- | A fixed number of repetitions.
+times :: Integer -> RepeatCount
+times = RepeatCount . value
+
+-- | As many repetitions as fit, keeping empty tracks ('autoFill') or
+-- collapsing them ('autoFit').
+autoFill, autoFit :: RepeatCount
+autoFill = RepeatCount "auto-fill"
+autoFit  = RepeatCount "auto-fit"
+
+-- | The @repeat()@ function: @repeatTracks autoFill [minmax (px 200)
+-- (fr 1)]@ renders @repeat(auto-fill, minmax(200px, 1fr))@.
+repeatTracks :: RepeatCount -> [Size a] -> Size b
+repeatTracks (RepeatCount n) ts = Com.other ("repeat(" <> n <> ", " <> noCommas ts <> ")")
+
+-- | Use the parent grid's tracks: @gridTemplateColumns [subgrid]@.
+subgrid :: Size a
+subgrid = Com.other "subgrid"
 
 -- | Property names grid areas, one string per row of the grid, with the
 -- area names in each row separated by spaces.  The strings are data, so

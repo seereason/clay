@@ -506,7 +506,26 @@ spec = do
         `shouldThrowCustomIdentError`
         "Custom-ident cannot start with a hyphen followed by a number"
 
+  describe "track functions" $ do
+
+    "{grid-template-columns:repeat(auto-fill, minmax(200px, 1fr))}"
+      `shouldRenderFrom`
+      gridTemplateColumns [repeatTracks autoFill [minmax (px 200) (fr 1)] :: Size LengthUnit]
+
+    "{grid-template-columns:repeat(3, 1fr 2em)}"
+      `shouldRenderFrom`
+      gridTemplateColumns [repeatTracks (times 3) [fr 1, trackSize (em 2)] :: Size LengthUnit]
+
+    "{grid-template-columns:100px minmax(min-content, 1fr) fit-content(300px)}"
+      `shouldRenderFrom`
+      gridTemplateColumns [px 100, minmax minContent (fr 1), fitContentTrack (px 300)]
+
+    "{grid-template-rows:subgrid}"
+      `shouldRenderFrom`
+      gridTemplateRows [subgrid :: Size LengthUnit]
+
 shouldThrowCustomIdentError :: CustomIdentGrid -> String -> Expectation
 shouldThrowCustomIdentError customIdent txt =
   evaluate (customIdentToText customIdent) `shouldThrow` errorCall txt
 infixr 0 `shouldThrowCustomIdentError`
+

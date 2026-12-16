@@ -187,6 +187,10 @@ CHANGELOG
       classes in `Clay.Common`, so they still work with `textAlign`.
       `tableRowGroup` renders in lower case.
 
+    - Grid track functions: `minmax`, `fitContentTrack`
+      (`fit-content()`), `repeatTracks` (`repeat()`, with `times`,
+      `autoFill` and `autoFit`) and `subgrid`.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.
