@@ -164,7 +164,9 @@ CHANGELOG
       stops (`stop`, `stopAt`, `stopBetween` and `hint`), which the
       gradient functions accept as well as a `Ramp` through the new
       `ToRamp` class; and `conicGradient` and
-      `repeatingConicGradient`.
+      `repeatingConicGradient`.  Under `OverloadedLists` a list
+      literal passed to a gradient is ambiguous and needs a type,
+      such as `:: Ramp`.
     - `backdropFilter` and `backdropFilters` (with `-webkit-`, for
       Safari).  A new module `Clay.Effect`, re-exported by "Clay",
       adds `mixBlendMode` and `backgroundBlendMode` (values prefixed

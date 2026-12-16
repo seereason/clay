@@ -7,15 +7,13 @@ Downstream
 ----------
 
   - The happstack-ghcjs server.project and client.project.ghc9 take
-    clay and sr-clay from the installed package set, so they don't
-    build against 0.17 until local packages (clay, sr-clay, webmodule)
-    are added or the package set is updated.
-  - seereason Base/TextFade.hs writes its mask gradient by hand to
-    avoid the prefixed-gradient bug fixed in 0.17.0; it could now use
-    maskImage (linearGradient ...).
-  - seereason Base/ColorContrast.hs has its own hslToRgba, which could
-    be replaced by toRgba now that the HSL scale is consistent (it
-    rounds where toRgba truncates).
-  - The gradient prefix change alters CSS from seereason's Sundial
-    theme and alderon2's TextFade test, so happstack test fixtures
-    that include them will need new checksums.
+    clay and sr-clay from the installed package set, so cabal builds
+    don't see this clay until local packages (clay, sr-clay, webmodule)
+    are added or the package set is updated.  GHCi in happstack-ghcjs
+    loads this source and builds (seereason 25185121, 7e614d0e;
+    happstack-ghcjs 748b99246).
+  - happstack-ghcjs test fixtures: 207 pages change.  Every difference
+    was checked to be one of: dead prefixes dropped, a scope's
+    properties split around nested rules, declarations browsers
+    ignored removed, and TextFade's gradient rewritten.  They need
+    accepting.
