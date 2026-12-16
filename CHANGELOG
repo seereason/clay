@@ -34,6 +34,12 @@ CHANGELOG
     - `sideMiddle` rendered `middle`, which is not a position keyword.
       It is now a deprecated alias for `sideCenter`.
 
+    - `cursorUrl` takes the fallback cursor that CSS requires after an
+      image: `cursorUrl "hand.cur" pointer` renders
+      `url("hand.cur"),pointer`.  Without it the declaration was
+      invalid and ignored.  `CursorValue` gains `Initial` and `Unset`
+      instances.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.

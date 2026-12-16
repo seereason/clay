@@ -295,12 +295,17 @@ class (Val a) => Cursor a where
     cursor :: a -> Css
     cursor = key "cursor"
 
-newtype CursorValue a = CursorValue Value deriving (Val,Inherit,Auto,None)
+newtype CursorValue a = CursorValue Value deriving (Val,Inherit,Initial,Unset,Auto,None)
 
 instance Cursor (CursorValue a)
 
-cursorUrl :: Text -> CursorValue Value
-cursorUrl u = CursorValue ("url(" <> value (literal u) <> ")")
+-- | An image cursor with the cursor to use if the image can't be loaded.
+-- CSS requires the fallback, a keyword, after the last url:
+-- @cursorUrl \"hand.cur\" pointer@ renders @url(\"hand.cur\"),pointer@.
+-- Images can be chained: @cursorUrl \"a.svg\" (cursorUrl \"a.cur\" auto)@.
+
+cursorUrl :: Text -> CursorValue Value -> CursorValue Value
+cursorUrl u (CursorValue fallback) = CursorValue ("url(" <> value (literal u) <> ")," <> fallback)
 
 -- Using the classification from https://developer.mozilla.org/en-US/docs/Web/CSS/cursor
 cursorDefault

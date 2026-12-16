@@ -11,8 +11,6 @@ Correctness
 
 
 
-  - cursorUrl does not add the fallback keyword that cursor requires
-    after a url, so the declaration is invalid.
 
   - Empty lists render invalid values: transitions, animations, filters
     and gridTemplateColumns given [] produce an empty value or "none"
