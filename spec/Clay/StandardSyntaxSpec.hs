@@ -84,3 +84,7 @@ spec = do
       `shouldRenderFrom` backgroundPosition (placed sideCenter sideCenter)
     "{background-position:center top}"
       `shouldRenderFrom` backgroundPosition (placed sideMiddle sideTop)
+
+  describe "available renders the standard stretch keyword" $ do
+    "{width:stretch}"
+      `shouldRenderFrom` width available

@@ -283,9 +283,12 @@ maxContent = SimpleSize "max-content"
 minContent :: Size Intrinsic
 minContent = SimpleSize "min-content"
 
--- | SimpleSize for the containing block width minus horizontal margin, border, and padding.
+-- | Not a CSS keyword; renders the standard @stretch@ (the containing
+-- block's size minus the box's margin, border and padding), which is
+-- 'Clay.Flexbox.stretch' at type 'Size'.
 available :: Size Intrinsic
-available = SimpleSize "available"
+available = SimpleSize "stretch"
+{-# DEPRECATED available "\"available\" is not a CSS keyword; use stretch" #-}
 
 -- | The larger of the intrinsic minimum width or the smaller of the intrinsic preferred width and the available width.
 fitContent :: Size Intrinsic

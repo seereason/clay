@@ -73,6 +73,11 @@ CHANGELOG
       2]`, must wrap the others in `trackSize`: `[fr 1, trackSize (em
       2)]`.
 
+    - `available` rendered `available`, which is not a CSS keyword.  It
+      now renders the standard `stretch` and is deprecated; `stretch`
+      (from `Clay.Flexbox`) is now also a `Size`, so `width stretch`
+      works.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.

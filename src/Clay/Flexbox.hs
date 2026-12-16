@@ -1,7 +1,7 @@
 {-# LANGUAGE FlexibleInstances, GeneralizedNewtypeDeriving, OverloadedStrings #-}
 module Clay.Flexbox where
 
-import Clay.Common     (Auto, Baseline, Center, Inherit, Other)
+import Clay.Common     (Auto, Baseline, Center, Inherit, Other (other))
 import Clay.Property
 import Clay.Size       (Size)
 import Clay.Stylesheet
@@ -23,6 +23,10 @@ instance SpaceAround Value  where spaceAround  = "space-around"
 instance SpaceBetween Value where spaceBetween = "space-between"
 instance SpaceEvenly Value  where spaceEvenly  = "space-evenly"
 instance Stretch Value      where stretch      = "stretch"
+
+-- | The @stretch@ size keyword (CSS Box Sizing Level 4): the containing
+-- block's size minus the box's margin, border and padding.
+instance Stretch (Size a)   where stretch      = other "stretch"
 
 -------------------------------------------------------------------------------
 

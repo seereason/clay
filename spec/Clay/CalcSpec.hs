@@ -24,3 +24,5 @@ spec = do
       gridTemplateColumns [fr 1, trackSize (em 10), trackSize maxContent] `renders` "{grid-template-columns:1fr 10em max-content}"
     it "intrinsic sizes are widths" $
       width fitContent `renders` "{width:fit-content}"
+    it "stretch is a size" $
+      width stretch `renders` "{width:stretch}"
