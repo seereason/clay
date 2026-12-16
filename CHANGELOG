@@ -25,6 +25,12 @@ CHANGELOG
       both").  It used to render `:not(:hover,:focus)` ("neither");
       write `not hover <> not focus` for that.
 
+    - The `background` shorthand writes the `/` between position and
+      size: `background (placed sideCenter sideTop, cover)` renders
+      `center top / cover`.  A `BackgroundSize` is now accepted in
+      the shorthand only paired with a `BackgroundPosition`, since
+      CSS does not allow a size on its own there.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.

@@ -103,6 +103,13 @@ import Clay.Size
 -- | We implement the generic background property as a type class that accepts
 -- multiple value types. This allows us to combine different background aspects
 -- into a shorthand syntax.
+--
+-- In the shorthand a size can only follow a position, separated by a slash,
+-- so a 'BackgroundSize' is accepted only paired with a 'BackgroundPosition':
+--
+-- > background (placed sideCenter sideTop, cover)
+--
+-- renders @background: center top / cover@.
 
 class Val a => Background a where
   background :: a -> Css
@@ -113,7 +120,11 @@ instance (Background a, Background b) => Background (a, b)
 
 instance Background Color
 instance Background BackgroundPosition
-instance Background BackgroundSize
+instance {-# OVERLAPPING #-} Background (BackgroundPosition, BackgroundSize)
+
+-- | A position followed by a size, as in the @background@ shorthand.
+instance {-# OVERLAPPING #-} Val (BackgroundPosition, BackgroundSize) where
+  value (p, s) = value p <> " / " <> value s
 instance Background BackgroundRepeat
 instance Background BackgroundOrigin
 instance Background BackgroundClip

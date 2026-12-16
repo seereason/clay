@@ -9,8 +9,6 @@ Correctness
 
 
 
-  - The background shorthand never emits the "/" between position and
-    size.
 
   - sideMiddle renders "middle", which is not a background-position
     keyword.
