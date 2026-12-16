@@ -190,9 +190,11 @@ mediaQuery (MediaQuery no ty fs) = mconcat
       Nothing   -> ""
       Just Not  -> "not "
       Just Only -> "only "
-  , mediaType ty
-  , mconcat ((" and " <>) . feature <$> fs)
+  , if typeless
+      then intercalate " and " (feature <$> fs)
+      else mediaType ty <> mconcat ((" and " <>) . feature <$> fs)
   ]
+  where typeless = case ty of MediaType (Value v) -> plain v == ""
 
 mediaType :: MediaType -> Builder
 mediaType (MediaType (Value v)) = fromText (plain v)
@@ -203,6 +205,8 @@ feature (Feature k mv) =
     Nothing        -> mconcat [ "(", fromText k, ")" ]
     Just (Value v) -> mconcat
       [ "(" , fromText k , ": " , fromText (plain v) , ")" ]
+feature (FeatureRange (Value v)) = mconcat [ "(", fromText (plain v), ")" ]
+feature (FeatureOr fs) = mconcat [ "(", intercalate " or " (feature <$> fs), ")" ]
 
 face :: Config -> [Rule] -> Builder
 face cfg rs = mconcat

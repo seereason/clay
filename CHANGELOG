@@ -133,6 +133,15 @@ CHANGELOG
       (`var(--gap, 4px)`) can be used as a value of any type with an
       `Other` instance, such as sizes and colours.
 
+    - Media queries: `queryFeatures` writes a query without a media
+      type (`@media (hover: hover)`); `atLeast`, `atMost`, `above`,
+      `below` and `between` write range syntax (`(width >= 600px)`);
+      `orFeatures` combines features with `or`; and `Clay.Media` adds
+      the `hover`, `anyHover`, `pointer`, `anyPointer`,
+      `prefersReducedMotion`, `prefersContrast` and `forcedColors`
+      features.  `Feature` gains the constructors `FeatureRange` and
+      `FeatureOr`.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.

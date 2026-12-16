@@ -42,12 +42,40 @@ module Clay.Media
 -- * Preference related features.
 
 , prefersColorScheme
+, prefersReducedMotion
+, prefersContrast
+, forcedColors
 
 -- ** Preference related values.
 
 , ColorScheme
 , light
 , dark
+, Contrast
+, noPreference
+, more
+, less
+, customContrast
+
+-- * Interaction features.
+
+, hover
+, anyHover
+, pointer
+, anyPointer
+, Pointer
+, pointerNone
+, coarse
+, fine
+
+-- * Range syntax and "or".
+
+, atLeast
+, atMost
+, above
+, below
+, between
+, orFeatures
 )
 
 where
@@ -170,3 +198,74 @@ light = ColorScheme (value (pack "light"))
 -- | User indicates that they prefer a dark theme with their interface.
 dark :: ColorScheme
 dark = ColorScheme (value (pack "dark"))
+
+-------------------------------------------------------------------------------
+
+-- | Whether the user asked the system to minimize motion:
+-- @prefersReducedMotion True@ is @(prefers-reduced-motion: reduce)@.
+prefersReducedMotion :: Bool -> Feature
+prefersReducedMotion b = with "prefers-reduced-motion" (if b then "reduce" else "no-preference" :: Value)
+
+-- | The contrast the user asked for.
+prefersContrast :: Contrast -> Feature
+prefersContrast = with "prefers-contrast"
+
+newtype Contrast = Contrast Value
+  deriving (Val, Other)
+
+noPreference, more, less, customContrast :: Contrast
+noPreference   = Contrast "no-preference"
+more           = Contrast "more"
+less           = Contrast "less"
+customContrast = Contrast "custom"
+
+-- | Whether the browser is forcing a limited colour palette, as in
+-- Windows high contrast mode: @forcedColors True@ is
+-- @(forced-colors: active)@.
+forcedColors :: Bool -> Feature
+forcedColors b = with "forced-colors" (if b then "active" else "none" :: Value)
+
+-- | Whether the primary input can hover: @hover True@ is
+-- @(hover: hover)@, @hover False@ @(hover: none)@.  'anyHover' asks
+-- whether any input can.
+hover, anyHover :: Bool -> Feature
+hover    b = with "hover"     (if b then "hover" else "none" :: Value)
+anyHover b = with "any-hover" (if b then "hover" else "none" :: Value)
+
+-- | How accurate the primary pointing device is; 'anyPointer' asks
+-- about any of them.
+pointer, anyPointer :: Pointer -> Feature
+pointer    = with "pointer"
+anyPointer = with "any-pointer"
+
+newtype Pointer = Pointer Value
+  deriving (Val, Other)
+
+pointerNone, coarse, fine :: Pointer
+pointerNone = Pointer "none"
+coarse      = Pointer "coarse"
+fine        = Pointer "fine"
+
+-------------------------------------------------------------------------------
+
+-- | Range features in Media Queries 4 syntax.  The first argument names a
+-- range feature such as @\"width\"@ or @\"resolution\"@:
+-- @atLeast \"width\" (px 600)@ is @(width >= 600px)@.
+atLeast, atMost, above, below :: Val a => Text -> a -> Feature
+atLeast = range ">="
+atMost  = range "<="
+above   = range ">"
+below   = range "<"
+
+range :: Val a => Text -> Text -> a -> Feature
+range op f v = FeatureRange (value f <> " " <> value op <> " " <> value v)
+
+-- | An inclusive range: @between (px 400) \"width\" (px 800)@ is
+-- @(400px <= width <= 800px)@.
+between :: Val a => a -> Text -> a -> Feature
+between lo f hi = FeatureRange (value lo <> " <= " <> value f <> " <= " <> value hi)
+
+-- | Any of the features: @orFeatures [hover True, pointer fine]@ is
+-- @((hover: hover) or (pointer: fine))@.
+orFeatures :: [Feature] -> Feature
+orFeatures = FeatureOr

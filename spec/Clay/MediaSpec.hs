@@ -2,7 +2,7 @@
 
 module Clay.MediaSpec (spec) where
 
-import Clay (compact, Css, em, opacity, query, renderWith)
+import Clay (compact, Css, em, opacity, px, query, queryFeatures, renderWith)
 import Clay.Media
 import Clay.Stylesheet (Feature, keyframes, MediaType)
 import Common
@@ -75,14 +75,45 @@ spec = do
     "prefers-color-scheme: light" `shouldRenderFromFeature` prefersColorScheme light
     "prefers-color-scheme: dark" `shouldRenderFromFeature` prefersColorScheme dark
 
+    "prefers-reduced-motion: reduce" `shouldRenderFromFeature` prefersReducedMotion True
+    "prefers-reduced-motion: no-preference" `shouldRenderFromFeature` prefersReducedMotion False
+    "prefers-contrast: more" `shouldRenderFromFeature` prefersContrast more
+    "prefers-contrast: no-preference" `shouldRenderFromFeature` prefersContrast noPreference
+    "forced-colors: active" `shouldRenderFromFeature` forcedColors True
+
+  describe "interaction features" $ do
+    "hover: hover" `shouldRenderFromFeature` hover True
+    "hover: none" `shouldRenderFromFeature` hover False
+    "any-hover: hover" `shouldRenderFromFeature` anyHover True
+    "pointer: coarse" `shouldRenderFromFeature` pointer coarse
+    "any-pointer: fine" `shouldRenderFromFeature` anyPointer fine
+    "pointer: none" `shouldRenderFromFeature` pointer pointerNone
+
+  describe "range syntax" $ do
+    "width >= 600px" `shouldRenderFromFeature` atLeast "width" (px 600)
+    "width <= 600px" `shouldRenderFromFeature` atMost "width" (px 600)
+    "height > 30em" `shouldRenderFromFeature` above "height" (em 30)
+    "resolution < 2dppx" `shouldRenderFromFeature` below "resolution" (dppx 2)
+    "400px <= width <= 800px" `shouldRenderFromFeature` between (px 400) "width" (px 800)
+
+  describe "or" $ do
+    "(hover: hover) or (pointer: fine)" `shouldRenderFromFeature` orFeatures [hover True, pointer fine]
+
+  describe "queries without a media type" $ do
+    it "one feature" $
+      renderWith compact [] (queryFeatures [hover True] emptyStyle)
+        `shouldBe` "@media (hover: hover){}"
+    it "several features" $
+      renderWith compact [] (queryFeatures [hover True, atLeast "width" (px 600)] emptyStyle)
+        `shouldBe` "@media (hover: hover) and (width >= 600px){}"
+    it "an or at the top" $
+      renderWith compact [] (queryFeatures [orFeatures [hover True, pointer fine]] emptyStyle)
+        `shouldBe` "@media ((hover: hover) or (pointer: fine)){}"
+
   describe "keyframes tests" $ do
     it "keyframes test 1" $
       (renderWith compact [] $ keyframes "blink-animation" [(0, opacity 0), (100, opacity 1)])
-        `shouldBe` ("" <>
-                    "" <>
-                    "" <>
-                    "" <>
-                    "@keyframes blink-animation{0% {opacity:0}100% {opacity:1}}")
+        `shouldBe` "@keyframes blink-animation{0% {opacity:0}100% {opacity:1}}"
 
 -- | Empty CSS for when CSS is needed but we don't care about it.
 emptyStyle :: Css

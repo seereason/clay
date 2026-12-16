@@ -26,7 +26,14 @@ data NotOrOnly = Not | Only
 data MediaQuery = MediaQuery (Maybe NotOrOnly) MediaType [Feature]
   deriving Show
 
-data Feature = Feature Text (Maybe Value)
+data Feature
+  = Feature Text (Maybe Value)
+    -- ^ @(name)@ or @(name: value)@.
+  | FeatureRange Value
+    -- ^ A range in Media Queries 4 syntax, such as @width >= 600px@,
+    -- rendered in parentheses.
+  | FeatureOr [Feature]
+    -- ^ Features any of which may hold: @((a) or (b))@.
   deriving Show
 
 newtype CommentText = CommentText { unCommentText :: Text }
@@ -172,6 +179,12 @@ pop i rs = rule $ Nested (Pop i) (runS rs)
 
 query :: MediaType -> [Feature] -> Css -> Css
 query ty fs rs = rule $ Query (MediaQuery Nothing ty fs) (runS rs)
+
+-- | Apply a set of style rules when the feature queries apply, without a
+-- media type: @\@media (hover: hover) and (width >= 600px)@.
+
+queryFeatures :: [Feature] -> Css -> Css
+queryFeatures fs rs = rule $ Query (MediaQuery Nothing (MediaType "") fs) (runS rs)
 
 -- | Apply a set of style rules when the media type and feature queries do not apply.
 

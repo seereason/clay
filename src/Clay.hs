@@ -72,6 +72,7 @@ module Clay
 , query
 , queryNot
 , queryOnly
+, queryFeatures
 
 -- * Apply key-frame animation.
 
