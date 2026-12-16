@@ -1,4 +1,5 @@
 {-# LANGUAGE OverloadedStrings #-}
+{-# OPTIONS_GHC -Wno-deprecations #-}
 module Clay.StandardSyntaxSpec where
 
 import Test.Hspec
@@ -77,3 +78,9 @@ spec = do
       `shouldRenderFrom` background (placed sideCenter sideTop, cover)
     "{background:#ff0000 0px 0px / 10px 20px}"
       `shouldRenderFrom` background (red, (positioned (px 0) (px 0), px 10 `by` px 20))
+
+  describe "positions use the standard keywords" $ do
+    "{background-position:center center}"
+      `shouldRenderFrom` backgroundPosition (placed sideCenter sideCenter)
+    "{background-position:center top}"
+      `shouldRenderFrom` backgroundPosition (placed sideMiddle sideTop)

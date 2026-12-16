@@ -271,7 +271,8 @@ sideLeft   = Side "left"
 sideRight  = Side "right"
 sideBottom = Side "bottom"
 sideCenter = Side "center"
-sideMiddle = Side "middle"
+sideMiddle = sideCenter
+{-# DEPRECATED sideMiddle "\"middle\" is not a position keyword; use sideCenter" #-}
 
 -------------------------------------------------------------------------------
 

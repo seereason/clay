@@ -31,6 +31,9 @@ CHANGELOG
       the shorthand only paired with a `BackgroundPosition`, since
       CSS does not allow a size on its own there.
 
+    - `sideMiddle` rendered `middle`, which is not a position keyword.
+      It is now a deprecated alias for `sideCenter`.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.

@@ -10,8 +10,6 @@ Correctness
 
 
 
-  - sideMiddle renders "middle", which is not a background-position
-    keyword.
 
   - cursorUrl does not add the fallback keyword that cursor requires
     after a url, so the declaration is invalid.
