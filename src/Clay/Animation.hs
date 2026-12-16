@@ -94,7 +94,7 @@ animations
        , FillMode
        )
      ] -> Css
-animations = prefixed (browsers <> "animation")
+animations = prefixed (browsers <> "animation") . listOr "none"
             . map (\(p, de, f, du, i, di, fm) -> value (p ! de ! f ! du ! i ! di ! fm))
 
 -------------------------------------------------------------------------------
@@ -103,7 +103,7 @@ animationDelay :: Time -> Css
 animationDelay = prefixed (browsers <> "animation-delay")
 
 animationDelays :: [Time] -> Css
-animationDelays = prefixed (browsers <> "animation-delay")
+animationDelays = prefixed (browsers <> "animation-delay") . listOr "0s"
 
 -------------------------------------------------------------------------------
 
@@ -114,7 +114,7 @@ animationDirection :: AnimationDirection -> Css
 animationDirection = prefixed (browsers <> "animation-direction")
 
 animationDirections :: [AnimationDirection] -> Css
-animationDirections = prefixed (browsers <> "animation-direction")
+animationDirections = prefixed (browsers <> "animation-direction") . listOr "normal"
 
 alternate, reverse, alternateReverse :: AnimationDirection
 alternate        = AnimationDirection "alternate"
@@ -127,7 +127,7 @@ animationDuration :: Time -> Css
 animationDuration = prefixed (browsers <> "animation-duration")
 
 animationDurations :: [Time] -> Css
-animationDurations = prefixed (browsers <> "animation-duration")
+animationDurations = prefixed (browsers <> "animation-duration") . listOr "0s"
 
 -------------------------------------------------------------------------------
 
@@ -138,7 +138,7 @@ animationIterationCount :: IterationCount -> Css
 animationIterationCount = prefixed (browsers <> "animation-iteration-count")
 
 animationIterationCounts :: [IterationCount] -> Css
-animationIterationCounts = prefixed (browsers <> "animation-iteration-count")
+animationIterationCounts = prefixed (browsers <> "animation-iteration-count") . listOr "1"
 
 infinite :: IterationCount
 infinite = IterationCount "infinite"

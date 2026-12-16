@@ -66,8 +66,7 @@ transitionDuration :: Time -> Css
 transitionDuration = key "transition-duration"
 
 transitionDurations :: [Time] -> Css          
-transitionDurations [] = key "transition-duration" (none :: Value)
-transitionDurations x = key "transition-duration" x
+transitionDurations = key "transition-duration" . listOr "0s"
 
 -------------------------------------------------------------------------------
 
@@ -99,8 +98,7 @@ transitionTimingFunction :: TimingFunction -> Css
 transitionTimingFunction = key "transition-timing-function"
 
 transitionTimingFunctions :: [TimingFunction] -> Css
-transitionTimingFunctions [] = key "transition-timing-function" (none :: Value)
-transitionTimingFunctions x = key "transition-timing-function" x
+transitionTimingFunctions = key "transition-timing-function" . listOr "ease"
 
 -------------------------------------------------------------------------------
 
@@ -108,5 +106,5 @@ transitionDelay :: Time -> Css
 transitionDelay = key "transition-delay"
 
 transitionDelays :: [Time] -> Css
-transitionDelays = key "transition-delay"
+transitionDelays = key "transition-delay" . listOr "0s"
 

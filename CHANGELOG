@@ -40,6 +40,16 @@ CHANGELOG
       invalid and ignored.  `CursorValue` gains `Initial` and `Unset`
       instances.
 
+    - List properties given `[]` render their initial value instead
+      of an empty value or a keyword they don't accept:
+      `transitionDurations`, `transitionDelays` and
+      `animationDurations`/`animationDelays` render `0s`,
+      `transitionTimingFunctions` `ease`, `animationDirections`
+      `normal`, `animationIterationCounts` `1`, and `animations`,
+      `filters`, `gridTemplateColumns`, `gridTemplateRows`,
+      `backgroundImages` and `boxShadows` `none`.  New helper
+      `listOr` in `Clay.Property`.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.

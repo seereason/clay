@@ -111,11 +111,13 @@ gridGap = key "grid-gap"
 
 -- | Property defines the line names and track sizing functions of the grid columns.
 gridTemplateColumns :: [Size a] -> Css
-gridTemplateColumns = key "grid-template-columns" . noCommas
+gridTemplateColumns [] = key "grid-template-columns" ("none" :: Value)
+gridTemplateColumns xs = key "grid-template-columns" (noCommas xs)
 
 -- | Property defines the line names and track sizing functions of the grid rows.
 gridTemplateRows :: [Size a] -> Css
-gridTemplateRows = key "grid-template-rows" . noCommas
+gridTemplateRows [] = key "grid-template-rows" ("none" :: Value)
+gridTemplateRows xs = key "grid-template-rows" (noCommas xs)
 
 -- | Property names grid areas, one string per row of the grid, with the
 -- area names in each row separated by spaces.  The strings are data, so

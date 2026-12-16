@@ -42,7 +42,8 @@ filter :: Filter -> Css
 filter = prefixed (browsers <> "filter")
 
 filters :: [Filter] -> Css
-filters x = prefixed (browsers <> "filter") (noCommas x)
+filters [] = prefixed (browsers <> "filter") ("none" :: Value)
+filters x  = prefixed (browsers <> "filter") (noCommas x)
 
 -------------------------------------------------------------------------------
 

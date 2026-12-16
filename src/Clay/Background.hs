@@ -211,7 +211,7 @@ backgroundImage :: BackgroundImage -> Css
 backgroundImage = key "background-image"
 
 backgroundImages :: [BackgroundImage] -> Css
-backgroundImages = key "background-image"
+backgroundImages = key "background-image" . listOr "none"
 
 -------------------------------------------------------------------------------
 

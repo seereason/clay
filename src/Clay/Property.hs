@@ -294,6 +294,14 @@ cssNumberText = fromString . showFixed True . unNumber
 
 -------------------------------------------------------------------------------
 
+-- | A comma separated list, or the given value when the list is empty.
+-- An empty value is invalid CSS, so list properties use this to render
+-- their initial value (often @none@) for @[]@ instead.
+
+listOr :: Val a => Value -> [a] -> Value
+listOr d [] = d
+listOr _ xs = value xs
+
 noCommas :: Val a => [a] -> Value
 noCommas xs = intercalate " " (map value xs)
 

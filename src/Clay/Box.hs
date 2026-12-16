@@ -164,7 +164,7 @@ boxShadowWithSpread x y blurRadius spreadRadius color =
 -- >   , c2 `bsColor` shadowWithBlur x2 y2 rb2
 -- >   ]
 boxShadows :: [(Size a, Size a, Size a, Color)] -> Css
-boxShadows = prefixed (browsers <> "box-shadow") . map (\(a, b, c, d) -> a ! b ! c ! d)
+boxShadows = prefixed (browsers <> "box-shadow") . listOr "none" . map (\(a, b, c, d) -> a ! b ! c ! d)
 {-# DEPRECATED boxShadows "This function is replaced with boxShadow and will be removed." #-}
 
 -- | Replace calls to this function as follows (using -XOverloadedLists)
