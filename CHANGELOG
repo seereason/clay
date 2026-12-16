@@ -198,6 +198,15 @@ CHANGELOG
       `roundDown` and `roundToZero`), `modSize`, `remSize` and
       `absSize`.
 
+    - Fonts: `fontDisplay` and `unicodeRange` (`codePoint`,
+      `codeRange`) for `@font-face`; `fontFeatureSettings` and
+      `fontVariationSettings`; `fontVariantCaps` with the remaining
+      caps values, and `fontVariantNumeric`, `fontVariantLigatures`,
+      `fontVariantPosition` and `fontVariantEastAsian`; and the
+      generic families `systemUi`, `uiSerif`, `uiSansSerif`,
+      `uiMonospace`, `uiRounded`, `emojiFamily`, `mathFamily` and
+      `fangsong`.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.

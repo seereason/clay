@@ -25,6 +25,8 @@ module Clay.Font
 , monospace
 , cursive
 , fantasy
+, systemUi, uiSerif, uiSansSerif, uiMonospace, uiRounded
+, emojiFamily, mathFamily, fangsong
 
 -- * Font-size.
 
@@ -44,6 +46,32 @@ module Clay.Font
 , FontVariant
 , fontVariant
 , smallCaps
+, allSmallCaps, petiteCaps, allPetiteCaps, unicase, titlingCaps
+, fontVariantCaps
+
+-- * Font-variant longhands.
+
+, FontVariantNumeric
+, fontVariantNumeric
+, liningNums, oldstyleNums, proportionalNums, tabularNums
+, diagonalFractions, stackedFractions, ordinal, slashedZero
+, FontVariantLigatures
+, fontVariantLigatures
+, commonLigatures, noCommonLigatures, discretionaryLigatures
+, noDiscretionaryLigatures, historicalLigatures, noHistoricalLigatures
+, contextual, noContextual
+, FontVariantPosition
+, fontVariantPosition
+, positionSub, positionSuper
+, FontVariantEastAsian
+, fontVariantEastAsian
+, jis78, jis83, jis90, jis04, simplified, traditional
+, eastAsianFullWidth, eastAsianProportionalWidth, eastAsianRuby
+
+-- * Font feature and variation settings.
+
+, fontFeatureSettings
+, fontVariationSettings
 
 -- * Font-weight
 
@@ -133,7 +161,19 @@ color = key "color"
 newtype GenericFontFamily = GenericFontFamily Value
   deriving (Val, Inherit, Initial, Unset, Other)
 
-sansSerif, serif, monospace, cursive, fantasy :: GenericFontFamily
+sansSerif, serif, monospace, cursive, fantasy, systemUi, uiSerif, uiSansSerif
+  , uiMonospace, uiRounded, emojiFamily, mathFamily, fangsong :: GenericFontFamily
+
+-- | The newer generic families.  @emoji@ and @math@ are 'emojiFamily'
+-- and 'mathFamily', since @math@ is an element.
+systemUi    = GenericFontFamily "system-ui"
+uiSerif     = GenericFontFamily "ui-serif"
+uiSansSerif = GenericFontFamily "ui-sans-serif"
+uiMonospace = GenericFontFamily "ui-monospace"
+uiRounded   = GenericFontFamily "ui-rounded"
+emojiFamily = GenericFontFamily "emoji"
+mathFamily  = GenericFontFamily "math"
+fangsong    = GenericFontFamily "fangsong"
 
 sansSerif = GenericFontFamily "sans-serif"
 serif     = GenericFontFamily "serif"
@@ -190,11 +230,108 @@ fontStyle = key "font-style"
 newtype FontVariant = FontVariant Value
   deriving (Val, Inherit, Normal, Other)
 
-smallCaps :: FontVariant
-smallCaps = FontVariant "small-caps"
+smallCaps, allSmallCaps, petiteCaps, allPetiteCaps, unicase, titlingCaps :: FontVariant
+smallCaps     = FontVariant "small-caps"
+allSmallCaps  = FontVariant "all-small-caps"
+petiteCaps    = FontVariant "petite-caps"
+allPetiteCaps = FontVariant "all-petite-caps"
+unicase       = FontVariant "unicase"
+titlingCaps   = FontVariant "titling-caps"
 
 fontVariant :: FontVariant -> Css
 fontVariant = key "font-variant"
+
+-- | The @font-variant-caps@ longhand.
+fontVariantCaps :: FontVariant -> Css
+fontVariantCaps = key "font-variant-caps"
+
+-- | Numeric glyph variants; several may be combined.  An empty list
+-- renders @normal@.
+newtype FontVariantNumeric = FontVariantNumeric Value
+  deriving (Val, Other, Inherit, Initial, Unset)
+
+fontVariantNumeric :: [FontVariantNumeric] -> Css
+fontVariantNumeric [] = key "font-variant-numeric" ("normal" :: Value)
+fontVariantNumeric xs = key "font-variant-numeric" (noCommas xs)
+
+liningNums, oldstyleNums, proportionalNums, tabularNums, diagonalFractions
+  , stackedFractions, ordinal, slashedZero :: FontVariantNumeric
+liningNums        = FontVariantNumeric "lining-nums"
+oldstyleNums      = FontVariantNumeric "oldstyle-nums"
+proportionalNums  = FontVariantNumeric "proportional-nums"
+tabularNums       = FontVariantNumeric "tabular-nums"
+diagonalFractions = FontVariantNumeric "diagonal-fractions"
+stackedFractions  = FontVariantNumeric "stacked-fractions"
+ordinal           = FontVariantNumeric "ordinal"
+slashedZero       = FontVariantNumeric "slashed-zero"
+
+-- | Ligatures and contextual forms; several may be combined.  An empty
+-- list renders @normal@; @fontVariantLigatures [none]@ renders none.
+newtype FontVariantLigatures = FontVariantLigatures Value
+  deriving (Val, Other, None, Normal, Inherit, Initial, Unset)
+
+fontVariantLigatures :: [FontVariantLigatures] -> Css
+fontVariantLigatures [] = key "font-variant-ligatures" ("normal" :: Value)
+fontVariantLigatures xs = key "font-variant-ligatures" (noCommas xs)
+
+commonLigatures, noCommonLigatures, discretionaryLigatures, noDiscretionaryLigatures
+  , historicalLigatures, noHistoricalLigatures, contextual, noContextual :: FontVariantLigatures
+commonLigatures          = FontVariantLigatures "common-ligatures"
+noCommonLigatures        = FontVariantLigatures "no-common-ligatures"
+discretionaryLigatures   = FontVariantLigatures "discretionary-ligatures"
+noDiscretionaryLigatures = FontVariantLigatures "no-discretionary-ligatures"
+historicalLigatures      = FontVariantLigatures "historical-ligatures"
+noHistoricalLigatures    = FontVariantLigatures "no-historical-ligatures"
+contextual               = FontVariantLigatures "contextual"
+noContextual             = FontVariantLigatures "no-contextual"
+
+-- | Subscript and superscript glyphs.
+newtype FontVariantPosition = FontVariantPosition Value
+  deriving (Val, Other, Normal, Inherit, Initial, Unset)
+
+fontVariantPosition :: FontVariantPosition -> Css
+fontVariantPosition = key "font-variant-position"
+
+positionSub, positionSuper :: FontVariantPosition
+positionSub   = FontVariantPosition "sub"
+positionSuper = FontVariantPosition "super"
+
+-- | East Asian glyph variants; several may be combined.  An empty list
+-- renders @normal@.
+newtype FontVariantEastAsian = FontVariantEastAsian Value
+  deriving (Val, Other, Inherit, Initial, Unset)
+
+fontVariantEastAsian :: [FontVariantEastAsian] -> Css
+fontVariantEastAsian [] = key "font-variant-east-asian" ("normal" :: Value)
+fontVariantEastAsian xs = key "font-variant-east-asian" (noCommas xs)
+
+jis78, jis83, jis90, jis04, simplified, traditional, eastAsianFullWidth, eastAsianProportionalWidth
+  , eastAsianRuby :: FontVariantEastAsian
+jis78             = FontVariantEastAsian "jis78"
+jis83             = FontVariantEastAsian "jis83"
+jis90             = FontVariantEastAsian "jis90"
+jis04             = FontVariantEastAsian "jis04"
+simplified        = FontVariantEastAsian "simplified"
+traditional       = FontVariantEastAsian "traditional"
+eastAsianFullWidth         = FontVariantEastAsian "full-width"
+eastAsianProportionalWidth = FontVariantEastAsian "proportional-width"
+-- | @ruby@ (the name is taken by the element).
+eastAsianRuby     = FontVariantEastAsian "ruby"
+
+-------------------------------------------------------------------------------
+
+-- | OpenType features by tag and value: @fontFeatureSettings [(\"liga\",
+-- 0), (\"tnum\", 1)]@ renders @\"liga\" 0, \"tnum\" 1@.  An empty list
+-- renders @normal@.
+fontFeatureSettings :: [(Text, Integer)] -> Css
+fontFeatureSettings [] = key "font-feature-settings" ("normal" :: Value)
+fontFeatureSettings fs = key "font-feature-settings" (intercalate ", " [value (literal t) <> " " <> value n | (t, n) <- fs])
+
+-- | Variable font axes by tag and value: @fontVariationSettings
+-- [(\"wght\", 450)]@.  An empty list renders @normal@.
+fontVariationSettings :: [(Text, Number)] -> Css
+fontVariationSettings [] = key "font-variation-settings" ("normal" :: Value)
+fontVariationSettings fs = key "font-variation-settings" (intercalate ", " [value (literal t) <> " " <> value n | (t, n) <- fs])
 
 -------------------------------------------------------------------------------
 
