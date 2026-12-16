@@ -6,17 +6,6 @@ specifications.  Fixed items are listed in CHANGELOG under 0.17.0.
 Correctness
 -----------
 
-  - A property written after a nested rule or query in the same scope
-    is moved before it, because a scope's properties are rendered as
-    one block:
-
-        "a" ? do color red; query all [] (color blue); color green
-
-    renders a{color:#ff0000;color:#008000}@media all{a{color:#0000ff}},
-    so the query wins where the source says green should.  Fixing this
-    means splitting a scope's properties into a block before and after
-    each nested rule.
-
   - Keyframe and animation names are not escaped: keyframes "a}b" and
     animationName "x;y" are written out raw.  They are identifiers and
     should take an Ident, as byClass and byId do.

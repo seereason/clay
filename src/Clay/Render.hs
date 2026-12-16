@@ -199,20 +199,32 @@ face cfg rs = mconcat
   , rules cfg [] rs
   ]
 
--- | Render a scope.  The scope's own properties are merged into a single
--- block, and @\@import@s are hoisted since CSS ignores them after other
--- rules.  Everything else (nested rules, media queries, keyframes and
--- font faces) is emitted in source order, because the cascade resolves
--- ties by order of appearance.
+-- | Render a scope.  Each run of consecutive properties becomes one
+-- block, and the blocks and the scope's other rules (nested rules, media
+-- queries, keyframes and font faces) are emitted in source order, because
+-- the cascade resolves ties by order of appearance: a property written
+-- after a nested query still overrides it.  @\@import@s are hoisted,
+-- since CSS ignores them after other rules.
 
 rules :: Config -> [App] -> [Rule] -> Builder
 rules cfg sel rs = mconcat
-  [ rule cfg sel (mapMaybe property rs)
+  [ rule cfg sel lead
   , newline cfg
   , imp cfg `foldMap` mapMaybe imports rs
-  , foldMap other rs
+  , go rest
   ]
-  where property (Property m k v) = Just (m, k, v)
+  where (leadRules, rest) = span isProperty (filter (not . isImport) rs)
+        lead = mapMaybe property leadRules
+        go [] = mempty
+        go xs@(Property {} : _) =
+          let (ps, more) = span isProperty xs
+           in rule cfg sel (mapMaybe property ps) <> newline cfg <> go more
+        go (x : xs) = other x <> go xs
+        isProperty (Property {}) = True
+        isProperty _             = False
+        isImport (Import _) = True
+        isImport _          = False
+        property (Property m k v) = Just (m, k, v)
         property _                = Nothing
         imports  (Import i      ) = Just i
         imports  _                = Nothing

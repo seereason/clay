@@ -1,5 +1,14 @@
 CHANGELOG
 
+  Unreleased:
+    - A property written after a nested rule or media query in the
+      same scope now stays after it: each run of consecutive
+      properties is rendered as its own block, in source order.
+      `"a" ? do color red; query all [] (color blue); color green`
+      used to render `a{color:red;color:green}@media all{...}`, so
+      the query won.  Scopes that mix properties and nested rules now
+      render as several blocks.
+
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.
     - Render nested rules, media queries, keyframes and font faces in

@@ -59,6 +59,24 @@ spec = do
                         p ? color blue
             renderWith compact [] css `shouldBe`
                 "div{color:#ffffff}@media print{div{color:#000000}}div p{color:#0000ff}"
+        it "keeps a property written after a query after it" $ do
+            let css = "a" ? do color red
+                               query Clay.Media.all [] (color blue)
+                               color green
+            renderWith compact [] css `shouldBe`
+                "a{color:#ff0000}@media all{a{color:#0000ff}}a{color:#008000}"
+        it "keeps a property written after a nested rule after it" $ do
+            let css = "a" ? do color red
+                               "b" ? color blue
+                               color green
+                               marginTop nil
+            renderWith compact [] css `shouldBe`
+                "a{color:#ff0000}a b{color:#0000ff}a{color:#008000;margin-top:0}"
+        it "renders a scope with no leading properties" $ do
+            let css = "a" ? do "b" ? color blue
+                               color green
+            renderWith compact [] css `shouldBe`
+                "a b{color:#0000ff}a{color:#008000}"
         it "still puts @import before other rules" $ do
             let css = do p ? color blue
                          importUrl "a.css"
