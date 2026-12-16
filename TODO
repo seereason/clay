@@ -13,9 +13,6 @@ Correctness
 
 
 
-  - Non-standard values in Clay.Dynamic: user-select offers toggle and
-    element but lacks auto and contain, and user-input and user-focus
-    are in no current spec.
 
 Types
 -----

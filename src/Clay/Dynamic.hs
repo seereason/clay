@@ -4,10 +4,11 @@
   , NoImplicitPrelude
   #-}
 
--- | Dynamic user interface element control. This CSS3 functionality is still
--- in draft, though it is implemented in several browsers. See
--- <http://www.w3.org/TR/2000/WD-css3-userint-20000216#dynamic> and your target
--- browsers' vendor documentation for more information.
+-- | Dynamic user interface element control.  Only @user-select@ is in a
+-- current specification (CSS Basic User Interface Level 4), with the values
+-- @auto@, @text@, @none@, @contain@ and @all@.  @user-input@, @user-focus@
+-- and @user-modify@ come from a 2000 working draft that was abandoned; no
+-- browser supports the first two, so they are deprecated.
 
 module Clay.Dynamic
 (
@@ -45,6 +46,7 @@ import Data.Monoid hiding (All)
 
 userInput :: UserInput -> Css
 userInput = prefixed (browsers <> "user-input")
+{-# DEPRECATED userInput "user-input is in no current CSS specification" #-}
 
 -- | Selection mode.
 
@@ -90,9 +92,10 @@ userSelect = prefixed (browsers <> "user-select")
 -- | Selection mode.
 
 newtype UserSelect = UserSelect Value
-  deriving (Val, Inherit, None, All)
+  deriving (Val, Inherit, Initial, Unset, None, All, Auto, Contain)
 
--- | Selection mode.
+-- | Selection mode.  The standard values are 'auto', 'selectText', 'none',
+-- 'contain' and 'all'.
 
 selectText, selectToggle, selectElement, selectElements :: UserSelect
 
@@ -100,6 +103,7 @@ selectText     = UserSelect "text"
 selectToggle   = UserSelect "toggle"
 selectElement  = UserSelect "element"
 selectElements = UserSelect "elements"
+{-# DEPRECATED selectToggle, selectElement, selectElements "Not a user-select value in any current CSS specification" #-}
 
 --------------------------------------------------------------------------------
 -- Focus selection behavior of the contents of an element: the 'user-focus' property
@@ -108,6 +112,7 @@ selectElements = UserSelect "elements"
 
 userFocus :: UserFocus -> Css
 userFocus = prefixed (browsers <> "user-focus")
+{-# DEPRECATED userFocus "user-focus is in no current CSS specification" #-}
 
 -- | Focus behaviour.
 
