@@ -15,6 +15,11 @@ CHANGELOG
       working; a `Text` variable must be wrapped in `ident`.
       `AnimationName` gains a `None` instance.
 
+    - `@import` urls are quoted and escaped as data, and an
+      `importUrl` written inside a nested rule or media query is
+      moved to the top of the stylesheet with the others, since
+      browsers ignore an `@import` anywhere else.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.

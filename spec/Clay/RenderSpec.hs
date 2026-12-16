@@ -81,7 +81,16 @@ spec = do
             let css = do p ? color blue
                          importUrl "a.css"
             renderWith compact [] css `shouldBe`
-                "@import url(a.css);p{color:#0000ff}"
+                "@import url(\"a.css\");p{color:#0000ff}"
+        it "quotes and escapes the @import url" $ do
+            renderWith compact [] (importUrl "a\").css") `shouldBe`
+                "@import url(\"a\\\").css\");"
+        it "moves an @import out of a nested rule and a query" $ do
+            let css = do p ? do color blue
+                                importUrl "a.css"
+                         query Clay.Media.screen [] (importUrl "b.css")
+            renderWith compact [] css `shouldBe`
+                "@import url(\"a.css\");@import url(\"b.css\");p{color:#0000ff}@media screen{}"
     describe "escaping" $ do
         it "escapes byClass names" $ do
             renderWith compact [] (star # byClass "md:flex" ? color red) `shouldBe`

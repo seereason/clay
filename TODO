@@ -7,8 +7,6 @@ Correctness
 -----------
 
 
-  - @import: the URL is not quoted, and an import can be emitted
-    inside a nested rule, where browsers ignore it.
 
   - not (hover <> focus) renders :not(:hover,:focus), which means
     "neither", not "not both".

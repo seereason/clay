@@ -110,11 +110,27 @@ render = renderWith pretty []
 -- scope.
 
 renderWith :: Config -> [App] -> Css -> Lazy.Text
-renderWith cfg top
+renderWith cfg top css
   = renderBanner cfg
   . toLazyText
-  . rules cfg top
-  . runS
+  $ imp cfg `foldMap` is <> rules cfg top rs
+  where (is, rs) = hoistImports (runS css)
+
+-- | Take every @\@import@ out of the rule tree, in source order.  CSS
+-- only honours them at the top of a stylesheet, before any other rule,
+-- so one written inside a nested rule or query is moved there.
+
+hoistImports :: [Rule] -> ([Text], [Rule])
+hoistImports = foldMap one
+  where
+    one (Import i)     = ([i], [])
+    one (Nested a ns)  = (: []) . Nested a <$> hoistImports ns
+    one (Query q ns)   = (: []) . Query q <$> hoistImports ns
+    one (Face ns)      = (: []) . Face <$> hoistImports ns
+    one (Keyframe (Keyframes n fs)) =
+      let hs = map (\(p, ns) -> (p, hoistImports ns)) fs
+       in (foldMap (fst . snd) hs, [Keyframe (Keyframes n [(p, snd h) | (p, h) <- hs])])
+    one r@(Property {}) = ([], [r])
 
 -- | Render a single CSS `Selector`.
 
@@ -203,17 +219,16 @@ face cfg rs = mconcat
 -- block, and the blocks and the scope's other rules (nested rules, media
 -- queries, keyframes and font faces) are emitted in source order, because
 -- the cascade resolves ties by order of appearance: a property written
--- after a nested query still overrides it.  @\@import@s are hoisted,
--- since CSS ignores them after other rules.
+-- after a nested query still overrides it.  @\@import@s have already
+-- been hoisted by 'renderWith'.
 
 rules :: Config -> [App] -> [Rule] -> Builder
 rules cfg sel rs = mconcat
   [ rule cfg sel lead
   , newline cfg
-  , imp cfg `foldMap` mapMaybe imports rs
   , go rest
   ]
-  where (leadRules, rest) = span isProperty (filter (not . isImport) rs)
+  where (leadRules, rest) = span isProperty rs
         lead = mapMaybe property leadRules
         go [] = mempty
         go xs@(Property {} : _) =
@@ -222,12 +237,8 @@ rules cfg sel rs = mconcat
         go (x : xs) = other x <> go xs
         isProperty (Property {}) = True
         isProperty _             = False
-        isImport (Import _) = True
-        isImport _          = False
         property (Property m k v) = Just (m, k, v)
         property _                = Nothing
-        imports  (Import i      ) = Just i
-        imports  _                = Nothing
         other    (Nested a ns   ) = rules  cfg (a : sel) ns
         other    (Query q ns    ) = query  cfg q sel ns
         other    (Keyframe fs   ) = kframe cfg fs
@@ -239,7 +250,7 @@ imp :: Config -> Text -> Builder
 imp cfg t =
   mconcat
     [ "@import url("
-    , fromText t
+    , fromText (quote t)
     , ");"
     , newline cfg ]
 

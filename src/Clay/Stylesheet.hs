@@ -182,7 +182,9 @@ fontFace :: Css -> Css
 fontFace rs = rule $ Face (runS rs)
 
 
--- | Import a CSS file from a URL
+-- | Import a CSS file from a URL.  The URL is data, quoted when rendered.
+-- Imports are always rendered first, wherever they are written, because
+-- CSS ignores an @\@import@ that follows any other rule.
 
 importUrl :: Text -> Css
 importUrl l = rule $ Import l
