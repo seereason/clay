@@ -249,7 +249,7 @@ toRgba color =
                     x = (chroma *) . (1.0 -) . abs $ (sextant `fracMod` 2) - 1.0
                     lightnessAdjustment = l - (chroma / 2.0)
 
-                    toRgbPart component = truncate . (* 255.0) $ component + lightnessAdjustment
+                    toRgbPart component = roundHalfUp . (* 255.0) $ component + lightnessAdjustment
                     toRgba' (r, g, b) = Rgba (toRgbPart r) (toRgbPart g) (toRgbPart b)
 
                     rgb' | h >= 0   && h <  60 = (chroma, x     ,  0)
@@ -285,7 +285,7 @@ toHsla color =
                      | g == maxColor = ((b - r) / delta) + 2.0
                      | otherwise     = ((r - g) / delta) + 4.0
 
-                  h'' = truncate $ 60 * h'
+                  h'' = roundHalfUp (60 * h') `mod` 360
                   h = if h'' < 0 then h''+ 360 else h''
 
         c@(Hsla _ _ _ _) -> c
@@ -308,6 +308,11 @@ infixl 6 +.
 (-.) (Rgba r g b a) i = Rgba (clampChannel (r - i)) (clampChannel (g - i)) (clampChannel (b - i)) a
 (-.) o              _ = o
 infixl 6 -.
+
+-- | Round to the nearest integer, halves upward, as CSS serializes
+-- channels (Prelude's 'round' rounds halves to even).
+roundHalfUp :: Float -> Integer
+roundHalfUp x = floor (x + 0.5)
 
 clampChannel :: Ord a => Num a => a -> a
 clampChannel i = max (min i (fromIntegral (255 :: Integer))) (fromIntegral (0 :: Integer))

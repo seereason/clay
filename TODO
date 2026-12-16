@@ -17,7 +17,6 @@ Correctness
 Types
 -----
 
-  - Colour conversions truncate channels instead of rounding.
 
 Prefixes
 --------

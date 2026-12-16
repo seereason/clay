@@ -105,6 +105,12 @@ CHANGELOG
     - Media query resolutions take a `Number`, so `dppx 1.5` can be
       written, and `dpcm` is added.
 
+    - `toRgba` and `toHsla` round channels and hues to the nearest
+      value (halves up) instead of truncating, so `hsl 99 61 82` is
+      `rgb 201 237 181`, not `200 237 181`, and HSL round trips are
+      closer.  Colours computed from HSL by `lighten`, `darken` and
+      `lerp` may change by one unit.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.

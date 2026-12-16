@@ -28,9 +28,11 @@ spec = do
         it "translates a blue Hsla" $
             toRgba (Hsla 240 100 50 1) `shouldBe` Rgba 0 0 255 1
         it "translates a random Hsla color" $ do
-            toRgba (Hsla 99 61 82 0.5) `shouldBe` Rgba 200 237 181 0.5
-            toRgba (Hsla 154 79 46 1) `shouldBe` Rgba 24 209 129 1
+            toRgba (Hsla 99 61 82 0.5) `shouldBe` Rgba 201 237 181 0.5
+            toRgba (Hsla 154 79 46 1) `shouldBe` Rgba 25 210 130 1
 
+        it "rounds channels to the nearest value" $
+            toRgba (Hsla 99 61 82 1) `shouldBe` Rgba 201 237 181 1
     describe "toHsla" $ do
         it "gives back the same Hsla" $
             toHsla (Hsla 0 0 0 0) `shouldBe` Hsla 0 0 0 0
@@ -47,7 +49,7 @@ spec = do
         it "translates a blue Rgba" $
             toHsla (Rgba 0 0 255 1) `shouldBe` Hsla 240 100 50 1
         it "translates a random Rgba color" $ do
-            toHsla (Rgba 201 237 181 0.5) `shouldBe` Hsla 98 60.9 82 0.5
+            toHsla (Rgba 201 237 181 0.5) `shouldBe` Hsla 99 60.9 82 0.5
             toHsla (Rgba 20 168 104 1) `shouldBe` Hsla 154 78.7 36.9 1
 
     describe "lerp" $ do
@@ -65,7 +67,7 @@ spec = do
 
         it "gives roughly the same HSL color back" $
             lerp 0.5 (Hsla 100 50 50 1) (Hsla 100 50 50 1)
-                `shouldBe` Hsla 99 50.4 49.8 1
+                `shouldBe` Hsla 100 49.8 50 1
         it "gives the same RGB color back" $
             lerp 0.2 (Rgba 201 237 181 0.5) (Rgba 201 237 181 0.5)
                 `shouldBe` Rgba 201 237 181 0.5
@@ -110,7 +112,7 @@ spec = do
             lerp (-0.5) halfRgba whiteRgba `shouldBe` Rgba 63 63 63 1
             lerp (-1.0) blackHsla whiteHsla  `shouldBe` blackHsla
             lerp (-0.5) blackHsla whiteHsla `shouldBe` blackHsla
-            lerp (-0.5) (Hsla 0 0 50 0.5) whiteHsla `shouldBe` Hsla 0 0 24.7 0.25
+            lerp (-0.5) (Hsla 0 0 50 0.5) whiteHsla `shouldBe` Hsla 0 0 25.5 0.25
         it "should lerp a red color" $ do
             lerp 0.5 (Rgba 255 0 0 1) whiteRgba `shouldBe` Rgba 255 127 127 1
             lerp (-0.5) (Rgba 255 0 0 1) whiteRgba `shouldBe` Rgba 255 0 0 1
@@ -137,16 +139,16 @@ spec = do
             lerp 0.5 (Rgba 201 237 181 0.5) whiteRgba `shouldBe` Rgba 228 246 218 0.75
             lerp 0.5 (Rgba 201 237 181 0.5) blackRgba `shouldBe` Rgba 101 119 91 0.75
 
-            lerp 0.5 (Hsla 99 61 82 0.5) whiteRgba `shouldBe` Hsla 100 60.9 91 0.75
-            lerp 0.5 (Hsla 99 61 82 0.5) blackRgba `shouldBe` Hsla 100 13.3 41.2 0.75
+            lerp 0.5 (Hsla 99 61 82 0.5) whiteRgba `shouldBe` Hsla 99 60.9 91 0.75
+            lerp 0.5 (Hsla 99 61 82 0.5) blackRgba `shouldBe` Hsla 99 13.3 41.2 0.75
 
     describe "lighten" $ do
         it "lightens an HSL color by a factor" $
-            lighten 0.2 (Hsla 154 79 46 1) `shouldBe` Hsla 154 66.7 56.5 1
+            lighten 0.2 (Hsla 154 79 46 1) `shouldBe` Hsla 154 67.3 56.9 1
         it "lightens an RGB color by a factor" $
             lighten 0.2 (Rgba 25 210 130 1) `shouldBe` Rgba 71 219 155 1
         it "does not lighten an HSL color past white" $
-            lighten 0.8 (Hsla 154 79 46 1) `shouldBe` Hsla 154 64.9 88.8 1
+            lighten 0.8 (Hsla 154 79 46 1) `shouldBe` Hsla 154 67.3 89.2 1
         it "does not lighten an RGB color past white" $
             lighten 0.8 (Rgba 25 210 130 1) `shouldBe` Rgba 209 246 230 1
 
