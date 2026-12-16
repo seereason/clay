@@ -167,6 +167,22 @@ module Clay.Color
   , whitesmoke
   , yellow
   , yellowgreen
+
+  -- * CSS Color 4 and 5
+  , currentColor
+  , hwb, hwba
+  , lab, laba
+  , lch, lcha
+  , oklab, oklaba
+  , oklch, oklcha
+  , ColorSpace
+  , colorIn, colorInA
+  , srgb, srgbLinear, displayP3, a98Rgb, prophotoRgb, rec2020
+  , xyz, xyzD50, xyzD65
+  , hslSpace, hwbSpace, labSpace, lchSpace, oklabSpace, oklchSpace
+  , colorMix
+  , relativeColor
+  , lightDark
   ) where
 
 import Data.Char (isHexDigit)
@@ -594,3 +610,103 @@ whitesmoke           = rgb 245 245 245
 yellow               = rgb 255 255   0
 yellowgreen          = rgb 154 205  50
 
+
+-------------------------------------------------------------------------------
+-- CSS Color 4 and 5.  These colours are written as CSS functions; Clay
+-- does not compute with them, so 'toRgba', 'lighten' and the like don't
+-- apply.
+
+-- | The element's @color@, as the keyword @currentcolor@.
+currentColor :: Color
+currentColor = Other "currentcolor"
+
+colorFunction :: Text -> [Number] -> Maybe Number -> Color
+colorFunction f xs a = Other $ Value $ Plain $
+  f <> "(" <> Text.unwords (map cssNumberText xs) <> maybe "" ((" / " <>) . cssNumberText) a <> ")"
+
+-- | Hue in degrees, whiteness and blackness in percent:
+-- @hwb 120 30 40@ is @hwb(120 30% 40%)@.
+hwb :: Number -> Number -> Number -> Color
+hwb h w b = hwba h w b 1
+
+hwba :: Number -> Number -> Number -> Number -> Color
+hwba h w b a = Other $ Value $ Plain $
+  "hwb(" <> cssNumberText h <> " " <> cssNumberText w <> "% " <> cssNumberText b <> "%"
+         <> (if a == 1 then "" else " / " <> cssNumberText a) <> ")"
+
+-- | CIE Lab: lightness 0 to 100 and the a and b axes.
+lab, oklab, lch, oklch :: Number -> Number -> Number -> Color
+lab   l x y = colorFunction "lab"   [l, x, y] Nothing
+-- | OKLab: lightness 0 to 1 and the a and b axes.
+oklab l x y = colorFunction "oklab" [l, x, y] Nothing
+-- | CIE LCh: lightness 0 to 100, chroma and hue in degrees.
+lch   l c h = colorFunction "lch"   [l, c, h] Nothing
+-- | OKLCh: lightness 0 to 1, chroma and hue in degrees.
+oklch l c h = colorFunction "oklch" [l, c, h] Nothing
+
+-- | The same with an alpha of 0 to 1.
+laba, oklaba, lcha, oklcha :: Number -> Number -> Number -> Number -> Color
+laba   l x y a = colorFunction "lab"   [l, x, y] (Just a)
+oklaba l x y a = colorFunction "oklab" [l, x, y] (Just a)
+lcha   l c h a = colorFunction "lch"   [l, c, h] (Just a)
+oklcha l c h a = colorFunction "oklch" [l, c, h] (Just a)
+
+-- | A colour space, for 'colorIn' (the RGB and XYZ spaces) and
+-- 'colorMix' (any).
+newtype ColorSpace = ColorSpace Text
+  deriving (Show, Eq)
+
+srgb, srgbLinear, displayP3, a98Rgb, prophotoRgb, rec2020, xyz, xyzD50, xyzD65 :: ColorSpace
+srgb        = ColorSpace "srgb"
+srgbLinear  = ColorSpace "srgb-linear"
+displayP3   = ColorSpace "display-p3"
+a98Rgb      = ColorSpace "a98-rgb"
+prophotoRgb = ColorSpace "prophoto-rgb"
+rec2020     = ColorSpace "rec2020"
+xyz         = ColorSpace "xyz"
+xyzD50      = ColorSpace "xyz-d50"
+xyzD65      = ColorSpace "xyz-d65"
+
+-- | Colour spaces that 'colorMix' can interpolate in but 'colorIn'
+-- can't name.
+hslSpace, hwbSpace, labSpace, lchSpace, oklabSpace, oklchSpace :: ColorSpace
+hslSpace   = ColorSpace "hsl"
+hwbSpace   = ColorSpace "hwb"
+labSpace   = ColorSpace "lab"
+lchSpace   = ColorSpace "lch"
+oklabSpace = ColorSpace "oklab"
+oklchSpace = ColorSpace "oklch"
+
+-- | The @color()@ function: @colorIn displayP3 1 0.5 0@ is
+-- @color(display-p3 1 0.5 0)@.
+colorIn :: ColorSpace -> Number -> Number -> Number -> Color
+colorIn s x y z = colorInMaybeA s x y z Nothing
+
+colorInA :: ColorSpace -> Number -> Number -> Number -> Number -> Color
+colorInA s x y z a = colorInMaybeA s x y z (Just a)
+
+colorInMaybeA :: ColorSpace -> Number -> Number -> Number -> Maybe Number -> Color
+colorInMaybeA (ColorSpace s) x y z a = Other $ Value $ Plain $
+  "color(" <> s <> " " <> Text.unwords (map cssNumberText [x, y, z])
+           <> maybe "" ((" / " <>) . cssNumberText) a <> ")"
+
+-- | Mix two colours in a colour space, each with an optional percentage:
+-- @colorMix oklchSpace (red, Just 40) (blue, Nothing)@ is
+-- @color-mix(in oklch, #ff0000 40%, #0000ff)@.
+colorMix :: ColorSpace -> (Color, Maybe Number) -> (Color, Maybe Number) -> Color
+colorMix (ColorSpace s) a b = Other $
+  "color-mix(in " <> Value (Plain s) <> ", " <> part a <> ", " <> part b <> ")"
+  where part (c, p) = value c <> maybe "" (\n -> " " <> Value (Plain (cssNumberText n <> "%"))) p
+
+-- | Relative colour syntax: a colour function applied to channels of
+-- another colour.  The channels are CSS source, since they may use the
+-- channel keywords: @relativeColor \"oklch\" red [\"calc(l + 0.1)\",
+-- \"c\", \"h\"]@ is @oklch(from #ff0000 calc(l + 0.1) c h)@.
+relativeColor :: Text -> Color -> [Text] -> Color
+relativeColor f c cs = Other $
+  Value (Plain (f <> "(from ")) <> value c <> Value (Plain (" " <> Text.unwords cs <> ")"))
+
+-- | The first colour in a light colour scheme, the second in a dark one:
+-- @light-dark(...)@.
+lightDark :: Color -> Color -> Color
+lightDark l d = Other ("light-dark(" <> value l <> ", " <> value d <> ")")

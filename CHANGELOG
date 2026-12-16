@@ -152,6 +152,14 @@ CHANGELOG
       written inside a selector.  `Rule` gains the constructors
       `Group`, `Layers` and `PropertyRule`.
 
+    - Colours from CSS Color 4 and 5: `currentColor`, `hwb`, `lab`,
+      `lch`, `oklab` and `oklch` (each with an alpha variant ending in
+      `a`), `colorIn` (`color()`) with the `ColorSpace`s `srgb`,
+      `displayP3` and so on, `colorMix` (`color-mix()`),
+      `relativeColor` (`oklch(from ...)`) and `lightDark`.  They are
+      written as CSS functions; `toRgba`, `lighten` and the like don't
+      apply to them.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.
