@@ -8,7 +8,6 @@ Missing features
 
   - At-rules: @layer, @supports, @container, @scope, @property,
     @starting-style.
-  - Custom properties (--x) and var().
   - Media queries: range syntax, "or", queries without a media type,
     and the hover, pointer, prefers-reduced-motion, prefers-contrast and
     forced-colors features.

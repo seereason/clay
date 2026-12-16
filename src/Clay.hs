@@ -22,6 +22,12 @@ module Clay
 
 , (-:)
 
+-- * Custom properties.
+
+, customProperty
+, var_
+, varOr
+
 -- ** Comments
 -- $comments
 , commenting

@@ -128,6 +128,11 @@ CHANGELOG
       selectors take the `i` and `s` flags with `caseInsensitive` and
       `caseSensitive`.
 
+    - Custom properties: `customProperty "gap" (px 4)` renders `--gap:
+      4px`, and `var_ "gap"` (`var(--gap)`) and `varOr "gap" (px 4)`
+      (`var(--gap, 4px)`) can be used as a value of any type with an
+      `Other` instance, such as sizes and colours.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.

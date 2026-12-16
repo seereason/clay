@@ -102,6 +102,26 @@ key k v = rule $ Property [] (cast k) (value v)
 prefixed :: Val a => Prefixed -> a -> Css
 prefixed xs = key (Key xs)
 
+-- | Set a custom property (a CSS variable): @customProperty \"gap\" (px 4)@
+-- renders @--gap: 4px@.  The name is an identifier, escaped as needed,
+-- without the leading @--@.
+
+customProperty :: Val a => Ident -> a -> Css
+customProperty n = key (Key (Plain ("--" <> identSource n)))
+
+-- | Refer to a custom property, as @var(--name)@, anywhere a value of a
+-- type with an 'Other' instance is expected: @width (var_ \"gap\")@.
+-- The underscore avoids the @var@ element.
+
+var_ :: Other a => Ident -> a
+var_ n = other (Value (Plain ("var(--" <> identSource n <> ")")))
+
+-- | 'var_' with a fallback used when the property is not set:
+-- @varOr \"gap\" (px 4)@ renders @var(--gap, 4px)@.
+
+varOr :: (Other a, Val b) => Ident -> b -> a
+varOr n d = other (Value (Plain ("var(--" <> identSource n <> ", ") <> unValue (value d) <> Plain ")"))
+
 infix 4 -:
 
 -- | The colon operator can be used to add style rules to the current context
