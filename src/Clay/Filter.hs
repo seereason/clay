@@ -47,7 +47,7 @@ filters x = prefixed (browsers <> "filter") (noCommas x)
 -------------------------------------------------------------------------------
 
 url :: Text -> Filter
-url u = Filter ("url(" <> value u <> ")")
+url u = Filter ("url(" <> value (literal u) <> ")")
 
 blur :: Size LengthUnit -> Filter
 blur i = Filter ("blur(" <> value i <> ")")

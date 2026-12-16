@@ -194,7 +194,7 @@ newtype BackgroundImage = BackgroundImage Value
   deriving (Val, Other, Inherit, None)
 
 url :: Text -> BackgroundImage
-url u = BackgroundImage (value ("url(\"" <> u <> "\")"))
+url u = BackgroundImage ("url(" <> value (literal u) <> ")")
 
 backgroundImage :: BackgroundImage -> Css
 backgroundImage = key "background-image"

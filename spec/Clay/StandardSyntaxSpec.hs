@@ -17,6 +17,22 @@ spec = do
       `shouldRenderFrom`
       backgroundImage $ repeatingRadialGradient (px 30, px 40) (elliptical (px 10) (px 20)) [(red, pct 0), (blue, pct 100)]
 
+  describe "linear gradients name the side they run toward" $ do
+    "{background-image:linear-gradient(to right,#ff0000 0%,#0000ff 100%)}"
+      `shouldRenderFrom` backgroundImage $ hGradient red blue
+    "{background-image:linear-gradient(to bottom,#ff0000 0%,#0000ff 100%)}"
+      `shouldRenderFrom` backgroundImage $ vGradient red blue
+    "{background-image:repeating-linear-gradient(to right,#ff0000 0%,#0000ff 100%)}"
+      `shouldRenderFrom` backgroundImage $ hRepeatingGradient red blue
+    "{background-image:repeating-linear-gradient(to bottom,#ff0000 0%,#0000ff 100%)}"
+      `shouldRenderFrom` backgroundImage $ vRepeatingGradient red blue
+    "{background-image:linear-gradient(to left,#ff0000 0%,#0000ff 100%)}"
+      `shouldRenderFrom` backgroundImage $ linearGradient (straight sideLeft) [(red, pct 0), (blue, pct 100)]
+    "{background-image:linear-gradient(to top,#ff0000 0%,#0000ff 100%)}"
+      `shouldRenderFrom` backgroundImage $ linearGradient (straight sideTop) [(red, pct 0), (blue, pct 100)]
+    "{background-image:linear-gradient(45deg,#ff0000 0%,#0000ff 100%)}"
+      `shouldRenderFrom` backgroundImage $ linearGradient (angular (deg 45)) [(red, pct 0), (blue, pct 100)]
+
   describe "mask-composite uses the standard keywords" $ do
     "{mask-composite:add}"
       `shouldRenderFrom` maskComposite compositeAdd

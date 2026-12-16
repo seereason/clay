@@ -300,7 +300,7 @@ newtype CursorValue a = CursorValue Value deriving (Val,Inherit,Auto,None)
 instance Cursor (CursorValue a)
 
 cursorUrl :: Text -> CursorValue Value
-cursorUrl u = CursorValue $ value ("url(\"" <> u <> "\")")
+cursorUrl u = CursorValue ("url(" <> value (literal u) <> ")")
 
 -- Using the classification from https://developer.mozilla.org/en-US/docs/Web/CSS/cursor
 cursorDefault

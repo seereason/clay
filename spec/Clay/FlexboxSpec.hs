@@ -5,6 +5,7 @@ module Clay.FlexboxSpec where
 import Clay.Common
 import Clay.Flexbox
 import Clay.Render
+import Clay.Size (px, em, pct)
 import Clay.Stylesheet
 
 import Test.Hspec
@@ -42,3 +43,13 @@ spec = do
 
     it "is other" $ do
       (compactRender $ justifyContent $ other "random") `shouldBe` "{justify-content:random}"
+
+  describe "gap" $ do
+    it "sets both gaps" $ do
+      (compactRender $ gap (px 4)) `shouldBe` "{gap:4px}"
+
+    it "sets the column gap" $ do
+      (compactRender $ columnGap (em 1)) `shouldBe` "{column-gap:1em}"
+
+    it "sets the row gap" $ do
+      (compactRender $ rowGap (pct 5)) `shouldBe` "{row-gap:5%}"

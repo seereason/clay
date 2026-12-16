@@ -5,6 +5,8 @@ import Clay.Render (htmlInline, withBanner)
 import Test.Hspec
 import Clay
 import qualified Clay.Media
+import qualified Clay.Filter as Filter
+import Clay.Property (quote)
 
 spec :: Spec
 spec = do
@@ -117,6 +119,26 @@ spec = do
             (preEscapedLiteral "\\f101" <> "a") `renders` "{content:\"\\f101 a\"}"
         it "repairs a bare quote, newline and trailing backslash in source" $
             preEscapedLiteral "a\"b\nc\\" `renders` "{content:\"a\\\"b\\a c\\\\\"}"
+    describe "strings in other contexts" $ do
+        let renders css txt = renderWith compact [] css `shouldBe` txt
+        it "quote escapes its argument fully" $
+            quote "a\"b\\c\nd" `shouldBe` "\"a\\\"b\\\\c\\a d\""
+        it "treats font families as data" $
+            fontFamily ["My \"F\\"] [] `renders` "{font-family:\"My \\\"F\\\\\"}"
+        it "treats font families in the font shorthand as data" $
+            font (Required (px 14) Nothing ["a\"b"] [serif]) `renders` "{font:14px \"a\\\"b\",serif}"
+        it "treats background urls as data" $
+            backgroundImage (url "a\")b.png") `renders` "{background-image:url(\"a\\\")b.png\")}"
+        it "treats content urls as data" $
+            content (urlContent "a\"b.png") `renders` "{content:url(\"a\\\"b.png\")}"
+        it "treats list style image urls as data" $
+            listStyleImage (imageUrl "a\"b.png") `renders` "{list-style-image:url(\"a\\\"b.png\")}"
+        it "treats cursor urls as data" $
+            cursor (cursorUrl "a\"b.cur") `renders` "{cursor:url(\"a\\\"b.cur\")}"
+        it "treats filter urls as data" $
+            Clay.filter (Filter.url "f.svg#a\")") `renders` "{-webkit-filter:url(\"f.svg#a\\\")\");-moz-filter:url(\"f.svg#a\\\")\");-ms-filter:url(\"f.svg#a\\\")\");-o-filter:url(\"f.svg#a\\\")\");filter:url(\"f.svg#a\\\")\")}"
+        it "treats font-face urls as data" $
+            fontFaceSrc [FontFaceSrcUrl "a\")b.woff" (Just WOFF)] `renders` "{src:url(\"a\\\")b.woff\")format(\"woff\")}"
     describe "comments" $ do
         it "stops a comment from closing early" $ do
             renderWith pretty [] ("evil */ } body { x" `commenting` display displayNone) `shouldBe`

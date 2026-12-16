@@ -24,7 +24,9 @@ CHANGELOG
         shown as written.  **This changes output**: `stringContent
         "\\f101"` used to show the icon U+F101 and now shows the text
         `\f101`.  Write `stringContent (preEscapedLiteral "\\f101")`
-        or `stringContent "\xf101"` instead.
+        or `stringContent "\xf101"` instead.  This includes the urls
+        built by `url` (backgrounds), `cursorUrl` and `Clay.Filter.url`,
+        which used to be inserted raw; filter urls are now quoted.
       - `Literal` now holds an escaped string body.  Its constructor
         is renamed to `LiteralBody`, so code using `Literal "..."`
         must choose `literal` (data) or `preEscapedLiteral` (CSS
