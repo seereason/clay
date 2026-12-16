@@ -46,7 +46,6 @@ module Clay.Display
 -- * Visibility.
 
 , Visibility
-, collapse, separate
 
 , visibility
 
@@ -221,10 +220,7 @@ overscrollBehaviorInline = key "overscroll-behavior-inline"
 newtype Visibility = Visibility Value
   deriving (Val, Other, Inherit, Hidden, Unset, Visible)
 
-separate, collapse :: Visibility
-
-collapse = Visibility "collapse"
-separate = Visibility "separate"
+-- 'Clay.Border.collapse' is also a 'Visibility'.
 
 visibility :: Visibility -> Css
 visibility = key "visibility"

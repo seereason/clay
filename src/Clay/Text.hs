@@ -257,7 +257,7 @@ textDecorationColor = key "text-decoration-color"
 textDecoration :: TextDecoration -> Css
 textDecoration = key "text-decoration"
 
-textDecorationStyle :: Stroke -> Css
+textDecorationStyle :: TextDecorationStyle -> Css
 textDecorationStyle = key "text-decoration-style"
 
 -------------------------------------------------------------------------------

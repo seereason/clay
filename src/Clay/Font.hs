@@ -131,7 +131,7 @@ color = key "color"
 -- <http://www.w3.org/TR/css3-fonts/#generic-font-families>.
 
 newtype GenericFontFamily = GenericFontFamily Value
-  deriving (Val, Inherit, Auto, Other)
+  deriving (Val, Inherit, Initial, Unset, Other)
 
 sansSerif, serif, monospace, cursive, fantasy :: GenericFontFamily
 
@@ -152,7 +152,7 @@ fontFamily a b = key "font-family" $
 -------------------------------------------------------------------------------
 
 newtype FontSize = FontSize Value
-  deriving (Val, Inherit, Auto, Other)
+  deriving (Val, Inherit, Initial, Unset, Other)
 
 xxSmall, xSmall, small, medium, large, xLarge, xxLarge, smaller, larger :: FontSize
 

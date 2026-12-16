@@ -17,9 +17,6 @@ Correctness
 Types
 -----
 
-  - Many keyword types accept values their property doesn't, through
-    shared or derived classes: borderStyle wavy, boxSizing paddingBox,
-    borderCollapse hidden, FontSize auto, textDecorationStyle groove.
   - none and auto are accepted as colors.
   - Media resolution values must be whole numbers.
   - Colour conversions truncate channels instead of rounding.

@@ -83,6 +83,22 @@ CHANGELOG
       `font`: `NamedFont` has a `Font` instance.  `caption`, `icon` and
       `menu` clash with HTML elements, so use them from `Clay.Font`.
 
+    - Keyword types no longer accept values their property rejects:
+      - `wavy` is a `TextDecorationStyle`, only for
+        `textDecorationStyle`; `groove`, `ridge`, `inset` and `outset`
+        are `Stroke`s, only for borders and outlines.  `solid`,
+        `dotted`, `dashed` and `double` work for both (class
+        `LineStyle`).  `Stroke` gains `hidden`.
+      - `boxSizing` takes a `BoxSizing`, so `paddingBox` is rejected;
+        `borderBox` and `contentBox` work for both (class `BoxEdge`).
+      - `borderCollapse` takes a `BorderCollapse` (`collapse` or
+        `separate`), not a `Visibility`, so `hidden` is rejected.
+        `collapse` (class `Collapse`) is still a `Visibility`;
+        `collapse` and `separate` moved from `Clay.Display` to
+        `Clay.Border`.
+      - `FontSize` and `GenericFontFamily` lose their `Auto`
+        instances.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.

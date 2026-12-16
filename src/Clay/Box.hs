@@ -1,6 +1,8 @@
 {-# LANGUAGE OverloadedStrings, GeneralizedNewtypeDeriving #-}
 module Clay.Box
 ( BoxType
+, BoxSizing
+, BoxEdge
 , paddingBox, borderBox, contentBox
 , boxSizing
 -- * @box-shadow@
@@ -31,18 +33,37 @@ import Clay.Border
 
 -------------------------------------------------------------------------------
 
+-- | A box edge, as used by @background-origin@ and @background-clip@.
+
 newtype BoxType = BoxType Value
   deriving (Val, Inherit)
 
-paddingBox, borderBox, contentBox :: BoxType
+-- | A @box-sizing@ value: 'contentBox' or 'borderBox'.
 
+newtype BoxSizing = BoxSizing Value
+  deriving (Val, Other, Inherit, Initial, Unset)
+
+-- | Box edges that are also @box-sizing@ values.
+
+class BoxEdge a where
+  boxEdge :: Value -> a
+
+instance BoxEdge BoxType where boxEdge = BoxType
+instance BoxEdge BoxSizing where boxEdge = BoxSizing
+
+borderBox, contentBox :: BoxEdge a => a
+
+borderBox  = boxEdge "border-box"
+contentBox = boxEdge "content-box"
+
+-- | Not a @box-sizing@ value.
+
+paddingBox :: BoxType
 paddingBox = BoxType "padding-box"
-borderBox  = BoxType "border-box"
-contentBox = BoxType "content-box"
 
 -------------------------------------------------------------------------------
 
-boxSizing :: BoxType -> Css
+boxSizing :: BoxSizing -> Css
 boxSizing = prefixed (browsers <> "box-sizing")
 
 -------------------------------------------------------------------------------

@@ -3,7 +3,12 @@ module Clay.Border
 (
 -- * Stroke type, used for border-style and outline-style.
   Stroke
-, solid, dotted, dashed, double, wavy, groove, ridge, inset, outset
+, LineStyle
+, solid, dotted, dashed, double, groove, ridge, inset, outset
+
+-- * Text decoration lines.
+, TextDecorationStyle
+, wavy
 
 -- * Border properties.
 
@@ -27,6 +32,9 @@ module Clay.Border
 , borderBottomLeftRadius, borderBottomRightRadius
 
 -- * Collapsing borders model for a table
+, BorderCollapse
+, Collapse (collapse)
+, separate
 , borderCollapse
 , borderSpacing, borderSpacing2
 )
@@ -39,16 +47,41 @@ import Clay.Common
 import Clay.Size
 import Clay.Display
 
+-- | A border or outline style.  @auto@ is only valid for outlines.
+
 newtype Stroke = Stroke Value
-  deriving (Val, Other, Inherit, Auto, None)
+  deriving (Val, Other, Inherit, Initial, Unset, Auto, None, Hidden)
 
-solid, dotted, dashed, double, wavy, groove, ridge, inset, outset :: Stroke
+-- | The style of a text decoration line: 'solid', 'double', 'dotted',
+-- 'dashed' or 'wavy'.
 
-solid  = Stroke "solid"
-dotted = Stroke "dotted"
-dashed = Stroke "dashed"
-double = Stroke "double"
-wavy   = Stroke "wavy"
+newtype TextDecorationStyle = TextDecorationStyle Value
+  deriving (Val, Other, Inherit, Initial, Unset)
+
+-- | Line styles shared by borders, outlines and text decorations.
+
+class LineStyle a where
+  lineStyle :: Value -> a
+
+instance LineStyle Stroke where lineStyle = Stroke
+instance LineStyle TextDecorationStyle where lineStyle = TextDecorationStyle
+
+solid, dotted, dashed, double :: LineStyle a => a
+
+solid  = lineStyle "solid"
+dotted = lineStyle "dotted"
+dashed = lineStyle "dashed"
+double = lineStyle "double"
+
+-- | Only text decorations can be wavy.
+
+wavy :: TextDecorationStyle
+wavy = TextDecorationStyle "wavy"
+
+-- | 3D border styles, which text decorations don't have.
+
+groove, ridge, inset, outset :: Stroke
+
 groove = Stroke "groove"
 ridge  = Stroke "ridge"
 inset  = Stroke "inset"
@@ -144,7 +177,23 @@ collapseSeparate  = Collapse "separate" -}
     Preferred just to add separate to Visibility
     Because (borderCollapse collapseCollapse) sounds bad -}
 
-borderCollapse :: Visibility -> Css
+-- | @border-collapse@ takes only @collapse@ and @separate@.
+
+newtype BorderCollapse = BorderCollapse Value
+  deriving (Val, Other, Inherit, Initial, Unset)
+
+-- | @collapse@ is a value of both @border-collapse@ and @visibility@.
+
+class Collapse a where
+  collapse :: a
+
+instance Collapse BorderCollapse where collapse = BorderCollapse "collapse"
+instance Collapse Visibility where collapse = other "collapse"
+
+separate :: BorderCollapse
+separate = BorderCollapse "separate"
+
+borderCollapse :: BorderCollapse -> Css
 borderCollapse = key "border-collapse"
 
 borderSpacing :: Size a -> Css
