@@ -47,7 +47,19 @@ module Clay.Transform
 
 , perspective
 , matrix
-, matrix3d 
+, matrix3d
+
+-- * Individual transform properties.
+
+, translateProperty
+, rotateProperty
+, rotateAxisProperty
+, scaleProperty
+
+-- * Perspective property.
+
+, perspectiveProperty
+, perspectiveOrigin
 )
 where
 
@@ -182,3 +194,36 @@ matrix3d w0 x0 y0 z0
        , w3, x3, y3, z3
        ] <> ")")
 
+
+-------------------------------------------------------------------------------
+-- The individual transform properties, applied before 'transform'.  Their
+-- names end in Property because 'translate', 'rotate' and 'scale' are the
+-- transform functions.
+
+-- | The @translate@ property: @translateProperty (px 10) (pct 50)@.
+translateProperty :: Size a -> Size b -> Css
+translateProperty x y = key "translate" (value x <> " " <> value y)
+
+-- | The @rotate@ property, about the z axis.
+rotateProperty :: Angle a -> Css
+rotateProperty = key "rotate"
+
+-- | The @rotate@ property about an axis: @rotateAxisProperty 0 1 0 (deg
+-- 45)@ is @rotate: 0 1 0 45deg@.
+rotateAxisProperty :: Number -> Number -> Number -> Angle a -> Css
+rotateAxisProperty x y z a = key "rotate" (value x <> " " <> value y <> " " <> value z <> " " <> value a)
+
+-- | The @scale@ property, horizontal and vertical factors.
+scaleProperty :: Number -> Number -> Css
+scaleProperty x y = key "scale" (value x <> " " <> value y)
+
+-------------------------------------------------------------------------------
+
+-- | The @perspective@ property, giving 3D children depth; @none@ for
+-- none.  ('perspective' is the transform function.)
+perspectiveProperty :: Size LengthUnit -> Css
+perspectiveProperty = key "perspective"
+
+-- | Where the viewer is for 'perspectiveProperty'.
+perspectiveOrigin :: Size a -> Size b -> Css
+perspectiveOrigin x y = key "perspective-origin" (value x <> " " <> value y)

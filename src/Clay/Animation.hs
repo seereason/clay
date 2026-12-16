@@ -54,6 +54,7 @@ module Clay.Animation
 , animationFillMode
 , forwards
 , backwards
+, fillBoth
 
 -- * Animation-timing-function.
 
@@ -184,9 +185,11 @@ newtype FillMode = FillMode Value
 animationFillMode :: FillMode -> Css
 animationFillMode = key "animation-fill-mode"
 
-forwards, backwards :: FillMode
+forwards, backwards, fillBoth :: FillMode
 forwards  = FillMode "forwards"
 backwards = FillMode "backwards"
+-- | @both@ (the name 'Clay.Display.both' is a @clear@ value).
+fillBoth  = FillMode "both"
 
 -------------------------------------------------------------------------------
 

@@ -213,6 +213,14 @@ CHANGELOG
       `counterContent`, `counterContentStyled` and `countersContent`
       for `content`.
 
+    - Motion: `steps` with `jumpStart`, `jumpEnd`, `jumpNone`,
+      `jumpBoth` and the plain positions; `linearPoints` (`linear()`);
+      `transitionBehavior` with `allowDiscrete`; `fillBoth` for
+      `animationFillMode`; and the individual transform properties
+      `translateProperty`, `rotateProperty`, `rotateAxisProperty` and
+      `scaleProperty`.  `perspectiveProperty` and `perspectiveOrigin`
+      (the `perspective` function already existed).
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.

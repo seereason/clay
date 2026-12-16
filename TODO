@@ -3,14 +3,6 @@ TODO
 Remaining items from the audit of Clay against the current CSS
 specifications.  Fixed items are listed in CHANGELOG.
 
-Missing features
-----------------
-
-  - Motion: steps(jump-*), linear(), transition-behavior,
-    animation-fill-mode both, and the separate translate, rotate and
-    scale properties.
-  - A perspective property (the perspective() function exists).
-
 Downstream
 ----------
 

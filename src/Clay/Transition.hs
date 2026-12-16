@@ -28,6 +28,16 @@ module Clay.Transition
 , ease, easeIn, easeOut, easeInOut, linear, stepStart, stepEnd, stepStop
 , stepsStart, stepsStop
 , cubicBezier
+, StepPosition
+, steps
+, jumpStart, jumpEnd, jumpNone, jumpBoth, stepPositionStart, stepPositionEnd
+, linearPoints
+
+-- * Transition-behavior.
+
+, TransitionBehavior
+, transitionBehavior
+, allowDiscrete
 
 -- * Transition-delay.
 , transitionDelay
@@ -90,6 +100,43 @@ stepsStart, stepsStop :: Integer -> TimingFunction
 
 stepsStart s = other ("steps(" <> value s <> ", start)")
 stepsStop  s = other ("steps(" <> value s <> ", end)")
+
+-- | Where the jumps of a 'steps' function fall.
+newtype StepPosition = StepPosition Value
+
+jumpStart, jumpEnd, jumpNone, jumpBoth, stepPositionStart, stepPositionEnd :: StepPosition
+jumpStart         = StepPosition "jump-start"
+jumpEnd           = StepPosition "jump-end"
+jumpNone          = StepPosition "jump-none"
+jumpBoth          = StepPosition "jump-both"
+stepPositionStart = StepPosition "start"
+stepPositionEnd   = StepPosition "end"
+
+-- | @steps(n, position)@: @steps 4 jumpNone@ is @steps(4, jump-none)@.
+steps :: Integer -> StepPosition -> TimingFunction
+steps n (StepPosition p) = other ("steps(" <> value n <> ", " <> p <> ")")
+
+-- | The @linear()@ easing function through output values, each with an
+-- optional input percentage: @linearPoints [(0, Nothing), (0.25, Just
+-- 75), (1, Nothing)]@ is @linear(0, 0.25 75%, 1)@.
+linearPoints :: [(Number, Maybe Number)] -> TimingFunction
+linearPoints ps = other ("linear(" <> intercalate ", " (map point ps) <> ")")
+  where point (o, i) = value o <> maybe "" (\x -> " " <> value x <> "%") i
+
+-------------------------------------------------------------------------------
+
+-- | Whether properties that can't be interpolated, such as @display@,
+-- transition too: 'normal' or 'allowDiscrete'.
+newtype TransitionBehavior = TransitionBehavior Value
+  deriving (Val, Other, Normal, Inherit, Initial, Unset)
+
+transitionBehavior :: TransitionBehavior -> Css
+transitionBehavior = key "transition-behavior"
+
+allowDiscrete :: TransitionBehavior
+allowDiscrete = TransitionBehavior "allow-discrete"
+
+-------------------------------------------------------------------------------
 
 cubicBezier :: Number -> Number -> Number -> Number -> TimingFunction
 cubicBezier a b c d = other ("cubic-bezier(" <> value [a, b, c, d] <> ")")
