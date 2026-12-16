@@ -147,6 +147,7 @@ module Clay
 , module Clay.Animation
 , module Clay.Mask
 , module Clay.Filter
+, module Clay.Effect
 
 -- * Writing your own properties.
 
@@ -192,6 +193,7 @@ import Clay.Transition
 import Clay.Animation
 import Clay.Mask
 import Clay.Filter     hiding (url, opacity)
+import Clay.Effect
 
 -- $media
 --

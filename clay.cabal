@@ -59,6 +59,7 @@ Library
     Clay.Dynamic
     Clay.Display
     Clay.Elements
+    Clay.Effect
     Clay.Filter
     Clay.Flexbox
     Clay.Font

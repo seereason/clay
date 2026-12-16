@@ -160,6 +160,18 @@ CHANGELOG
       written as CSS functions; `toRgba`, `lighten` and the like don't
       apply to them.
 
+    - Gradients: `corner` directions (`to top right`); flexible colour
+      stops (`stop`, `stopAt`, `stopBetween` and `hint`), which the
+      gradient functions accept as well as a `Ramp` through the new
+      `ToRamp` class; and `conicGradient` and
+      `repeatingConicGradient`.
+    - `backdropFilter` and `backdropFilters` (with `-webkit-`, for
+      Safari).  A new module `Clay.Effect`, re-exported by "Clay",
+      adds `mixBlendMode` and `backgroundBlendMode` (values prefixed
+      `blend`), `isolation`, and `clipPath` with basic shapes
+      (`clipInset`, `clipCircle`, `clipEllipse`, `clipPolygon`,
+      `clipPathData`), `clipUrl` and reference boxes.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.

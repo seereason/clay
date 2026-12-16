@@ -6,6 +6,8 @@ module Clay.Filter
   Filter
 , filter
 , filters
+, backdropFilter
+, backdropFilters
 
 -- * Specific filter functions.
 
@@ -44,6 +46,15 @@ filter = key "filter"
 filters :: [Filter] -> Css
 filters [] = key "filter" ("none" :: Value)
 filters x  = key "filter" (noCommas x)
+
+-- | Filters applied to what is behind the element.  Safari still needs
+-- the @-webkit-@ prefix.
+backdropFilter :: Filter -> Css
+backdropFilter = prefixed (webkit <> "backdrop-filter")
+
+backdropFilters :: [Filter] -> Css
+backdropFilters [] = prefixed (webkit <> "backdrop-filter") ("none" :: Value)
+backdropFilters x  = prefixed (webkit <> "backdrop-filter") (noCommas x)
 
 -------------------------------------------------------------------------------
 

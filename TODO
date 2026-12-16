@@ -6,9 +6,6 @@ specifications.  Fixed items are listed in CHANGELOG.
 Missing features
 ----------------
 
-  - Images and effects: conic gradients, flexible colour stops, corner
-    directions in gradients, backdrop-filter, mix-blend-mode, isolation,
-    clip-path.
   - Layout: logical properties and the inset shorthand; display:
     contents and flow-root; repeat(), minmax() and subgrid in grids;
     place-*, justify-items and justify-self; container units, the newer

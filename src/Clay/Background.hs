@@ -80,6 +80,7 @@ module Clay.Background
 
 , Direction
 , straight
+, corner
 , angular
 
 , Location
@@ -289,12 +290,13 @@ newtype Direction = Direction Value
 -- browser and rendering fell back to whichever vendor-prefixed
 -- declaration was still recognized, pointing the wrong way.
 --
--- Note that the prefixed declarations Clay emits alongside the standard
--- one share this same text, so they are now the ones that get dropped.
--- That only matters for browsers predating unprefixed gradient support
--- (Chrome 26, Firefox 16, Safari 6.1, IE 10).
 straight :: Side -> Direction
 straight a = Direction ("to " <> value a)
+
+-- | The corner the gradient runs toward: @corner sideTop sideRight@ is
+-- @to top right@.
+corner :: Side -> Side -> Direction
+corner a b = Direction ("to " <> value a <> " " <> value b)
 
 angular :: Angle a -> Direction
 angular a = Direction (value a)
