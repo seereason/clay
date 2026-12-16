@@ -51,6 +51,27 @@ module Clay.Text
 , TextDecoration
 , textDecoration
 , textDecorationStyle
+, textDecorationThickness
+, fromFont
+, textUnderlineOffset
+
+-- * Writing modes.
+
+, WritingMode
+, writingMode
+, horizontalTb, verticalRl, verticalLr, sidewaysRl, sidewaysLr
+, TextOrientation
+, textOrientation
+, mixed, upright, sideways
+
+-- * Counters.
+
+, counterReset
+, counterIncrement
+, counterSet
+, counterContent
+, counterContentStyled
+, countersContent
 , textDecorationLine
 , textDecorationColor
 , underline, overline, lineThrough, blink
@@ -115,6 +136,7 @@ import Clay.Common
 import Clay.Property
 import Clay.Stylesheet
 import Clay.Size
+import Clay.List (ListStyleType)
 
 -------------------------------------------------------------------------------
 
@@ -257,6 +279,46 @@ textDecoration = key "text-decoration"
 
 textDecorationStyle :: TextDecorationStyle -> Css
 textDecorationStyle = key "text-decoration-style"
+
+-- | The thickness of a text decoration line: a size, 'auto' or 'fromFont'.
+textDecorationThickness :: Size a -> Css
+textDecorationThickness = key "text-decoration-thickness"
+
+-- | The thickness the font recommends, @from-font@.
+fromFont :: Size a
+fromFont = other "from-font"
+
+-- | How far an underline sits from its usual position.
+textUnderlineOffset :: Size a -> Css
+textUnderlineOffset = key "text-underline-offset"
+
+-------------------------------------------------------------------------------
+
+-- | The direction lines of text run, and blocks follow one another.
+newtype WritingMode = WritingMode Value
+  deriving (Val, Other, Inherit, Initial, Unset)
+
+writingMode :: WritingMode -> Css
+writingMode = key "writing-mode"
+
+horizontalTb, verticalRl, verticalLr, sidewaysRl, sidewaysLr :: WritingMode
+horizontalTb = WritingMode "horizontal-tb"
+verticalRl   = WritingMode "vertical-rl"
+verticalLr   = WritingMode "vertical-lr"
+sidewaysRl   = WritingMode "sideways-rl"
+sidewaysLr   = WritingMode "sideways-lr"
+
+-- | How characters are turned in vertical text.
+newtype TextOrientation = TextOrientation Value
+  deriving (Val, Other, Inherit, Initial, Unset)
+
+textOrientation :: TextOrientation -> Css
+textOrientation = key "text-orientation"
+
+mixed, upright, sideways :: TextOrientation
+mixed    = TextOrientation "mixed"
+upright  = TextOrientation "upright"
+sideways = TextOrientation "sideways"
 
 -------------------------------------------------------------------------------
 
@@ -438,4 +500,30 @@ content = key "content"
 contents :: [Content] -> Css
 contents cs = key "content" (noCommas cs)
 
--- TODO: counters
+-------------------------------------------------------------------------------
+-- Counters.  Each takes counter names with values; an empty list
+-- renders @none@.
+
+-- | @counterReset [(\"section\", 0)]@ renders @counter-reset: section 0@.
+counterReset, counterIncrement, counterSet :: [(Ident, Integer)] -> Css
+counterReset     = counterProperty "counter-reset"
+counterIncrement = counterProperty "counter-increment"
+counterSet       = counterProperty "counter-set"
+
+counterProperty :: Key Value -> [(Ident, Integer)] -> Css
+counterProperty k [] = key k ("none" :: Value)
+counterProperty k cs = key k (noCommas [value n <> " " <> value i | (n, i) <- cs])
+
+-- | The value of a counter, for 'content': @counter(section)@.
+counterContent :: Ident -> Content
+counterContent n = Content ("counter(" <> value n <> ")")
+
+-- | A counter shown in a list style: @counter(section, upper-roman)@.
+counterContentStyled :: Ident -> ListStyleType -> Content
+counterContentStyled n s = Content ("counter(" <> value n <> ", " <> value s <> ")")
+
+-- | All the nested counters of that name, joined by a separator string,
+-- which is data: @countersContent \"item\" \".\"@ renders
+-- @counters(item, \".\")@.
+countersContent :: Ident -> Text -> Content
+countersContent n s = Content ("counters(" <> value n <> ", " <> value (literal s) <> ")")

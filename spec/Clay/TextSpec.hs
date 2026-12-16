@@ -73,3 +73,19 @@ spec = do
       hyphenateLimitChars auto 11 unset
     "{hyphenate-limit-chars:nonsense initial inherit}" `shouldRenderFrom`
       hyphenateLimitChars (other "nonsense") initial inherit
+
+  describe "newer text properties" $ do
+    let renders css txt = renderWith compact [] css `shouldBe` txt
+    it "text-decoration-thickness" $ textDecorationThickness (px 2) `renders` "{text-decoration-thickness:2px}"
+    it "text-decoration-thickness from-font" $ textDecorationThickness fromFont `renders` "{text-decoration-thickness:from-font}"
+    it "text-underline-offset" $ textUnderlineOffset (em 0.2) `renders` "{text-underline-offset:0.2em}"
+    it "writing-mode" $ writingMode verticalRl `renders` "{writing-mode:vertical-rl}"
+    it "text-orientation" $ textOrientation upright `renders` "{text-orientation:upright}"
+  describe "counters" $ do
+    let renders css txt = renderWith compact [] css `shouldBe` txt
+    it "counter-reset" $ counterReset [("section", 0)] `renders` "{counter-reset:section 0}"
+    it "counter-increment two" $ counterIncrement [("a", 1), ("b", -1)] `renders` "{counter-increment:a 1 b -1}"
+    it "counter-set none" $ counterSet [] `renders` "{counter-set:none}"
+    it "counter()" $ content (counterContent "section") `renders` "{content:counter(section)}"
+    it "counter() styled" $ content (counterContentStyled "section" upperRoman) `renders` "{content:counter(section, upper-roman)}"
+    it "counters()" $ content (countersContent "item" ".") `renders` "{content:counters(item, \".\")}"

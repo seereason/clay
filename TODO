@@ -6,10 +6,6 @@ specifications.  Fixed items are listed in CHANGELOG.
 Missing features
 ----------------
 
-  - Fonts and text: font-display, unicode-range, font-feature-settings,
-    font-variation-settings and the font-variant-* properties; generic
-    families such as system-ui; text-decoration-thickness and
-    text-underline-offset; writing modes; counters.
   - Motion: steps(jump-*), linear(), transition-behavior,
     animation-fill-mode both, and the separate translate, rotate and
     scale properties.

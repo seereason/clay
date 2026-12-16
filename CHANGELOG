@@ -207,6 +207,12 @@ CHANGELOG
       `uiMonospace`, `uiRounded`, `emojiFamily`, `mathFamily` and
       `fangsong`.
 
+    - Text: `textDecorationThickness` (with `fromFont`),
+      `textUnderlineOffset`, `writingMode` and `textOrientation`, and
+      counters: `counterReset`, `counterIncrement`, `counterSet`, and
+      `counterContent`, `counterContentStyled` and `countersContent`
+      for `content`.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.
