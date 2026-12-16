@@ -366,7 +366,7 @@ lerp factor startColor boundColor =
         (_, Other _) -> error "Other cannot be lerped." 
         (color@(Hsla {}), bound) -> toHsla $ lerp factor (toRgba color) bound
 
-        (start, color@(Hsla {})) -> toHsla $ lerp factor start (toRgba color)
+        (begin, color@(Hsla {})) -> toHsla $ lerp factor begin (toRgba color)
 
         (Rgba r g b a, Rgba r' g' b' a') ->
             Rgba
@@ -375,13 +375,13 @@ lerp factor startColor boundColor =
                 (lerpComponent factor b b')
                 (lerpAlpha factor a a')
             where lerpComponent :: Float -> Integer -> Integer -> Integer
-                  lerpComponent amount start bound =
-                    let difference = bound - start
+                  lerpComponent amount begin bound =
+                    let difference = bound - begin
                         adjustment = truncate $ fromIntegral difference * amount
-                    in clampChannel $ start + adjustment
+                    in clampChannel $ begin + adjustment
                   lerpAlpha :: Float -> Float -> Float -> Float
-                  lerpAlpha amount start bound =
-                    clampUnit $ start + (bound - start) * amount
+                  lerpAlpha amount begin bound =
+                    clampUnit $ begin + (bound - begin) * amount
 
 -------------------------------------------------------------------------------
 
