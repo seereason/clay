@@ -39,11 +39,11 @@ newtype Filter = Filter Value
   deriving (Val, None, Inherit)
 
 filter :: Filter -> Css
-filter = prefixed (browsers <> "filter")
+filter = key "filter"
 
 filters :: [Filter] -> Css
-filters [] = prefixed (browsers <> "filter") ("none" :: Value)
-filters x  = prefixed (browsers <> "filter") (noCommas x)
+filters [] = key "filter" ("none" :: Value)
+filters x  = key "filter" (noCommas x)
 
 -------------------------------------------------------------------------------
 

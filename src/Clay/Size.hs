@@ -155,16 +155,14 @@ instance Val (Size a) where
   value (SimpleSize a) = value a
   value (OtherSize a) = a
   -- min(), max() and clamp() are math functions in their own right, so
-  -- they are written directly rather than wrapped in calc().  They also
-  -- skip the vendor prefixes: unlike calc() these were never prefixed,
-  -- and a browser old enough to want -webkit-calc() would not
-  -- understand them anyway.  Arithmetic nested inside one of them still
+  -- they are written directly rather than wrapped in calc().  Neither
+  -- calc() nor these are vendor prefixed.  Arithmetic nested inside one of them still
   -- renders as a parenthesized expression, which is what a math
   -- function wants -- no inner calc() is required.
   value s@MinSize{} = Value $ Plain (sizeToText s)
   value s@MaxSize{} = Value $ Plain (sizeToText s)
   value s@ClampSize{} = Value $ Plain (sizeToText s)
-  value s = Value $ browsers <> Plain ("calc" <> sizeToText s)
+  value s = Value $ Plain ("calc" <> sizeToText s)
 
 instance Auto (Size a) where auto = OtherSize Clay.Common.autoValue
 instance Normal (Size a) where normal = OtherSize Clay.Common.normalValue

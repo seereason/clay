@@ -46,19 +46,19 @@ spec = do
 
   describe "keywords are spelt as in CSS" $ do
     "{display:run-in}" `shouldRenderFrom` display runIn
-    "{-webkit-transform-box:content-box;-moz-transform-box:content-box;-ms-transform-box:content-box;-o-transform-box:content-box;transform-box:content-box}"
+    "{transform-box:content-box}"
       `shouldRenderFrom` transformBox transformContentBox
-    "{-webkit-transform-box:border-box;-moz-transform-box:border-box;-ms-transform-box:border-box;-o-transform-box:border-box;transform-box:border-box}"
+    "{transform-box:border-box}"
       `shouldRenderFrom` transformBox transformBorderBox
-    "{-webkit-transform-box:fill-box;-moz-transform-box:fill-box;-ms-transform-box:fill-box;-o-transform-box:fill-box;transform-box:fill-box}"
+    "{transform-box:fill-box}"
       `shouldRenderFrom` transformBox fillBox
-    "{-webkit-transform-box:stroke-box;-moz-transform-box:stroke-box;-ms-transform-box:stroke-box;-o-transform-box:stroke-box;transform-box:stroke-box}"
+    "{transform-box:stroke-box}"
       `shouldRenderFrom` transformBox strokeBox
-    "{-webkit-transform-box:view-box;-moz-transform-box:view-box;-ms-transform-box:view-box;-o-transform-box:view-box;transform-box:view-box}"
+    "{transform-box:view-box}"
       `shouldRenderFrom` transformBox viewBox
 
   describe "perspective() takes a length" $
-    "{-webkit-transform:perspective(500px);-moz-transform:perspective(500px);-ms-transform:perspective(500px);-o-transform:perspective(500px);transform:perspective(500px)}"
+    "{transform:perspective(500px)}"
       `shouldRenderFrom` transform (perspective (px 500))
 
   describe "outline" $ do

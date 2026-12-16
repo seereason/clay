@@ -66,7 +66,7 @@ inputDisabled = UserInput "disabled"
 -- | Modifiability of an element.
 
 userModify :: UserModify -> Css
-userModify = prefixed (browsers <> "user-modify")
+userModify = prefixed (webkit <> "user-modify")
 
 -- | Selection mode.
 
@@ -87,7 +87,7 @@ writeOnly = UserModify "write-only"
 -- | Content selection granularity.
 
 userSelect :: UserSelect -> Css
-userSelect = prefixed (browsers <> "user-select")
+userSelect = prefixed (webkit <> "user-select")
 
 -- | Selection mode.
 

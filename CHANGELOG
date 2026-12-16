@@ -111,6 +111,15 @@ CHANGELOG
       closer.  Colours computed from HSL by `lighten`, `darken` and
       `lerp` may change by one unit.
 
+    - Drop the remaining dead vendor prefixes.  `calc()` is written
+      once instead of five times (`-ms-calc` and `-o-calc` never
+      existed), `@keyframes` once instead of five times, and
+      animation, transition, transform, filter, `box-shadow` and
+      `box-sizing` properties once, unprefixed.  `user-select` and
+      `user-modify` keep only `-webkit-`, which Safari needs.  The
+      `user-input` and `user-focus` properties, deprecated, are
+      unchanged.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.

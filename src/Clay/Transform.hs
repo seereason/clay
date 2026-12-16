@@ -62,10 +62,10 @@ newtype Transformation = Transformation Value
   deriving (Val, None)
 
 transform :: Transformation -> Css
-transform = prefixed (browsers <> "transform")
+transform = key "transform"
 
 transforms :: [Transformation] -> Css
-transforms xs = prefixed (browsers <> "transform") (noCommas xs)
+transforms xs = key "transform" (noCommas xs)
 
 -------------------------------------------------------------------------------
 
@@ -73,7 +73,7 @@ newtype TransformStyle = TransformStyle Value
   deriving (Val, Inherit, Initial, Unset)
 
 transformStyle :: TransformStyle -> Css
-transformStyle = prefixed (browsers <> "transform-style")
+transformStyle = key "transform-style"
 
 flat, preserve3d :: TransformStyle
 flat = TransformStyle "flat"
@@ -85,7 +85,7 @@ newtype TransformBox = TransformBox Value
   deriving (Val, Inherit, Initial, Unset)
 
 transformBox :: TransformBox -> Css
-transformBox = prefixed (browsers <> "transform-box")
+transformBox = key "transform-box"
 
 transformContentBox, transformBorderBox, fillBox, strokeBox, viewBox :: TransformBox
 transformContentBox = TransformBox "content-box"
@@ -97,7 +97,7 @@ viewBox = TransformBox "view-box"
 -------------------------------------------------------------------------------
 
 transformOrigin :: [Size a] -> Css
-transformOrigin = prefixed (browsers <> "transform-origin") . noCommas
+transformOrigin = key "transform-origin" . noCommas
 
 -------------------------------------------------------------------------------
 

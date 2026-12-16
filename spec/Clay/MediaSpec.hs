@@ -78,10 +78,10 @@ spec = do
   describe "keyframes tests" $ do
     it "keyframes test 1" $
       (renderWith compact [] $ keyframes "blink-animation" [(0, opacity 0), (100, opacity 1)])
-        `shouldBe` ("@-webkit-keyframes blink-animation{0% {opacity:0}100% {opacity:1}}" <>
-                    "@-moz-keyframes blink-animation{0% {opacity:0}100% {opacity:1}}" <>
-                    "@-ms-keyframes blink-animation{0% {opacity:0}100% {opacity:1}}" <>
-                    "@-o-keyframes blink-animation{0% {opacity:0}100% {opacity:1}}" <>
+        `shouldBe` ("" <>
+                    "" <>
+                    "" <>
+                    "" <>
                     "@keyframes blink-animation{0% {opacity:0}100% {opacity:1}}")
 
 -- | Empty CSS for when CSS is needed but we don't care about it.

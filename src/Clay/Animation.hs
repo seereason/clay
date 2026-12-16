@@ -82,7 +82,7 @@ animation
   -> AnimationDirection
   -> FillMode
   -> Css
-animation p de f du i di fm = prefixed (browsers <> "animation") (p ! de ! f ! du ! i ! di ! fm)
+animation p de f du i di fm = key "animation" (p ! de ! f ! du ! i ! di ! fm)
 
 animations
   :: [ ( AnimationName
@@ -94,16 +94,16 @@ animations
        , FillMode
        )
      ] -> Css
-animations = prefixed (browsers <> "animation") . listOr "none"
+animations = key "animation" . listOr "none"
             . map (\(p, de, f, du, i, di, fm) -> value (p ! de ! f ! du ! i ! di ! fm))
 
 -------------------------------------------------------------------------------
 
 animationDelay :: Time -> Css
-animationDelay = prefixed (browsers <> "animation-delay")
+animationDelay = key "animation-delay"
 
 animationDelays :: [Time] -> Css
-animationDelays = prefixed (browsers <> "animation-delay") . listOr "0s"
+animationDelays = key "animation-delay" . listOr "0s"
 
 -------------------------------------------------------------------------------
 
@@ -111,10 +111,10 @@ newtype AnimationDirection = AnimationDirection Value
   deriving (Val, Other, Normal)
 
 animationDirection :: AnimationDirection -> Css
-animationDirection = prefixed (browsers <> "animation-direction")
+animationDirection = key "animation-direction"
 
 animationDirections :: [AnimationDirection] -> Css
-animationDirections = prefixed (browsers <> "animation-direction") . listOr "normal"
+animationDirections = key "animation-direction" . listOr "normal"
 
 alternate, reverse, alternateReverse :: AnimationDirection
 alternate        = AnimationDirection "alternate"
@@ -124,10 +124,10 @@ alternateReverse = AnimationDirection "alternate-reverse"
 -------------------------------------------------------------------------------
 
 animationDuration :: Time -> Css
-animationDuration = prefixed (browsers <> "animation-duration")
+animationDuration = key "animation-duration"
 
 animationDurations :: [Time] -> Css
-animationDurations = prefixed (browsers <> "animation-duration") . listOr "0s"
+animationDurations = key "animation-duration" . listOr "0s"
 
 -------------------------------------------------------------------------------
 
@@ -135,10 +135,10 @@ newtype IterationCount = IterationCount Value
   deriving (Val, Other, Normal)
 
 animationIterationCount :: IterationCount -> Css
-animationIterationCount = prefixed (browsers <> "animation-iteration-count")
+animationIterationCount = key "animation-iteration-count"
 
 animationIterationCounts :: [IterationCount] -> Css
-animationIterationCounts = prefixed (browsers <> "animation-iteration-count") . listOr "1"
+animationIterationCounts = key "animation-iteration-count" . listOr "1"
 
 infinite :: IterationCount
 infinite = IterationCount "infinite"
@@ -162,7 +162,7 @@ instance IsString AnimationName where
   fromString = animationNamed . fromString
 
 animationName :: AnimationName -> Css
-animationName = prefixed (browsers <> "animation-name")
+animationName = key "animation-name"
 
 -------------------------------------------------------------------------------
 
@@ -170,7 +170,7 @@ newtype PlayState = PlayState Value
   deriving (Val, Other)
 
 animationPlayState :: PlayState -> Css
-animationPlayState = prefixed (browsers <> "animation-play-state")
+animationPlayState = key "animation-play-state"
 
 running, paused :: PlayState
 running = PlayState "running"
@@ -182,7 +182,7 @@ newtype FillMode = FillMode Value
   deriving (Val, Other, None)
 
 animationFillMode :: FillMode -> Css
-animationFillMode = prefixed (browsers <> "animation-fill-mode")
+animationFillMode = key "animation-fill-mode"
 
 forwards, backwards :: FillMode
 forwards  = FillMode "forwards"
@@ -191,5 +191,5 @@ backwards = FillMode "backwards"
 -------------------------------------------------------------------------------
 
 animationTimingFunction :: TimingFunction -> Css
-animationTimingFunction = prefixed (browsers <> "animation-timing-function")
+animationTimingFunction = key "animation-timing-function"
 

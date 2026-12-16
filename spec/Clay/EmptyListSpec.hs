@@ -11,7 +11,7 @@ import qualified Clay.Filter as Filter
 spec :: Spec
 spec = do
   let renders css txt = renderWith compact [] css `shouldBe` txt
-      prefixes k v = "{" <> mconcat [p <> k <> ":" <> v <> ";" | p <- ["-webkit-", "-moz-", "-ms-", "-o-"]] <> k <> ":" <> v <> "}"
+      prefixes k v = "{" <> k <> ":" <> v <> "}"
   describe "transitions" $ do
     it "transitions" $ transitions [] `renders` "{transition:none}"
     it "properties" $ transitionProperties [] `renders` "{transition-property:none}"

@@ -22,7 +22,7 @@ spec = do
     it "wavy text decoration" $ textDecorationStyle wavy `renders` "{text-decoration-style:wavy}"
     it "border shorthand" $ border (px 1) dotted red `renders` "{border:1px dotted #ff0000}"
   describe "box edges" $ do
-    it "box-sizing border-box" $ boxSizing borderBox `renders` "{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;-ms-box-sizing:border-box;-o-box-sizing:border-box;box-sizing:border-box}"
+    it "box-sizing border-box" $ boxSizing borderBox `renders` "{box-sizing:border-box}"
     it "background-origin padding-box" $ backgroundOrigin (origin paddingBox) `renders` "{background-origin:padding-box}"
     it "background-clip content-box" $ backgroundClip (boxClip contentBox) `renders` "{background-clip:content-box}"
   describe "collapse" $ do

@@ -165,7 +165,7 @@ spec = do
         it "chains cursor urls before the fallback keyword" $
             cursor (cursorUrl "a.svg" (cursorUrl "a.cur" pointer)) `renders` "{cursor:url(\"a.svg\"),url(\"a.cur\"),pointer}"
         it "treats filter urls as data" $
-            Clay.filter (Filter.url "f.svg#a\")") `renders` "{-webkit-filter:url(\"f.svg#a\\\")\");-moz-filter:url(\"f.svg#a\\\")\");-ms-filter:url(\"f.svg#a\\\")\");-o-filter:url(\"f.svg#a\\\")\");filter:url(\"f.svg#a\\\")\")}"
+            Clay.filter (Filter.url "f.svg#a\")") `renders` "{filter:url(\"f.svg#a\\\")\")}"
         it "treats font-face urls as data" $
             fontFaceSrc [FontFaceSrcUrl "a\")b.woff" (Just WOFF)] `renders` "{src:url(\"a\\\")b.woff\")format(\"woff\")}"
     describe "comments" $ do

@@ -3,29 +3,6 @@ TODO
 Remaining items from the audit of Clay against the current CSS
 specifications.  Fixed items are listed in CHANGELOG under 0.17.0.
 
-Correctness
------------
-
-
-
-
-
-
-
-
-
-Types
------
-
-
-Prefixes
---------
-
-  - Gradients and masks were cleaned up in 0.17.0.  calc() is still
-    emitted five times, including -ms-calc and -o-calc, which never
-    existed, and keyframes, filters, transforms and transitions get
-    similar dead prefixes (@-ms-keyframes, @-o-keyframes, ...).
-
 Missing features
 ----------------
 

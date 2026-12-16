@@ -64,7 +64,7 @@ paddingBox = BoxType "padding-box"
 -------------------------------------------------------------------------------
 
 boxSizing :: BoxSizing -> Css
-boxSizing = prefixed (browsers <> "box-sizing")
+boxSizing = key "box-sizing"
 
 -------------------------------------------------------------------------------
 
@@ -114,7 +114,7 @@ newtype BoxShadow = BoxShadow Value
 --
 -- > boxShadow [shadowWithBlur (em 2) (em 1), bsInset . bsColor red $ shadow (px 1) (px 2)]
 boxShadow :: NonEmpty BoxShadow -> Css
-boxShadow = prefixed (browsers <> "box-shadow") . value
+boxShadow = key "box-shadow" . value
 
 shadow
   :: Size a -- ^ Horizontal offset
@@ -163,7 +163,7 @@ infixr 9 `bsColor`
 -- | This is the drop-in replacement for the old 'boxShadow' function (< 0.13).
 -- It is possible to continue for now
 boxShadow' :: Size a -> Size a -> Size a -> Color -> Css
-boxShadow' x y w c = prefixed (browsers <> "box-shadow") (x ! y ! w ! c)
+boxShadow' x y w c = key "box-shadow" (x ! y ! w ! c)
 {-# DEPRECATED boxShadow' "This function is only present for compatibility purposes and will be removed." #-}
 
 -- | Replace calls to this function as follows (using -XOverloadedLists)
@@ -173,7 +173,7 @@ boxShadow' x y w c = prefixed (browsers <> "box-shadow") (x ! y ! w ! c)
 -- > boxShadow [c `bsColor` shadowWithSpread x y rb rs]
 boxShadowWithSpread :: Size a -> Size a -> Size a -> Size a -> Color -> Css
 boxShadowWithSpread x y blurRadius spreadRadius color =
-    prefixed (browsers <> "box-shadow") (x ! y ! blurRadius ! spreadRadius ! color)
+    key "box-shadow" (x ! y ! blurRadius ! spreadRadius ! color)
 {-# DEPRECATED boxShadowWithSpread "This function has been replaced with shadowWithSpread and bsColor and will be removed." #-}
 
 -- | Replace calls to this function as follows (using -XOverloadedLists)
@@ -185,7 +185,7 @@ boxShadowWithSpread x y blurRadius spreadRadius color =
 -- >   , c2 `bsColor` shadowWithBlur x2 y2 rb2
 -- >   ]
 boxShadows :: [(Size a, Size a, Size a, Color)] -> Css
-boxShadows = prefixed (browsers <> "box-shadow") . listOr "none" . map (\(a, b, c, d) -> a ! b ! c ! d)
+boxShadows = key "box-shadow" . listOr "none" . map (\(a, b, c, d) -> a ! b ! c ! d)
 {-# DEPRECATED boxShadows "This function is replaced with boxShadow and will be removed." #-}
 
 -- | Replace calls to this function as follows (using -XOverloadedLists)
@@ -194,5 +194,5 @@ boxShadows = prefixed (browsers <> "box-shadow") . listOr "none" . map (\(a, b, 
 --
 -- > boxShadow [bsInset $ c `bsColor` shadowWithBlur x y rb]
 insetBoxShadow :: Stroke -> Size a -> Size a -> Size a -> Color -> Css
-insetBoxShadow x y w c z = prefixed (browsers <> "box-shadow") (x ! y ! w ! c ! z)
+insetBoxShadow x y w c z = key "box-shadow" (x ! y ! w ! c ! z)
 {-# DEPRECATED insetBoxShadow "This function has been replaced with shadowWithSpread, bsInset and bsColor and will be removed." #-}

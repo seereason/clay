@@ -8,7 +8,7 @@ import Prelude hiding (all)
 spec :: Spec
 spec = do
   let renders css txt = renderWith compact [] css `shouldBe` txt
-      prefixes k v = "{" <> mconcat [p <> k <> ":" <> v <> ";" | p <- ["-webkit-", "-moz-", "-ms-", "-o-"]] <> k <> ":" <> v <> "}"
+      prefixes k v = "{-webkit-" <> k <> ":" <> v <> ";" <> k <> ":" <> v <> "}"
   describe "user-select takes the standard values" $ do
     it "auto" $ userSelect auto `renders` prefixes "user-select" "auto"
     it "text" $ userSelect selectText `renders` prefixes "user-select" "text"

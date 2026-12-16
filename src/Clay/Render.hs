@@ -25,7 +25,6 @@ import qualified Data.Text              as Text
 import qualified Data.Text.Lazy         as Lazy
 import qualified Data.Text.Lazy.IO      as Lazy
 
-import           Clay.Common            (browsers)
 import           Clay.Property
 import           Clay.Selector
 import           Clay.Stylesheet        hiding (Child, query, rule)
@@ -153,20 +152,16 @@ withBanner = (<> "\n/* Generated with Clay, http://fvisser.nl/clay */")
 
 kframe :: Config -> Keyframes -> Builder
 kframe cfg (Keyframes name xs) =
-  foldMap
-    ( \(browser, _) ->
-      mconcat [ "@" <> fromText browser <> "keyframes "
-              , fromText name
-              , newline cfg
-              , lbrace cfg
-              , newline cfg
-              , foldMap (frame cfg) xs
-              , rbrace cfg
-              , newline cfg
-              , newline cfg
-              ]
-    )
-    (unPrefixed browsers)
+  mconcat [ "@keyframes "
+          , fromText name
+          , newline cfg
+          , lbrace cfg
+          , newline cfg
+          , foldMap (frame cfg) xs
+          , rbrace cfg
+          , newline cfg
+          , newline cfg
+          ]
 
 frame :: Config -> (Number, [Rule]) -> Builder
 frame cfg (p, rs) =

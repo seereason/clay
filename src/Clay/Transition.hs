@@ -44,11 +44,11 @@ import Clay.Stylesheet
 import Clay.Time
 
 transition :: Text -> Time -> TimingFunction -> Time -> Css
-transition p d f e = prefixed (browsers <> "transition") (p ! d ! f ! e)
+transition p d f e = key "transition" (p ! d ! f ! e)
 
 transitions :: [(Text, Time, TimingFunction, Time)] -> Css
 transitions [] = key "transition" (none :: Value)
-transitions x = prefixed (browsers <> "transition")
+transitions x = key "transition"
                 $ map (\(p, d, f, e) -> value (p ! d ! f ! e)) x
 
 -------------------------------------------------------------------------------

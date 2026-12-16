@@ -51,8 +51,8 @@ spec = do
       sizeRepr (em 2 @+@ px 1) `shouldBe` "calc(2em + 1px)"
     it "returns calc for nested sum" $
       sizeRepr (em 2 @+@ pt 1 @+@ px 3) `shouldBe` "calc((2em + 1pt) + 3px)"
-    it "returns prefixed calc for simple sum" $
-      (em 2 @+@ pt 2) `shouldSatisfy` hasAllPrefixes
+    it "returns unprefixed calc for simple sum" $
+      compactRender (width (em 2 @+@ pt 2)) `shouldBe` "{width:calc(2em + 2pt)}"
     it "return calc for sum of different types" $
       sizeRepr (em 2 @+@ pct 10) `shouldBe` "calc(2em + 10%)"
     it "returns calc for simple difference" $
@@ -107,8 +107,8 @@ spec = do
       min (pct 100) (em 40) `shouldNotSatisfy` hasAllPrefixes
     it "is not prefixed by clamp" $
       clamp (em 1) (vw 2.5) (em 2) `shouldNotSatisfy` hasAllPrefixes
-    it "is still prefixed when wrapped in calc" $
-      (min (pct 100) (em 40) @+@ px 8) `shouldSatisfy` hasAllPrefixes
+    it "is unprefixed when wrapped in calc" $
+      compactRender (width (min (pct 100) (em 40) @+@ px 8)) `shouldBe` "{width:calc(min(100%, 40em) + 8px)}"
     it "renders as a property value" $
       compactRender (width (min (pct 100) (em 40)))
         `shouldBe` "{width:min(100%, 40em)}"
