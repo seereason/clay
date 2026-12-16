@@ -72,6 +72,34 @@ data Rule
   | Face     [Rule]
   | Keyframe Keyframes
   | Import   Text
+  | Group    GroupHead [Rule]
+    -- ^ A conditional or grouping at-rule whose body holds style rules,
+    -- such as @\@supports@ or @\@layer@.
+  | Layers   [Text]
+    -- ^ The statement form of @\@layer@, declaring layer order.
+  | PropertyRule Text [Rule]
+    -- ^ @\@property@ with its descriptors.
+  deriving Show
+
+-- | The prelude of a grouping at-rule.
+
+data GroupHead
+  = LayerHead     (Maybe Text)
+  | SupportsHead  Supports
+  | ContainerHead (Maybe Text) [Feature]
+  | ScopeHead     (Maybe Selector) (Maybe Selector)
+  | StartingStyleHead
+  deriving Show
+
+-- | A feature query for 'supports'.
+
+data Supports
+  = SupportsDeclaration [Rule]
+    -- ^ The properties of a 'Css' value, each tested as @(name: value)@.
+  | SupportsSelector Selector
+  | SupportsNot Supports
+  | SupportsAnd [Supports]
+  | SupportsOr [Supports]
   deriving Show
 
 newtype StyleM a = S (Writer [Rule] a)
@@ -223,6 +251,79 @@ importUrl :: Text -> Css
 importUrl l = rule $ Import l
 
 -------------------------------------------------------------------------------
+
+-- | Put style rules in a cascade layer: @layer \"base\" (p ? color red)@
+-- renders @\@layer base{p{color:red}}@.
+
+layer :: Ident -> Css -> Css
+layer n rs = rule $ Group (LayerHead (Just (identSource n))) (runS rs)
+
+-- | Put style rules in an anonymous cascade layer.
+
+anonymousLayer :: Css -> Css
+anonymousLayer rs = rule $ Group (LayerHead Nothing) (runS rs)
+
+-- | Declare the order of cascade layers: @layers [\"reset\", \"base\"]@
+-- renders @\@layer reset, base;@.
+
+layers :: [Ident] -> Css
+layers ns = rule $ Layers (map identSource ns)
+
+-- | Apply style rules when the browser supports a feature:
+-- @supports (supportsDeclaration (display grid)) (...)@ renders
+-- @\@supports (display: grid){...}@.
+
+supports :: Supports -> Css -> Css
+supports c rs = rule $ Group (SupportsHead c) (runS rs)
+
+-- | Test whether the browser supports these declarations; several are
+-- all required.
+
+supportsDeclaration :: Css -> Supports
+supportsDeclaration = SupportsDeclaration . runS
+
+-- | Test whether the browser supports a selector: @selector(:has(a))@.
+
+supportsSelector :: Selector -> Supports
+supportsSelector = SupportsSelector
+
+supportsNot :: Supports -> Supports
+supportsNot = SupportsNot
+
+supportsAnd, supportsOr :: [Supports] -> Supports
+supportsAnd = SupportsAnd
+supportsOr  = SupportsOr
+
+-- | Apply style rules when the nearest size container matches the
+-- features, as in "Clay.Media": @container Nothing [Media.atLeast
+-- \"width\" (px 400)] (...)@ renders @\@container (width >= 400px){...}@.
+-- Name the container to query a particular one.
+
+container :: Maybe Ident -> [Feature] -> Css -> Css
+container n fs rs = rule $ Group (ContainerHead (identSource <$> n) fs) (runS rs)
+
+-- | Limit style rules to a subtree: @atScope (Just \".card\") (Just
+-- \".content\") (...)@ renders @\@scope (.card) to (.content){...}@.
+-- (\"scope\" is an HTML attribute in "Clay".)
+
+atScope :: Maybe Selector -> Maybe Selector -> Css -> Css
+atScope a b rs = rule $ Group (ScopeHead a b) (runS rs)
+
+-- | Styles an element starts from on its first style update, so that
+-- it can transition in: @\@starting-style{...}@.
+
+startingStyle :: Css -> Css
+startingStyle rs = rule $ Group StartingStyleHead (runS rs)
+
+-- | Register a custom property: its syntax (such as @\"\<length\>\"@),
+-- whether it inherits, and its initial value, which is required unless
+-- the syntax is @\"*\"@.
+
+registerProperty :: Val a => Ident -> Text -> Bool -> Maybe a -> Css
+registerProperty n syn inh ini = rule $ PropertyRule ("--" <> identSource n) $ runS $ do
+  key "syntax" (literal syn)
+  key "inherits" (if inh then "true" else "false" :: Value)
+  maybe (pure ()) (key "initial-value") ini
 
 -- | Indicate the supplied css should override css declarations that would
 -- otherwise take precedence.

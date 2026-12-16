@@ -142,6 +142,16 @@ CHANGELOG
       features.  `Feature` gains the constructors `FeatureRange` and
       `FeatureOr`.
 
+    - At-rules: `layer`, `anonymousLayer` and `layers` (`@layer`),
+      `supports` with `supportsDeclaration`, `supportsSelector`,
+      `supportsNot`, `supportsAnd` and `supportsOr` (`@supports`),
+      `container` (`@container`, with `containerType` and
+      `containerName` in `Clay.Display`), `atScope` (`@scope`),
+      `startingStyle` (`@starting-style`) and `registerProperty`
+      (`@property`).  Like media queries, the grouping rules can be
+      written inside a selector.  `Rule` gains the constructors
+      `Group`, `Layers` and `PropertyRule`.
+
 
   0.17.0:
     - Add `gridTemplateRows` and `gridTemplateAreas`.

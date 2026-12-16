@@ -47,6 +47,13 @@ module Clay.Display
 
 , Visibility
 
+-- * Containers for @container queries.
+, ContainerType
+, containerType
+, sizeContainer
+, inlineSizeContainer
+, containerName
+
 , visibility
 
 -- Clipping.
@@ -358,3 +365,24 @@ nwseResize = CursorValue "nwse-resize"
 -- Zooming
 zoomIn = CursorValue "zoom-in"
 zoomOut = CursorValue "zoom-out"
+
+-------------------------------------------------------------------------------
+
+-- | Whether an element is a size container for @\@container@ queries.
+
+newtype ContainerType = ContainerType Value
+  deriving (Val, Other, Normal, Inherit, Initial, Unset)
+
+sizeContainer, inlineSizeContainer :: ContainerType
+sizeContainer       = ContainerType "size"
+inlineSizeContainer = ContainerType "inline-size"
+
+containerType :: ContainerType -> Css
+containerType = key "container-type"
+
+-- | The names a @\@container@ query can refer to.  An empty list renders
+-- @none@.
+
+containerName :: [Ident] -> Css
+containerName [] = key "container-name" ("none" :: Value)
+containerName ns = key "container-name" (noCommas ns)

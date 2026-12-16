@@ -129,6 +129,9 @@ hoistImports = foldMap one
     one (Keyframe (Keyframes n fs)) =
       let hs = map (\(p, ns) -> (p, hoistImports ns)) fs
        in (foldMap (fst . snd) hs, [Keyframe (Keyframes n [(p, snd h) | (p, h) <- hs])])
+    one (Group h ns)   = (: []) . Group h <$> hoistImports ns
+    one (PropertyRule n ns) = (: []) . PropertyRule n <$> hoistImports ns
+    one r@(Layers _)   = ([], [r])
     one r@(Property {}) = ([], [r])
 
 -- | Render a single CSS `Selector`.
@@ -208,6 +211,56 @@ feature (Feature k mv) =
 feature (FeatureRange (Value v)) = mconcat [ "(", fromText (plain v), ")" ]
 feature (FeatureOr fs) = mconcat [ "(", intercalate " or " (feature <$> fs), ")" ]
 
+-- | A grouping at-rule.  Like a media query, its body is rendered in the
+-- enclosing selector's scope.
+
+group :: Config -> GroupHead -> [App] -> [Rule] -> Builder
+group cfg h sel rs =
+  mconcat
+    [ groupHead h
+    , newline cfg
+    , lbrace cfg
+    , newline cfg
+    , rules cfg sel rs
+    , rbrace cfg
+    , newline cfg
+    ]
+
+groupHead :: GroupHead -> Builder
+groupHead (LayerHead n) = "@layer" <> maybe "" ((" " <>) . fromText) n
+groupHead (SupportsHead c) = "@supports " <> supportsCondition c
+groupHead (ContainerHead n fs) = mconcat
+  [ "@container"
+  , maybe "" ((" " <>) . fromText) n
+  , if null fs then "" else " " <> intercalate " and " (feature <$> fs)
+  ]
+groupHead (ScopeHead a b) = mconcat
+  [ "@scope"
+  , maybe "" (\s -> " (" <> selector compact s <> ")") a
+  , maybe "" (\s -> " to (" <> selector compact s <> ")") b
+  ]
+groupHead StartingStyleHead = "@starting-style"
+
+-- | A @\@supports@ condition.  Each operand is parenthesized, so
+-- conditions nest without ambiguity.
+
+supportsCondition :: Supports -> Builder
+supportsCondition c =
+  case c of
+    SupportsDeclaration rs -> intercalate " and " (decl <$> (collect =<< mapMaybe property rs))
+    SupportsSelector s     -> "selector(" <> selector compact s <> ")"
+    SupportsNot s          -> "not " <> paren s
+    SupportsAnd ss         -> intercalate " and " (paren <$> ss)
+    SupportsOr ss          -> intercalate " or " (paren <$> ss)
+  where
+    paren s@(SupportsDeclaration [_]) = supportsCondition s
+    paren s@(SupportsSelector _)      = supportsCondition s
+    paren s                           = "(" <> supportsCondition s <> ")"
+    decl (KeyValRep _ k v) = "(" <> fromText k <> ": " <> fromText v <> ")"
+    decl (Warning _)       = mempty
+    property (Property m k v) = Just (m, k, v)
+    property _                = Nothing
+
 face :: Config -> [Rule] -> Builder
 face cfg rs = mconcat
   [ "@font-face"
@@ -242,6 +295,9 @@ rules cfg sel rs = mconcat
         other    (Query q ns    ) = query  cfg q sel ns
         other    (Keyframe fs   ) = kframe cfg fs
         other    (Face ns       ) = face   cfg ns
+        other    (Group h ns    ) = group  cfg h sel ns
+        other    (Layers ns     ) = "@layer " <> intercalate ", " (map fromText ns) <> ";" <> newline cfg
+        other    (PropertyRule n ns) = "@property " <> fromText n <> rules cfg [] ns
         other    (Property {}   ) = mempty
         other    (Import _      ) = mempty
 

@@ -91,6 +91,23 @@ module Clay
 
 , importUrl
 
+-- * Cascade layers, feature, container and scope queries.
+
+, layer
+, anonymousLayer
+, layers
+, Supports
+, supports
+, supportsDeclaration
+, supportsSelector
+, supportsNot
+, supportsAnd
+, supportsOr
+, container
+, atScope
+, startingStyle
+, registerProperty
+
 -- * Pseudo elements and classes.
 
 , module Clay.Pseudo

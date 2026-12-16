@@ -6,8 +6,6 @@ specifications.  Fixed items are listed in CHANGELOG.
 Missing features
 ----------------
 
-  - At-rules: @layer, @supports, @container, @scope, @property,
-    @starting-style.
   - Colour: currentcolor, hwb, lab, lch, oklab, oklch, color(),
     color-mix(), relative colour syntax, light-dark().
   - Images and effects: conic gradients, flexible colour stops, corner
